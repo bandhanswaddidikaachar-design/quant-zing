@@ -2588,9 +2588,14 @@ export class QuantZingStore {
     }
   }
 
-  getFollowersForActor(did, {limit = 50, cursor = null} = {}) {
+  getFollowersForActor(
+    did,
+    {limit = 50, cursor = null, verifiedOnly = false} = {},
+  ) {
     const lim = Math.min(100, Math.max(1, Number(limit) || 50))
     const offset = cursor ? Math.max(0, parseInt(String(cursor), 10) || 0) : 0
+    // verifiedOnly backs the X-style "Verified followers" tab. It matches the
+    // accounts.verified flag buildLocalProfileView uses for the badge.
     const rows = this.db
       .prepare(
         `
@@ -2598,6 +2603,7 @@ export class QuantZingStore {
         JOIN accounts a ON a.did = r.did
         WHERE r.collection = 'app.bsky.graph.follow' AND r.subject_did = ?
           AND a.status NOT IN ('banned', 'suspended')
+          ${verifiedOnly ? 'AND a.verified = 1' : ''}
         ORDER BY r.indexed_at DESC
         LIMIT ? OFFSET ?
       `,

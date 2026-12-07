@@ -46,7 +46,13 @@ function keyExtractor(item: app.bsky.actor.defs.ProfileView) {
   return item.did
 }
 
-export function ProfileFollowers({name}: {name: string}) {
+export function ProfileFollowers({
+  name,
+  filter,
+}: {
+  name: string
+  filter?: 'verified'
+}) {
   const {t: l} = useLingui()
   const ax = useAnalytics()
   const navigation = useNavigation<NavigationProp>()
@@ -73,6 +79,7 @@ export function ProfileFollowers({name}: {name: string}) {
     refetch,
   } = useProfileFollowersQuery(resolvedDid, {
     sort,
+    filter,
   })
 
   const isError = !!resolveError || !!error
@@ -192,6 +199,7 @@ export function ProfileFollowers({name}: {name: string}) {
     isMe &&
     findContactsEnabled &&
     !ax.features.enabled(ax.features.ImportContactsSettingsDisable) &&
+    !filter &&
     !followersPromoDismissed &&
     followers.length < 1 &&
     !isDidLoading &&
@@ -212,9 +220,13 @@ export function ProfileFollowers({name}: {name: string}) {
           isError={isError}
           emptyType="results"
           emptyMessage={
-            isMe
-              ? l`No followers yet`
-              : l`This user doesn't have any followers.`
+            filter === 'verified'
+              ? isMe
+                ? l`You don't have any verified followers yet.`
+                : l`This user doesn't have any verified followers.`
+              : isMe
+                ? l`No followers yet`
+                : l`This user doesn't have any followers.`
           }
           errorMessage={cleanError(resolveError || error)}
           onRetry={isError ? refetch : undefined}

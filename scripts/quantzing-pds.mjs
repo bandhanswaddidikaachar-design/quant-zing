@@ -10219,7 +10219,11 @@ export async function handleQuantZingPds(req, res) {
         origin,
         false,
       )
-      const page = store.getFollowersForActor(localAcc.did, {limit, cursor})
+      const page = store.getFollowersForActor(localAcc.did, {
+        limit,
+        cursor,
+        verifiedOnly: searchParams.get('filter') === 'verified',
+      })
       const followers = page.accounts.map(acc =>
         buildLocalProfileView(store, acc, viewerDid, origin, false),
       )

@@ -114,7 +114,17 @@ import {ProfileFollowersScreen} from '#/screens/Profile/ProfileFollowers'
 import {ProfileFollowsScreen} from '#/screens/Profile/ProfileFollows'
 import {ProfileLabelerLikedByScreen} from '#/screens/Profile/ProfileLabelerLikedBy'
 import {ProfileSearchScreen} from '#/screens/Profile/ProfileSearch'
+import {ProfileVerifiedFollowersScreen} from '#/screens/Profile/ProfileVerifiedFollowers'
 import {ProfileListScreen} from '#/screens/ProfileList'
+import {ArticlesScreen} from '#/screens/QuantZing/ArticlesScreen'
+import {CreatorStudioScreen} from '#/screens/QuantZing/CreatorStudioScreen'
+import {DownloadScreen} from '#/screens/QuantZing/DownloadScreen'
+import {HelpScreen} from '#/screens/QuantZing/HelpScreen'
+import {PrivacyScreen} from '#/screens/QuantZing/PrivacyScreen'
+import {QuantyScreen} from '#/screens/QuantZing/QuantyScreen'
+import {QuantZingProScreen} from '#/screens/QuantZing/QuantZingProScreen'
+import {TermsScreen} from '#/screens/QuantZing/TermsScreen'
+import {ZingSpacesScreen} from '#/screens/QuantZing/ZingSpacesScreen'
 import {SavedFeeds} from '#/screens/SavedFeeds'
 import {SearchScreen} from '#/screens/Search'
 import {AboutSettingsScreen} from '#/screens/Settings/AboutSettings'
@@ -144,15 +154,6 @@ import {
 } from '#/screens/StarterPack/StarterPackScreen'
 import {Wizard} from '#/screens/StarterPack/Wizard'
 import TopicScreen from '#/screens/Topic'
-import {ArticlesScreen} from '#/screens/QuantZing/ArticlesScreen'
-import {CreatorStudioScreen} from '#/screens/QuantZing/CreatorStudioScreen'
-import {DownloadScreen} from '#/screens/QuantZing/DownloadScreen'
-import {HelpScreen} from '#/screens/QuantZing/HelpScreen'
-import {PrivacyScreen} from '#/screens/QuantZing/PrivacyScreen'
-import {QuantZingProScreen} from '#/screens/QuantZing/QuantZingProScreen'
-import {QuantyScreen} from '#/screens/QuantZing/QuantyScreen'
-import {TermsScreen} from '#/screens/QuantZing/TermsScreen'
-import {ZingSpacesScreen} from '#/screens/QuantZing/ZingSpacesScreen'
 import {VideoFeed} from '#/screens/VideoFeed'
 import {type Theme, useBreakpoints, useTheme} from '#/alf'
 import {
@@ -287,6 +288,13 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
         getComponent={() => ProfileFollowersScreen}
         options={({route}) => ({
           title: title(msg`People following @${route.params.name}`),
+        })}
+      />
+      <Stack.Screen
+        name="ProfileVerifiedFollowers"
+        getComponent={() => ProfileVerifiedFollowersScreen}
+        options={({route}) => ({
+          title: title(msg`Verified followers of @${route.params.name}`),
         })}
       />
       <Stack.Screen

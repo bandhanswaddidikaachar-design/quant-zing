@@ -1,4 +1,4 @@
-import {View} from 'react-native'
+import {ScrollView, View} from 'react-native'
 import {useLingui} from '@lingui/react/macro'
 
 import {makeProfileLink} from '#/lib/routes/links'
@@ -7,7 +7,8 @@ import {atoms as a, useTheme} from '#/alf'
 import {Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 
-export type FollowTab = 'followers' | 'follows' | 'known-followers'
+export type FollowTab =
+  'verified-followers' | 'followers' | 'follows' | 'known-followers'
 
 /**
  * X-style tab strip shown under the header of the followers / following /
@@ -26,17 +27,24 @@ export function FollowTabs({
   const {currentAccount} = useSession()
   const isMe = currentAccount?.did === profile.did
 
-  const tabs: {key: FollowTab; label: string}[] = []
+  const tabs: {key: FollowTab; label: string}[] = [
+    {key: 'verified-followers', label: l`Verified followers`},
+  ]
   if (!isMe && currentAccount) {
     tabs.push({key: 'known-followers', label: l`Followers you know`})
   }
   tabs.push({key: 'followers', label: l`Followers`})
   tabs.push({key: 'follows', label: l`Following`})
 
+  // Tabs keep their natural width and grow to fill the row; on narrow phones
+  // the strip scrolls horizontally like X instead of truncating labels.
   return (
-    <View
+    <ScrollView
+      horizontal
+      showsHorizontalScrollIndicator={false}
       accessibilityRole="tablist"
-      style={[a.flex_row, a.border_b, t.atoms.border_contrast_low]}>
+      style={[a.flex_grow_0, a.border_b, t.atoms.border_contrast_low]}
+      contentContainerStyle={[a.flex_row, a.flex_grow]}>
       {tabs.map(tab => {
         const selected = tab.key === active
         return (
@@ -47,7 +55,7 @@ export function FollowTabs({
             action="replace"
             label={tab.label}
             accessibilityState={{selected}}
-            style={[a.flex_1, a.justify_center, a.align_center]}>
+            style={[a.flex_grow, a.justify_center, a.align_center, a.px_lg]}>
             {({hovered, pressed}) => (
               <View
                 style={[
@@ -84,6 +92,6 @@ export function FollowTabs({
           </Link>
         )
       })}
-    </View>
+    </ScrollView>
   )
 }

@@ -1351,7 +1351,7 @@ msgstr "A reply to a message sent before you joined"
 msgid "A selected recipient is not followed by the sender."
 msgstr "A selected recipient is not followed by the sender."
 
-#: src/Navigation.tsx:545
+#: src/Navigation.tsx:553
 #: src/screens/Settings/AboutSettings.tsx:82
 #: src/screens/Settings/Settings.tsx:281
 #: src/screens/Settings/Settings.tsx:284
@@ -1400,11 +1400,11 @@ msgstr "Access requested! The group owner will review your request."
 msgid "Accessibility"
 msgstr "Accessibility"
 
-#: src/Navigation.tsx:452
+#: src/Navigation.tsx:460
 msgid "Accessibility Settings"
 msgstr "Accessibility Settings"
 
-#: src/Navigation.tsx:468
+#: src/Navigation.tsx:476
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:22
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:23
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/AccountSubjectPreview.tsx:74
@@ -1535,7 +1535,7 @@ msgstr "Action taken"
 msgid "Active index {0} (from {1}), {2} user navigation events"
 msgstr "Active index {0} (from {1}), {2} user navigation events"
 
-#: src/Navigation.tsx:205
+#: src/Navigation.tsx:206
 #: src/screens/Atmosphere/ActivityList/index.tsx:55
 msgid "Activity"
 msgstr "Activity"
@@ -1546,7 +1546,7 @@ msgstr "Activity"
 msgid "Activity from others"
 msgstr "Activity from others"
 
-#: src/Navigation.tsx:521
+#: src/Navigation.tsx:529
 msgid "Activity notifications"
 msgstr "Activity notifications"
 
@@ -2224,7 +2224,7 @@ msgstr "Anyone who follows me"
 msgid "Anyone who has it will no longer be able to join or request to join. You can always create a new one."
 msgstr "Anyone who has it will no longer be able to join or request to join. You can always create a new one."
 
-#: src/Navigation.tsx:553
+#: src/Navigation.tsx:561
 #: src/screens/Settings/AppIconSettings/index.tsx:65
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:19
 #: src/screens/Settings/AppIconSettings/SettingsListItem.tsx:24
@@ -2262,7 +2262,7 @@ msgstr "App password names must be at least 4 characters long"
 msgid "App passwords"
 msgstr "App passwords"
 
-#: src/Navigation.tsx:420
+#: src/Navigation.tsx:428
 #: src/screens/Settings/AppPasswords.tsx:52
 msgid "App Passwords"
 msgstr "App Passwords"
@@ -2343,7 +2343,7 @@ msgstr "Appeal this label"
 msgid "Appeal under review"
 msgstr "Appeal under review"
 
-#: src/Navigation.tsx:460
+#: src/Navigation.tsx:468
 #: src/screens/Settings/AppearanceSettings.tsx:71
 #: src/screens/Settings/Settings.tsx:247
 #: src/screens/Settings/Settings.tsx:250
@@ -2507,7 +2507,7 @@ msgstr "At least 8 characters"
 msgid "AT Protocol FAQ"
 msgstr "AT Protocol FAQ"
 
-#: src/Navigation.tsx:200
+#: src/Navigation.tsx:201
 #: src/screens/Atmosphere/index.tsx:78
 msgid "Atmosphere"
 msgstr "Atmosphere"
@@ -2545,7 +2545,7 @@ msgstr "Automatic"
 msgid "Automation label"
 msgstr "Automation label"
 
-#: src/Navigation.tsx:484
+#: src/Navigation.tsx:492
 #: src/screens/Settings/AutomationLabelSettings.tsx:104
 msgid "Automation Label"
 msgstr "Automation Label"
@@ -2682,7 +2682,7 @@ msgstr "Begin the age assurance process by completing the fields below."
 msgid "Beta"
 msgstr "Beta"
 
-#: src/Navigation.tsx:476
+#: src/Navigation.tsx:484
 #: src/screens/Settings/BetaFeaturesSettings.tsx:118
 #: src/screens/Settings/Settings.tsx:269
 #: src/screens/Settings/Settings.tsx:272
@@ -2802,7 +2802,7 @@ msgstr "Blocked"
 msgid "Blocked accounts"
 msgstr "Blocked accounts"
 
-#: src/Navigation.tsx:250
+#: src/Navigation.tsx:251
 #: src/view/screens/ModerationBlockedAccounts.tsx:94
 msgid "Blocked Accounts"
 msgstr "Blocked Accounts"
@@ -3223,7 +3223,7 @@ msgid "Channel"
 msgstr "Channel"
 
 #: src/lib/hooks/useNotificationHandler.ts:134
-#: src/Navigation.tsx:571
+#: src/Navigation.tsx:579
 #: src/view/shell/bottom-bar/BottomBar.tsx:327
 msgid "Chat"
 msgstr "Chat"
@@ -3281,7 +3281,7 @@ msgstr "Chat owners cannot leave a group chat."
 msgid "Chat recipient is not followed by the sender."
 msgstr "Chat recipient is not followed by the sender."
 
-#: src/Navigation.tsx:591
+#: src/Navigation.tsx:599
 msgid "Chat request inbox"
 msgstr "Chat request inbox"
 
@@ -3291,7 +3291,7 @@ msgid "Chat requests"
 msgstr "Chat requests"
 
 #: src/components/dms/ConvoMenu.tsx:88
-#: src/Navigation.tsx:586
+#: src/Navigation.tsx:594
 msgid "Chat settings"
 msgstr "Chat settings"
 
@@ -3692,7 +3692,7 @@ msgid "Communication sent"
 msgstr "Communication sent"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:46
-#: src/Navigation.tsx:410
+#: src/Navigation.tsx:418
 msgid "Community Guidelines"
 msgstr "Community Guidelines"
 
@@ -3819,7 +3819,7 @@ msgstr "Content & Media"
 msgid "Content and media"
 msgstr "Content and media"
 
-#: src/Navigation.tsx:529
+#: src/Navigation.tsx:537
 msgid "Content and Media"
 msgstr "Content and Media"
 
@@ -4103,7 +4103,7 @@ msgstr "Copy TXT record value"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:41
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:108
-#: src/Navigation.tsx:415
+#: src/Navigation.tsx:423
 msgid "Copyright Policy"
 msgstr "Copyright Policy"
 
@@ -4283,7 +4283,7 @@ msgstr "Create a QR code for a Starter Pack"
 
 #: src/components/StarterPack/ProfileStarterPacks.tsx:206
 #: src/components/StarterPack/ProfileStarterPacks.tsx:315
-#: src/Navigation.tsx:622
+#: src/Navigation.tsx:630
 msgid "Create a Starter Pack"
 msgstr "Create a Starter Pack"
 
@@ -5150,7 +5150,7 @@ msgstr "Edit live status"
 msgid "Edit moderation list"
 msgstr "Edit moderation list"
 
-#: src/Navigation.tsx:425
+#: src/Navigation.tsx:433
 #: src/view/screens/Feeds.tsx:512
 msgid "Edit My Feeds"
 msgstr "Edit My Feeds"
@@ -5211,7 +5211,7 @@ msgstr "Edit user list"
 msgid "Edit who can reply"
 msgstr "Edit who can reply"
 
-#: src/Navigation.tsx:627
+#: src/Navigation.tsx:635
 msgid "Edit your Starter Pack"
 msgstr "Edit your Starter Pack"
 
@@ -5632,7 +5632,7 @@ msgstr "Explicit or potentially disturbing media."
 msgid "Explicit sexual images."
 msgstr "Explicit sexual images."
 
-#: src/Navigation.tsx:989
+#: src/Navigation.tsx:997
 #: src/screens/Atmosphere/index.tsx:50
 #: src/screens/Search/Shell.tsx:570
 #: src/view/shell/bottom-bar/BottomBar.tsx:254
@@ -5679,7 +5679,7 @@ msgstr "External Media"
 msgid "External media may allow websites to collect information about you and your device. No information is sent or requested until you press the \"play\" button."
 msgstr "External media may allow websites to collect information about you and your device. No information is sent or requested until you press the \"play\" button."
 
-#: src/Navigation.tsx:444
+#: src/Navigation.tsx:452
 #: src/screens/Settings/ExternalMediaPreferences.tsx:35
 msgid "External Media Preferences"
 msgstr "External Media Preferences"
@@ -6065,7 +6065,7 @@ msgstr "Featured photos"
 msgid "Featured publications"
 msgstr "Featured publications"
 
-#: src/Navigation.tsx:349
+#: src/Navigation.tsx:357
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/FeedSubjectPreview.tsx:45
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:52
 msgid "Feed"
@@ -6131,7 +6131,7 @@ msgctxt "toast"
 msgid "Feedback sent to feed operator"
 msgstr "Feedback sent to feed operator"
 
-#: src/Navigation.tsx:607
+#: src/Navigation.tsx:615
 #: src/screens/Atmosphere/components/appCategories.ts:13
 #: src/screens/SavedFeeds.tsx:112
 #: src/screens/SavedFeeds.tsx:303
@@ -6231,8 +6231,8 @@ msgstr "Find accounts to follow"
 msgid "Find and invite friends"
 msgstr "Find and invite friends"
 
-#: src/Navigation.tsx:508
-#: src/Navigation.tsx:648
+#: src/Navigation.tsx:516
+#: src/Navigation.tsx:656
 msgid "Find Contacts"
 msgstr "Find Contacts"
 
@@ -6445,7 +6445,7 @@ msgctxt "Notifications section header"
 msgid "Followed you"
 msgstr "Followed you"
 
-#: src/screens/Profile/components/FollowTabs.tsx:33
+#: src/screens/Profile/components/FollowTabs.tsx:39
 msgid "Followers"
 msgstr "Followers"
 
@@ -6454,11 +6454,11 @@ msgid "Followers can join"
 msgstr "Followers can join"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:303
+#: src/Navigation.tsx:311
 msgid "Followers of @{0} that you know"
 msgstr "Followers of @{0} that you know"
 
-#: src/screens/Profile/components/FollowTabs.tsx:31
+#: src/screens/Profile/components/FollowTabs.tsx:37
 #: src/screens/Profile/KnownFollowers.tsx:105
 #: src/screens/Profile/KnownFollowers.tsx:123
 msgid "Followers you know"
@@ -6472,7 +6472,7 @@ msgstr "Followers you know"
 #: src/screens/Atmosphere/index.tsx:48
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:224
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:173
-#: src/screens/Profile/components/FollowTabs.tsx:34
+#: src/screens/Profile/components/FollowTabs.tsx:40
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:466
 #: src/screens/VideoFeed/index.tsx:1428
 msgid "Following"
@@ -6509,7 +6509,7 @@ msgstr "Following {name}"
 msgid "Following feed preferences"
 msgstr "Following feed preferences"
 
-#: src/Navigation.tsx:431
+#: src/Navigation.tsx:439
 #: src/screens/Settings/FollowingFeedPreferences.tsx:57
 msgid "Following Feed Preferences"
 msgstr "Following Feed Preferences"
@@ -6791,8 +6791,8 @@ msgstr "Glorification of violence"
 #: src/screens/VideoFeed/index.tsx:1812
 #: src/screens/VideoFeed/index.tsx:1816
 #: src/view/com/auth/LoggedOut.tsx:127
-#: src/view/com/profile/ProfileFollowers.tsx:225
-#: src/view/com/profile/ProfileFollowers.tsx:226
+#: src/view/com/profile/ProfileFollowers.tsx:237
+#: src/view/com/profile/ProfileFollowers.tsx:238
 #: src/view/screens/NotFound.tsx:52
 #: src/view/screens/NotFound.tsx:53
 #: src/view/screens/NotFound.tsx:58
@@ -6950,7 +6950,7 @@ msgctxt "toast"
 msgid "Group chat name updated"
 msgstr "Group chat name updated"
 
-#: src/Navigation.tsx:576
+#: src/Navigation.tsx:584
 #: src/screens/Messages/ConversationSettings/index.tsx:111
 msgid "Group chat settings"
 msgstr "Group chat settings"
@@ -7056,7 +7056,7 @@ msgstr "Harmful or high-risk activities"
 msgid "Harming or endangering minors"
 msgstr "Harming or endangering minors"
 
-#: src/Navigation.tsx:560
+#: src/Navigation.tsx:568
 msgid "Hashtag"
 msgstr "Hashtag"
 
@@ -7273,8 +7273,8 @@ msgstr "Hmmmm, we couldn't load that moderation service."
 msgid "Hold up! We’re gradually giving access to video, and you’re still waiting in line. Check back soon!"
 msgstr "Hold up! We’re gradually giving access to video, and you’re still waiting in line. Check back soon!"
 
-#: src/Navigation.tsx:984
-#: src/Navigation.tsx:1005
+#: src/Navigation.tsx:992
+#: src/Navigation.tsx:1013
 #: src/view/shell/bottom-bar/BottomBar.tsx:234
 #: src/view/shell/Drawer.tsx:741
 msgid "Home"
@@ -7902,7 +7902,7 @@ msgstr "Landscape frame"
 msgid "Language"
 msgstr "Language"
 
-#: src/Navigation.tsx:276
+#: src/Navigation.tsx:277
 msgid "Language Settings"
 msgstr "Language Settings"
 
@@ -8128,8 +8128,8 @@ msgstr "Like this feed"
 msgid "Like this labeler"
 msgstr "Like this labeler"
 
-#: src/Navigation.tsx:354
-#: src/Navigation.tsx:359
+#: src/Navigation.tsx:362
+#: src/Navigation.tsx:367
 msgid "Liked by"
 msgstr "Liked by"
 
@@ -8239,7 +8239,7 @@ msgstr "Links show as buttons under your bio. Links to support sites like Ko-fi 
 msgid "Links to these sites show as a green support button."
 msgstr "Links to these sites show as a green support button."
 
-#: src/Navigation.tsx:309
+#: src/Navigation.tsx:317
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ListSubjectPreview.tsx:44
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:50
 msgid "List"
@@ -8340,7 +8340,7 @@ msgctxt "toast"
 msgid "List unmuted"
 msgstr "List unmuted"
 
-#: src/Navigation.tsx:210
+#: src/Navigation.tsx:211
 #: src/view/screens/Lists.tsx:60
 #: src/view/screens/Profile.tsx:353
 #: src/view/screens/Profile.tsx:361
@@ -8512,7 +8512,7 @@ msgstr "Lock this group chat"
 msgid "Locked"
 msgstr "Locked"
 
-#: src/Navigation.tsx:390
+#: src/Navigation.tsx:398
 msgid "Log"
 msgstr "Log"
 
@@ -8786,7 +8786,7 @@ msgstr "Message options"
 
 #. Share target that opens the iPhone’s Messages app
 #: src/components/ShareDialog/SharePlatformIcon.tsx:173
-#: src/Navigation.tsx:999
+#: src/Navigation.tsx:1007
 #: src/screens/Messages/ChatList.tsx:93
 #: src/screens/Messages/ChatList.tsx:777
 #: src/screens/Messages/ChatList.tsx:817
@@ -8834,11 +8834,11 @@ msgstr "Missing media"
 msgid "Mixed content and sizes"
 msgstr "Mixed content and sizes"
 
-#: src/Navigation.tsx:225
+#: src/Navigation.tsx:226
 msgid "Mod inbox settings"
 msgstr "Mod inbox settings"
 
-#: src/Navigation.tsx:215
+#: src/Navigation.tsx:216
 #: src/screens/Moderation/index.tsx:102
 msgid "Moderation"
 msgstr "Moderation"
@@ -8847,7 +8847,7 @@ msgstr "Moderation"
 msgid "Moderation details"
 msgstr "Moderation details"
 
-#: src/Navigation.tsx:220
+#: src/Navigation.tsx:221
 #: src/screens/Moderation/index.tsx:291
 #: src/screens/ModerationInbox/index.tsx:98
 msgid "Moderation inbox"
@@ -8888,7 +8888,7 @@ msgstr "Moderation list updated"
 msgid "Moderation lists"
 msgstr "Moderation lists"
 
-#: src/Navigation.tsx:240
+#: src/Navigation.tsx:241
 #: src/view/screens/ModerationModlists.tsx:60
 msgid "Moderation Lists"
 msgstr "Moderation Lists"
@@ -8902,7 +8902,7 @@ msgstr "Moderation notice"
 msgid "moderation settings"
 msgstr "moderation settings"
 
-#: src/Navigation.tsx:375
+#: src/Navigation.tsx:383
 msgid "Moderation states"
 msgstr "Moderation states"
 
@@ -9067,7 +9067,7 @@ msgstr "Muted"
 msgid "Muted accounts"
 msgstr "Muted accounts"
 
-#: src/Navigation.tsx:245
+#: src/Navigation.tsx:246
 #: src/view/screens/ModerationMutedAccounts.tsx:107
 msgid "Muted Accounts"
 msgstr "Muted Accounts"
@@ -9444,7 +9444,7 @@ msgstr "No feeds found. Try searching for something else."
 msgid "No followers to show yet"
 msgstr "No followers to show yet"
 
-#: src/view/com/profile/ProfileFollowers.tsx:216
+#: src/view/com/profile/ProfileFollowers.tsx:228
 msgid "No followers yet"
 msgstr "No followers yet"
 
@@ -9725,7 +9725,7 @@ msgstr "Not available on this platform"
 msgid "Not followed by anyone you’re following"
 msgstr "Not followed by anyone you’re following"
 
-#: src/Navigation.tsx:195
+#: src/Navigation.tsx:196
 #: src/view/screens/Profile.tsx:239
 msgid "Not Found"
 msgstr "Not Found"
@@ -9750,14 +9750,14 @@ msgstr "Nothing saved yet"
 msgid "Nothing to see here — yet"
 msgstr "Nothing to see here — yet"
 
-#: src/Navigation.tsx:235
+#: src/Navigation.tsx:236
 #: src/screens/ModerationInbox/Notice.tsx:130
 msgid "Notice"
 msgstr "Notice"
 
 #: src/components/dialogs/NotificationSettingsDialog.tsx:72
-#: src/Navigation.tsx:515
-#: src/Navigation.tsx:602
+#: src/Navigation.tsx:523
+#: src/Navigation.tsx:610
 #: src/screens/Notifications/index.tsx:776
 msgid "Notification settings"
 msgstr "Notification settings"
@@ -9771,8 +9771,8 @@ msgstr "Notification Settings"
 msgid "Notification sounds"
 msgstr "Notification sounds"
 
-#: src/Navigation.tsx:597
-#: src/Navigation.tsx:994
+#: src/Navigation.tsx:605
+#: src/Navigation.tsx:1002
 #: src/screens/Messages/Settings.tsx:255
 #: src/screens/Notifications/ActivityList.tsx:29
 #: src/screens/Notifications/index.tsx:770
@@ -10477,12 +10477,12 @@ msgid "People {ownerName} follows can request to join"
 msgstr "People {ownerName} follows can request to join"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:296
+#: src/Navigation.tsx:304
 msgid "People followed by @{0}"
 msgstr "People followed by @{0}"
 
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:289
+#: src/Navigation.tsx:290
 msgid "People following @{0}"
 msgstr "People following @{0}"
 
@@ -10898,10 +10898,10 @@ msgstr "Zing by {authorName}"
 #. placeholder {0}: author.handle
 #. placeholder {0}: route.params.name
 #: src/lib/hooks/useSetPostTitle.ts:15
-#: src/Navigation.tsx:322
-#: src/Navigation.tsx:329
-#: src/Navigation.tsx:336
-#: src/Navigation.tsx:343
+#: src/Navigation.tsx:330
+#: src/Navigation.tsx:337
+#: src/Navigation.tsx:344
+#: src/Navigation.tsx:351
 msgid "Post by @{0}"
 msgstr "Zing by @{0}"
 
@@ -10941,7 +10941,7 @@ msgstr "Zing Hidden by You"
 msgid "Post interaction settings"
 msgstr "Zing interaction settings"
 
-#: src/Navigation.tsx:256
+#: src/Navigation.tsx:257
 #: src/screens/ModerationInteractionSettings/index.tsx:36
 msgid "Post Interaction Settings"
 msgstr "Zing Interaction Settings"
@@ -11101,8 +11101,8 @@ msgstr "Primary language"
 msgid "Privacy and security"
 msgstr "Privacy and security"
 
-#: src/Navigation.tsx:492
 #: src/Navigation.tsx:500
+#: src/Navigation.tsx:508
 #: src/screens/Settings/ActivityPrivacySettings.tsx:41
 #: src/screens/Settings/PrivacyAndSecuritySettings.tsx:47
 msgid "Privacy and Security"
@@ -11115,7 +11115,7 @@ msgstr "Privacy and Security settings"
 
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:36
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:103
-#: src/Navigation.tsx:400
+#: src/Navigation.tsx:408
 #: src/screens/Settings/AboutSettings.tsx:99
 #: src/screens/Settings/AboutSettings.tsx:102
 #: src/view/com/auth/NativeSplashScreen.tsx:146
@@ -12179,7 +12179,7 @@ msgstr "Requested"
 msgid "Requests"
 msgstr "Requests"
 
-#: src/Navigation.tsx:581
+#: src/Navigation.tsx:589
 #: src/screens/Messages/JoinRequests.tsx:57
 #: src/screens/Messages/JoinRequests.tsx:429
 msgid "Requests to join"
@@ -12489,7 +12489,7 @@ msgstr "Saved"
 msgid "Saved Feeds"
 msgstr "Saved Feeds"
 
-#: src/Navigation.tsx:640
+#: src/Navigation.tsx:648
 msgid "Saved Posts"
 msgstr "Saved Zings"
 
@@ -12523,7 +12523,7 @@ msgstr "Scan"
 
 #: src/features/inviteFriends/InviteScannerScreen.tsx:86
 #: src/features/inviteFriends/InviteScannerScreen.web.tsx:23
-#: src/Navigation.tsx:380
+#: src/Navigation.tsx:388
 msgid "Scan QR code"
 msgstr "Scan QR code"
 
@@ -12567,7 +12567,7 @@ msgstr "Search"
 
 #. placeholder {0}: profile.handle
 #. placeholder {0}: route.params.name
-#: src/Navigation.tsx:315
+#: src/Navigation.tsx:323
 #: src/screens/Profile/ProfileSearch.tsx:37
 msgid "Search @{0}'s posts"
 msgstr "Search @{0}'s Zings"
@@ -13049,7 +13049,7 @@ msgstr "Set your birthdate below and we'll get you back to zinging and exploring
 msgid "Sets email for password reset"
 msgstr "Sets email for password reset"
 
-#: src/Navigation.tsx:271
+#: src/Navigation.tsx:272
 #: src/screens/Settings/Settings.tsx:111
 msgid "Settings"
 msgstr "Settings"
@@ -13250,7 +13250,7 @@ msgstr "Share your personal profile link with friends so they can join and follo
 msgid "Share your thoughts…"
 msgstr "Share your thoughts…"
 
-#: src/Navigation.tsx:385
+#: src/Navigation.tsx:393
 msgid "Shared Preferences Tester"
 msgstr "Shared Preferences Tester"
 
@@ -13823,8 +13823,8 @@ msgstr "Start chat"
 msgid "Start chat with {displayName}"
 msgstr "Start chat with {displayName}"
 
-#: src/Navigation.tsx:612
-#: src/Navigation.tsx:617
+#: src/Navigation.tsx:620
+#: src/Navigation.tsx:625
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/StarterPackSubjectPreview.tsx:60
 #: src/screens/ModerationInbox/components/util/reportSubjectLabel.ts:56
 #: src/screens/StarterPack/Wizard/index.tsx:196
@@ -13900,7 +13900,7 @@ msgstr "Storage cleared, you need to restart the app now."
 msgid "Stored as part of a secure code for matching with others"
 msgstr "Stored as part of a secure code for matching with others"
 
-#: src/Navigation.tsx:369
+#: src/Navigation.tsx:377
 #: src/screens/Settings/Settings.tsx:484
 msgid "Storybook"
 msgstr "Storybook"
@@ -14044,7 +14044,7 @@ msgctxt "Name of app icon variant"
 msgid "Sunset"
 msgstr "Sunset"
 
-#: src/Navigation.tsx:395
+#: src/Navigation.tsx:403
 msgid "Support"
 msgstr "Support"
 
@@ -14282,7 +14282,7 @@ msgstr "Temporarily deactivate your account"
 #: src/components/dialogs/BirthDateSettings.tsx:181
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:31
 #: src/components/PolicyUpdateOverlay/updates/202508/index.tsx:98
-#: src/Navigation.tsx:405
+#: src/Navigation.tsx:413
 #: src/screens/Settings/AboutSettings.tsx:91
 #: src/screens/Settings/AboutSettings.tsx:94
 #: src/view/com/auth/NativeSplashScreen.tsx:139
@@ -15052,9 +15052,13 @@ msgstr "This subject has already been appealed."
 msgid "This user does not have a display name, and therefore cannot be verified."
 msgstr "This user does not have a display name, and therefore cannot be verified."
 
-#: src/view/com/profile/ProfileFollowers.tsx:217
+#: src/view/com/profile/ProfileFollowers.tsx:229
 msgid "This user doesn't have any followers."
 msgstr "This user doesn't have any followers."
+
+#: src/view/com/profile/ProfileFollowers.tsx:226
+msgid "This user doesn't have any verified followers."
+msgstr "This user doesn't have any verified followers."
 
 #: src/components/dms/dialogs/NewChatDialog.tsx:61
 #: src/components/dms/dialogs/ShareViaChatDialog.tsx:76
@@ -15154,7 +15158,7 @@ msgstr "Thread Preferences"
 msgid "Threaded"
 msgstr "Threaded"
 
-#: src/Navigation.tsx:438
+#: src/Navigation.tsx:446
 msgid "Threads Preferences"
 msgstr "Threads Preferences"
 
@@ -15275,7 +15279,7 @@ msgstr "Top"
 msgid "Top replies first"
 msgstr "Top replies first"
 
-#: src/Navigation.tsx:565
+#: src/Navigation.tsx:573
 msgid "Topic"
 msgstr "Topic"
 
@@ -15988,7 +15992,7 @@ msgstr "Verification failed, please try again."
 msgid "Verification settings"
 msgstr "Verification settings"
 
-#: src/Navigation.tsx:264
+#: src/Navigation.tsx:265
 #: src/screens/Moderation/VerificationSettings.tsx:34
 msgid "Verification Settings"
 msgstr "Verification Settings"
@@ -16000,6 +16004,16 @@ msgstr "Verifications on QuantZing work differently than on other platforms. <0>
 #: src/components/verification/VerificationsDialog.tsx:106
 msgid "Verified by:"
 msgstr "Verified by:"
+
+#: src/screens/Profile/components/FollowTabs.tsx:34
+#: src/screens/Profile/ProfileVerifiedFollowers.tsx:42
+msgid "Verified followers"
+msgstr "Verified followers"
+
+#. placeholder {0}: route.params.name
+#: src/Navigation.tsx:297
+msgid "Verified followers of @{0}"
+msgstr "Verified followers of @{0}"
 
 #: src/components/verification/VerificationCreatePrompt.tsx:85
 #: src/components/verification/VerificationCreatePrompt.tsx:87
@@ -17185,6 +17199,10 @@ msgstr "You don't have any pinned feeds."
 msgid "You don't have any saved feeds."
 msgstr "You don't have any saved feeds."
 
+#: src/view/com/profile/ProfileFollowers.tsx:225
+msgid "You don't have any verified followers yet."
+msgstr "You don't have any verified followers yet."
+
 #: src/components/contacts/screens/ViewMatches.tsx:320
 msgid "You got here first"
 msgstr "You got here first"
@@ -17756,7 +17774,7 @@ msgstr "Your hosting provider does not support videos this large. Please try aga
 msgid "Your hosting provider is detected automatically from the username you enter."
 msgstr "Your hosting provider is detected automatically from the username you enter."
 
-#: src/Navigation.tsx:537
+#: src/Navigation.tsx:545
 #: src/screens/Search/modules/ExploreInterestsCard.tsx:62
 #: src/screens/Settings/ContentAndMediaSettings.tsx:94
 #: src/screens/Settings/ContentAndMediaSettings.tsx:97
@@ -17838,7 +17856,7 @@ msgstr "Your pronouns show next to your handle on your profile."
 msgid "Your reply was sent"
 msgstr "Your reply was sent"
 
-#: src/Navigation.tsx:230
+#: src/Navigation.tsx:231
 #: src/screens/ModerationInbox/Report.tsx:112
 msgid "Your report"
 msgstr "Your report"

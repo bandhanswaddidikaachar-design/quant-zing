@@ -47,6 +47,7 @@ export type CommonNavigatorParams = {
   Settings: undefined
   Profile: {name: string; hideBackButton?: boolean; tab?: string}
   ProfileFollowers: {name: string}
+  ProfileVerifiedFollowers: {name: string}
   ProfileFollows: {name: string}
   ProfileKnownFollowers: {name: string}
   ProfileSearch: {name: string} & SearchParams

@@ -33,6 +33,7 @@ export const router = new Router<AllNavigatableRoutes>({
   // profiles, threads, lists
   Profile: ['/profile/:name', '/profile/:name/rss'],
   ProfileFollowers: '/profile/:name/followers',
+  ProfileVerifiedFollowers: '/profile/:name/verified-followers',
   ProfileFollows: '/profile/:name/follows',
   ProfileKnownFollowers: '/profile/:name/known-followers',
   ProfileSearch: '/profile/:name/search',

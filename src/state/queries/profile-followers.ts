@@ -14,18 +14,21 @@ const PAGE_SIZE = 30
 type RQPageParam = string | undefined
 
 const RQKEY_ROOT = 'profile-followers'
-export const RQKEY = (did: string, sort: 'latest' | 'top' = DEFAULT_SORT) => [
-  RQKEY_ROOT,
-  did,
-  sort,
-]
+export const RQKEY = (
+  did: string,
+  sort: 'latest' | 'top' = DEFAULT_SORT,
+  filter?: 'verified',
+) => [RQKEY_ROOT, did, sort, ...(filter ? [filter] : [])]
 
 export function useProfileFollowersQuery(
   did?: string,
   {
     sort,
+    filter,
   }: {
     sort?: 'latest' | 'top'
+    /** QuantZing PDS extension: only followers with a verified badge. */
+    filter?: 'verified'
   } = {},
 ) {
   const ax = useAnalytics()
@@ -41,19 +44,20 @@ export function useProfileFollowersQuery(
     QueryKey,
     RQPageParam
   >({
-    queryKey: RQKEY(did || '', sortParam),
+    queryKey: RQKEY(did || '', sortParam, filter),
     async queryFn({pageParam}: {pageParam: RQPageParam}) {
       /*
-       * The vendored lexicon does not declare `sort`, so it is spread in only
-       * when set and the whole params object is asserted. lex forwards
-       * undeclared params verbatim but rejects an undeclared key whose value
-       * is `undefined`, hence the conditional spread.
+       * The vendored lexicon does not declare `sort` or `filter`, so they are
+       * spread in only when set and the whole params object is asserted. lex
+       * forwards undeclared params verbatim but rejects an undeclared key whose
+       * value is `undefined`, hence the conditional spreads.
        */
       return await client.call(app.bsky.graph.getFollowers, {
         actor: did || '',
         limit: PAGE_SIZE,
         cursor: pageParam,
         ...(sortParam ? {sort: sortParam} : {}),
+        ...(filter ? {filter} : {}),
       } as app.bsky.graph.getFollowers.$Params)
     },
     initialPageParam: undefined,
