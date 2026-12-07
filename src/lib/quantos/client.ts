@@ -2332,9 +2332,68 @@ async function quantzingApiFetch<T>(
         ?.message === 'string' &&
         String((payload?.error as Record<string, unknown>).message)) ||
       `Request failed (HTTP ${res.status})`
-    throw new Error(errMessage)
+    const err = new Error(errMessage) as QuantZingApiError
+    err.status = res.status
+    err.code = typeof payload?.error === 'string' ? payload.error : undefined
+    throw err
   }
   return payload as T
+}
+
+export type QuantZingApiError = Error & {status?: number; code?: string}
+
+export type QuantZingAccountSession = {
+  id: string
+  deviceLabel: string
+  ipPrefix: string
+  /** ISO 8601 timestamp. */
+  createdAt: string
+  /** ISO 8601 timestamp. */
+  lastUsedAt: string
+  current: boolean
+  /** Name of the app password the session signed in with, if any. */
+  appPassword: string | null
+}
+
+export type QuantZingAccountSessionsResponse = {
+  callerHasSession: boolean
+  canRevoke: boolean
+  sessions: QuantZingAccountSession[]
+}
+
+export async function listQuantZingAccountSessions(
+  accessJwt: string,
+): Promise<QuantZingAccountSessionsResponse> {
+  const data = await quantzingApiFetch<QuantZingAccountSessionsResponse>(
+    '/api/quantzing/account/sessions',
+    {method: 'GET', accessJwt},
+  )
+  return {
+    callerHasSession: !!data?.callerHasSession,
+    canRevoke: !!data?.canRevoke,
+    sessions: Array.isArray(data?.sessions) ? data.sessions : [],
+  }
+}
+
+export async function revokeQuantZingAccountSession(
+  params: {id: string; password: string},
+  accessJwt: string,
+): Promise<void> {
+  await quantzingApiFetch<{ok?: boolean}>(
+    '/api/quantzing/account/sessions/revoke',
+    {method: 'POST', accessJwt, body: params},
+  )
+}
+
+export async function revokeOtherQuantZingAccountSessions(
+  params: {password: string},
+  accessJwt: string,
+): Promise<{revoked: number}> {
+  const data = await quantzingApiFetch<{revoked?: number}>(
+    '/api/quantzing/account/sessions/revoke-others',
+    {method: 'POST', accessJwt, body: params},
+  )
+  return {revoked: Number(data?.revoked) || 0}
 }
 
 export function buildQuantZingBlobUrl(did: string, cid: string): string {
