@@ -288,7 +288,7 @@ msgstr "{0} (Account)"
 
 #. placeholder {0}: session.deviceLabel
 #. placeholder {1}: session.appPassword
-#: src/screens/Settings/Sessions.tsx:187
+#: src/screens/Settings/Sessions.tsx:186
 msgid "{0} (app password: {1})"
 msgstr "{0} (app password: {1})"
 
@@ -1551,10 +1551,10 @@ msgstr "Action reversed"
 msgid "Action taken"
 msgstr "Action taken"
 
-#. placeholder {0}: getTimeAgo(session.lastUsedAt, Date.now())
-#: src/screens/Settings/Sessions.tsx:184
-msgid "Active {0} ago"
-msgstr "Active {0} ago"
+#. placeholder {0}: formatTimeAgo(i18n, session.lastUsedAt)
+#: src/screens/Settings/Sessions.tsx:183
+msgid "Active {0}"
+msgstr "Active {0}"
 
 #. placeholder {0}: nav.index
 #. placeholder {1}: nav.previous
@@ -1563,7 +1563,7 @@ msgstr "Active {0} ago"
 msgid "Active index {0} (from {1}), {2} user navigation events"
 msgstr "Active index {0} (from {1}), {2} user navigation events"
 
-#: src/screens/Settings/Sessions.tsx:183
+#: src/screens/Settings/Sessions.tsx:182
 msgid "Active now"
 msgstr "Active now"
 
@@ -3075,8 +3075,8 @@ msgstr "Camera access needed"
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:87
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:242
 #: src/screens/Settings/components/ChangePasswordDialog.tsx:248
-#: src/screens/Settings/Sessions.tsx:352
-#: src/screens/Settings/Sessions.tsx:358
+#: src/screens/Settings/Sessions.tsx:351
+#: src/screens/Settings/Sessions.tsx:357
 #: src/screens/Settings/Settings.tsx:326
 #: src/screens/Takendown.tsx:102
 #: src/screens/Takendown.tsx:105
@@ -3778,7 +3778,7 @@ msgstr "Configured in <0>moderation settings</0>."
 msgid "Confirm"
 msgstr "Confirm"
 
-#: src/screens/Settings/Sessions.tsx:326
+#: src/screens/Settings/Sessions.tsx:325
 msgid "Confirm your password"
 msgstr "Confirm your password"
 
@@ -5513,7 +5513,7 @@ msgstr "Enter your name"
 msgid "Enter your password"
 msgstr "Enter your password"
 
-#: src/screens/Settings/Sessions.tsx:270
+#: src/screens/Settings/Sessions.tsx:269
 msgid "Enter your password to continue."
 msgstr "Enter your password to continue."
 
@@ -5564,7 +5564,7 @@ msgstr "Error: {error}"
 msgid "Events"
 msgstr "Events"
 
-#: src/screens/Settings/Sessions.tsx:312
+#: src/screens/Settings/Sessions.tsx:311
 msgid "Every other device and browser will be signed out. This one stays signed in."
 msgstr "Every other device and browser will be signed out. This one stays signed in."
 
@@ -7647,7 +7647,7 @@ msgstr "Include Zings made until this date"
 msgid "Include video timestamp ({videoTimestamp})"
 msgstr "Include video timestamp ({videoTimestamp})"
 
-#: src/screens/Settings/Sessions.tsx:258
+#: src/screens/Settings/Sessions.tsx:257
 msgid "Incorrect password."
 msgstr "Incorrect password."
 
@@ -8579,20 +8579,20 @@ msgstr "Locked"
 msgid "Log"
 msgstr "Log"
 
-#: src/screens/Settings/Sessions.tsx:220
-#: src/screens/Settings/Sessions.tsx:341
-#: src/screens/Settings/Sessions.tsx:347
+#: src/screens/Settings/Sessions.tsx:219
+#: src/screens/Settings/Sessions.tsx:340
+#: src/screens/Settings/Sessions.tsx:346
 msgid "Log out"
 msgstr "Log out"
 
 #. placeholder {0}: session.deviceLabel
-#: src/screens/Settings/Sessions.tsx:199
-#: src/screens/Settings/Sessions.tsx:215
+#: src/screens/Settings/Sessions.tsx:198
+#: src/screens/Settings/Sessions.tsx:214
 msgid "Log out of {0}"
 msgstr "Log out of {0}"
 
 #. placeholder {0}: target.session.deviceLabel
-#: src/screens/Settings/Sessions.tsx:254
+#: src/screens/Settings/Sessions.tsx:253
 msgid "Log out of {0}?"
 msgstr "Log out of {0}?"
 
@@ -8601,7 +8601,7 @@ msgstr "Log out of {0}?"
 msgid "Log out of all other sessions"
 msgstr "Log out of all other sessions"
 
-#: src/screens/Settings/Sessions.tsx:255
+#: src/screens/Settings/Sessions.tsx:254
 msgid "Log out of all other sessions?"
 msgstr "Log out of all other sessions?"
 
@@ -8609,7 +8609,7 @@ msgstr "Log out of all other sessions?"
 msgid "Logged out"
 msgstr "Logged out"
 
-#: src/screens/Settings/Sessions.tsx:283
+#: src/screens/Settings/Sessions.tsx:282
 msgid "Logged out of all other sessions"
 msgstr "Logged out of all other sessions"
 
@@ -9646,7 +9646,7 @@ msgstr "No one but the author can quote this Zing."
 msgid "No one can send messages"
 msgstr "No one can send messages"
 
-#: src/screens/Settings/Sessions.tsx:284
+#: src/screens/Settings/Sessions.tsx:283
 msgid "No other sessions to log out of"
 msgstr "No other sessions to log out of"
 
@@ -10269,7 +10269,7 @@ msgstr "Opens {0} outside QuantZing"
 msgid "Opens {displayName} feed"
 msgstr "Opens {displayName} feed"
 
-#: src/screens/Settings/Sessions.tsx:200
+#: src/screens/Settings/Sessions.tsx:199
 msgid "Opens a confirmation to end this session"
 msgstr "Opens a confirmation to end this session"
 
@@ -10538,8 +10538,8 @@ msgstr "Party GIFs"
 #: src/screens/Settings/AccountSettings.tsx:143
 #: src/screens/Settings/AccountSettings.tsx:147
 #: src/screens/Settings/components/DeleteAccountDialog.tsx:292
+#: src/screens/Settings/Sessions.tsx:328
 #: src/screens/Settings/Sessions.tsx:329
-#: src/screens/Settings/Sessions.tsx:330
 #: src/screens/Signup/StepInfo/index.tsx:328
 msgid "Password"
 msgstr "Password"
@@ -13124,7 +13124,7 @@ msgstr "Sent to our phone number verification provider Plivo"
 msgid "Server address"
 msgstr "Server address"
 
-#: src/screens/Settings/Sessions.tsx:277
+#: src/screens/Settings/Sessions.tsx:276
 msgid "Session logged out"
 msgstr "Session logged out"
 
@@ -13620,7 +13620,7 @@ msgstr "Sign in to request access to this group chat."
 msgid "Sign in to view post"
 msgstr "Sign in to view Zing"
 
-#: src/screens/Settings/Sessions.tsx:263
+#: src/screens/Settings/Sessions.tsx:262
 msgid "Sign in with your account password to log out of other sessions."
 msgstr "Sign in with your account password to log out of other sessions."
 
@@ -14467,7 +14467,7 @@ msgstr "Thanks! You're all set."
 msgid "That contains the following:"
 msgstr "That contains the following:"
 
-#: src/screens/Settings/Sessions.tsx:307
+#: src/screens/Settings/Sessions.tsx:306
 msgid "That device will be signed out and will need your password to sign in again."
 msgstr "That device will be signed out and will need your password to sign in again."
 
@@ -14475,7 +14475,7 @@ msgstr "That device will be signed out and will need your password to sign in ag
 msgid "That doesn’t look like a link. Try something like yoursite.com."
 msgstr "That doesn’t look like a link. Try something like yoursite.com."
 
-#: src/screens/Settings/Sessions.tsx:292
+#: src/screens/Settings/Sessions.tsx:291
 msgid "That session has already ended"
 msgstr "That session has already ended"
 
@@ -15346,8 +15346,8 @@ msgid "To automatically match your phone contacts, open QuantZing in the iOS or 
 msgstr "To automatically match your phone contacts, open QuantZing in the iOS or Android mobile app."
 
 #: src/screens/Settings/AccountInformation.tsx:102
-msgid "To change these details, go back to Account. Your account password is required to change your password or email."
-msgstr "To change these details, go back to Account. Your account password is required to change your password or email."
+msgid "To change these details, go back to Account. Changing your email or password requires a code sent to your email."
+msgstr "To change these details, go back to Account. Changing your email or password requires a code sent to your email."
 
 #: src/screens/Settings/components/DisableEmail2FADialog.tsx:108
 msgid "To disable the email 2FA method, please verify your access to the email address."
@@ -15398,7 +15398,7 @@ msgstr "Toggle to enable or disable adult content"
 msgid "Toggles the sound"
 msgstr "Toggles the sound"
 
-#: src/screens/Settings/Sessions.tsx:260
+#: src/screens/Settings/Sessions.tsx:259
 msgid "Too many attempts. Please try again later."
 msgstr "Too many attempts. Please try again later."
 
