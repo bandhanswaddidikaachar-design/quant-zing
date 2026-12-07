@@ -1048,6 +1048,9 @@ export class QuantZingStore {
         ORDER BY last_used_at DESC
         LIMIT 200
       `),
+      listAccountSessionSids: db.prepare(
+        'SELECT sid FROM account_sessions WHERE did = ? AND revoked_at IS NULL AND expires_at > ?',
+      ),
       touchAccountSession: db.prepare(
         'UPDATE account_sessions SET last_used_at = ?, expires_at = MAX(expires_at, ?) WHERE sid = ? AND revoked_at IS NULL',
       ),
@@ -2420,7 +2423,9 @@ export class QuantZingStore {
     )
     if (Date.now() - (this.lastSessionPruneMs || 0) > 60 * 60 * 1000) {
       this.lastSessionPruneMs = Date.now()
-      this._stmts.pruneAccountSessions.run(nowSec, nowSec - 30 * 24 * 60 * 60)
+      // Revoked rows outlive the 90-day refresh TTL so a replayed legacy
+      // refresh token cannot recreate its (deterministic) session row.
+      this._stmts.pruneAccountSessions.run(nowSec, nowSec - 91 * 24 * 60 * 60)
     }
   }
 
@@ -2433,6 +2438,15 @@ export class QuantZingStore {
     if (!did) return []
     const nowSec = Math.floor(Date.now() / 1000)
     return this._stmts.listAccountSessions.all(String(did), nowSec)
+  }
+
+  // Uncapped: revoke must reach sessions beyond the 200-row display list.
+  listAccountSessionSids(did) {
+    if (!did) return []
+    const nowSec = Math.floor(Date.now() / 1000)
+    return this._stmts.listAccountSessionSids
+      .all(String(did), nowSec)
+      .map(r => r.sid)
   }
 
   touchAccountSession(sid, expiresAtSec = 0) {

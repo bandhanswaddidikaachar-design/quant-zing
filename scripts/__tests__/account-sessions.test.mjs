@@ -399,6 +399,178 @@ await runTest('new logins after revoke-others still work', async () => {
   assert.equal(list.body.sessions.length, 2)
 })
 
+// --- Review fixes -----------------------------------------------------------
+
+async function loginFrom(identifier, password, ua, ip) {
+  const res = await call({
+    method: 'POST',
+    url: '/xrpc/com.atproto.server.createSession',
+    body: {identifier, password},
+    ua,
+    ip,
+  })
+  assert.equal(res.statusCode, 200, `login failed: ${JSON.stringify(res.body)}`)
+  return res.body
+}
+
+async function callRaw({method = 'POST', url, token, raw}) {
+  const req = createMockReq({method, url, headers: {authorization: `Bearer ${token}`}})
+  const payload = Buffer.from(raw)
+  const stream = Readable.from([payload])
+  Object.assign(stream, {
+    method: req.method,
+    url: req.url,
+    headers: req.headers,
+    socket: req.socket,
+  })
+  const res = createMockRes()
+  await handleQuantZingPds(stream, res)
+  return res
+}
+
+function sidOf(jwt) {
+  const part = jwt.split('.')[1]
+  return JSON.parse(Buffer.from(part, 'base64url').toString('utf8')).sid
+}
+
+const publicId = sid =>
+  crypto.createHash('sha256').update(`qz-session:${sid}`).digest('hex').slice(0, 24)
+
+const refresh = token =>
+  call({
+    method: 'POST',
+    url: '/xrpc/com.atproto.server.refreshSession',
+    token,
+    ua: UA_IPHONE,
+  })
+
+await runTest('ipPrefixForDisplay never exposes host groups after ::', () => {
+  assert.equal(ipPrefixForDisplay('2001:db8::1'), '2001:db8::*')
+  assert.equal(ipPrefixForDisplay('2001:db8:abcd:12::1'), '2001:db8:abcd::*')
+  assert.equal(ipPrefixForDisplay('fe80::1%eth0'), 'fe80::*')
+  assert.equal(ipPrefixForDisplay('::1'), '')
+})
+
+const CAROL_PW = 'carol-tr0ub4dor-3'
+const carol = makeAccount(store, {
+  did: 'did:plc:carolsessionstest00000001',
+  handle: 'carol.quantzing.com',
+  password: CAROL_PW,
+})
+const carolWeb = await loginFrom(carol.handle, CAROL_PW, UA_CHROME_WIN, '198.51.100.10')
+const carolStolen = await loginFrom(carol.handle, CAROL_PW, UA_IPHONE, '198.51.100.11')
+
+await runTest('a JSON null body is rejected as a bad password, not a 500', async () => {
+  const res = await callRaw({
+    url: `${SESSIONS}/revoke`,
+    token: carolWeb.accessJwt,
+    raw: 'null',
+  })
+  assert.equal(res.statusCode, 401, JSON.stringify(res.body))
+  assert.equal(res.body.error, 'InvalidPassword')
+})
+
+await runTest('password guessing from one session cannot block the owner from revoking it', async () => {
+  for (let i = 0; i < 10; i++) {
+    const r = await call({
+      method: 'POST',
+      url: `${SESSIONS}/revoke-others`,
+      token: carolStolen.accessJwt,
+      body: {password: `wrong-${i}`},
+    })
+    assert.equal(r.statusCode, 401)
+  }
+  const limited = await call({
+    method: 'POST',
+    url: `${SESSIONS}/revoke-others`,
+    token: carolStolen.accessJwt,
+    body: {password: CAROL_PW},
+  })
+  assert.equal(limited.statusCode, 429)
+  const res = await call({
+    method: 'POST',
+    url: `${SESSIONS}/revoke`,
+    token: carolWeb.accessJwt,
+    body: {password: CAROL_PW, id: publicId(sidOf(carolStolen.accessJwt))},
+  })
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body))
+  const after = await call({url: SESSIONS, token: carolStolen.accessJwt})
+  assert.equal(after.statusCode, 401)
+})
+
+const DAVE_PW = 'dave-hunter2-hunter2'
+const dave = makeAccount(store, {
+  did: 'did:plc:davesessionstest000000001',
+  handle: 'dave.quantzing.com',
+  password: DAVE_PW,
+})
+
+await runTest('sessions outside the 200-row list are still current and revocable', async () => {
+  const daveWeb = await loginFrom(dave.handle, DAVE_PW, UA_CHROME_WIN, '198.51.100.20')
+  const currentSid = sidOf(daveWeb.accessJwt)
+  const targetSid = 'dave-old-target-session-0001'
+  store.createAccountSession({sid: targetSid, did: dave.did, deviceLabel: 'Old'})
+  for (let i = 0; i < 205; i++) {
+    store.createAccountSession({sid: `dave-bulk-${i}`, did: dave.did, deviceLabel: 'Bulk'})
+  }
+  const future = Math.floor(Date.now() / 1000) + 3600
+  store.db
+    .prepare('UPDATE account_sessions SET last_used_at = ? WHERE did = ? AND sid LIKE ?')
+    .run(future, dave.did, 'dave-bulk-%')
+  store.db
+    .prepare('UPDATE account_sessions SET last_used_at = 1 WHERE sid IN (?, ?)')
+    .run(currentSid, targetSid)
+
+  const list = await call({url: SESSIONS, token: daveWeb.accessJwt})
+  assert.equal(list.statusCode, 200)
+  assert.equal(list.body.callerHasSession, true)
+  assert.equal(list.body.canRevoke, true)
+  assert.ok(list.body.sessions.some(s => s.current))
+
+  const res = await call({
+    method: 'POST',
+    url: `${SESSIONS}/revoke`,
+    token: daveWeb.accessJwt,
+    body: {password: DAVE_PW, id: publicId(targetSid)},
+  })
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body))
+  assert.ok(store.getAccountSession(targetSid).revoked_at != null)
+})
+
+const ERIN_PW = 'erin-legacy-replay-5'
+const erin = makeAccount(store, {
+  did: 'did:plc:erinsessionstest000000001',
+  handle: 'erin.quantzing.com',
+  password: ERIN_PW,
+})
+const erinLegacyRefresh = signJwt(store, {
+  did: erin.did,
+  scope: 'com.atproto.refresh',
+  ttlSeconds: 3600,
+  tv: 1,
+})
+
+await runTest('replaying a legacy refresh token reuses one session and stays revoked', async () => {
+  const erinWeb = await loginFrom(erin.handle, ERIN_PW, UA_CHROME_WIN, '198.51.100.30')
+  const first = await refresh(erinLegacyRefresh)
+  assert.equal(first.statusCode, 200, JSON.stringify(first.body))
+  const second = await refresh(erinLegacyRefresh)
+  assert.equal(second.statusCode, 200, JSON.stringify(second.body))
+  assert.equal(sidOf(first.body.accessJwt), sidOf(second.body.accessJwt))
+  const list = await call({url: SESSIONS, token: erinWeb.accessJwt})
+  assert.equal(list.body.sessions.length, 2)
+
+  const res = await call({
+    method: 'POST',
+    url: `${SESSIONS}/revoke`,
+    token: erinWeb.accessJwt,
+    body: {password: ERIN_PW, id: publicId(sidOf(first.body.accessJwt))},
+  })
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body))
+  const replay = await refresh(erinLegacyRefresh)
+  assert.equal(replay.statusCode, 401, JSON.stringify(replay.body))
+})
+
 closeAllStores()
 try {
   fs.rmSync(tempDir, {recursive: true, force: true})

@@ -883,7 +883,10 @@ export function ipPrefixForDisplay(ip) {
     return `${raw.split('.').slice(0, 3).join('.')}.*`
   }
   if (raw.includes(':')) {
-    const groups = raw.split(':').filter(Boolean).slice(0, 3)
+    // Only groups before a '::' are network-side; '2001:db8::1' must not
+    // expose the host part, and a '%zone' suffix is dropped.
+    const head = raw.split('%')[0].split('::')[0]
+    const groups = head.split(':').filter(Boolean).slice(0, 3)
     return groups.length ? `${groups.join(':')}::*` : ''
   }
   return ''
@@ -911,6 +914,43 @@ function publicSessionId(sid) {
     .update(`qz-session:${sid}`)
     .digest('hex')
     .slice(0, 24)
+}
+
+// A pre-sessions (sid-less) refresh token always upgrades into the same
+// session row, so replaying it cannot mint fresh sessions or bring back a
+// session that was revoked. Returns '' when the row exists but is no longer
+// usable (revoked, expired, or another account's).
+function upgradeLegacySession(store, req, did, jti) {
+  if (!jti || typeof store?.getAccountSession !== 'function') {
+    return startAccountSession(store, req, did)
+  }
+  const sid = crypto
+    .createHash('sha256')
+    .update(`qz-legacy-session:${jti}`)
+    .digest('hex')
+    .slice(0, 32)
+  const existing = store.getAccountSession(sid)
+  if (!existing) {
+    if (typeof store.createAccountSession !== 'function') return null
+    store.createAccountSession({
+      sid,
+      did,
+      expiresAtSec: Math.floor(Date.now() / 1000) + REFRESH_TOKEN_TTL_SECONDS,
+      deviceLabel: describeUserAgent(req?.headers?.['user-agent']),
+      ipPrefix: ipPrefixForDisplay(getClientIp(req)),
+      appPasswordName: null,
+    })
+    return sid
+  }
+  const nowSec = Math.floor(Date.now() / 1000)
+  if (
+    existing.did !== did ||
+    existing.revoked_at != null ||
+    Number(existing.expires_at) <= nowSec
+  ) {
+    return ''
+  }
+  return sid
 }
 
 const sessionTouchAt = new Map()
@@ -5581,9 +5621,23 @@ export async function handleQuantZingPds(req, res) {
         typeof store.listAccountSessions === 'function'
           ? store.listAccountSessions(did)
           : []
-      const currentRow = currentSid
-        ? rows.find(r => r.sid === currentSid) || null
-        : null
+      // Look the caller's row up directly: the list is capped at 200 rows,
+      // and a session outside it must still be recognised as current.
+      const nowSecForSessions = Math.floor(Date.now() / 1000)
+      const ownRow =
+        currentSid && typeof store.getAccountSession === 'function'
+          ? store.getAccountSession(currentSid)
+          : null
+      const currentRow =
+        ownRow &&
+        ownRow.did === did &&
+        ownRow.revoked_at == null &&
+        Number(ownRow.expires_at) > nowSecForSessions
+          ? ownRow
+          : null
+      if (currentRow && !rows.some(r => r.sid === currentSid)) {
+        rows.unshift(currentRow)
+      }
 
       if (pathname === '/api/quantzing/account/sessions' && method === 'GET') {
         const toIso = sec => new Date(Number(sec) * 1000).toISOString()
@@ -5613,16 +5667,6 @@ export async function handleQuantZingPds(req, res) {
         sendXrpcError(req, res, 404, 'NotFound', 'Unknown sessions endpoint')
         return true
       }
-      if (
-        enforceRateLimit(req, res, {
-          bucketKey: `reauth:${did}`,
-          maxRequests: 10,
-          windowMs: 15 * 60 * 1000,
-          sendJson,
-        })
-      ) {
-        return true
-      }
       if (!currentRow) {
         // Pre-sessions token: the client refreshes once (which creates a
         // session row) and retries, so the caller cannot log itself out.
@@ -5645,7 +5689,20 @@ export async function handleQuantZingPds(req, res) {
         )
         return true
       }
-      const body = await readJsonBody(req)
+      // Keyed per session so a stolen session guessing passwords cannot lock
+      // the owner out of revoking it from another device.
+      if (
+        enforceRateLimit(req, res, {
+          bucketKey: `reauth:${did}:${currentSid}`,
+          maxRequests: 10,
+          windowMs: 15 * 60 * 1000,
+          sendJson,
+        })
+      ) {
+        return true
+      }
+      const rawBody = await readJsonBody(req)
+      const body = rawBody && typeof rawBody === 'object' ? rawBody : {}
       const password = typeof body.password === 'string' ? body.password : ''
       const passwordOk = password
         ? await verifyPasswordAsync(
@@ -5667,9 +5724,13 @@ export async function handleQuantZingPds(req, res) {
       }
 
       const targetId = String(body.id || '').trim()
-      const target = targetId
-        ? rows.find(r => publicSessionId(r.sid) === targetId)
+      const targetSid = targetId
+        ? (typeof store.listAccountSessionSids === 'function'
+            ? store.listAccountSessionSids(did)
+            : rows.map(r => r.sid)
+          ).find(sid => publicSessionId(sid) === targetId) || null
         : null
+      const target = targetSid ? {sid: targetSid} : null
       if (!target) {
         sendXrpcError(req, res, 404, 'NotFound', 'Session not found')
         return true
@@ -8094,7 +8155,17 @@ export async function handleQuantZingPds(req, res) {
       const refreshSid =
         typeof auth.payload?.sid === 'string' && auth.payload.sid
           ? auth.payload.sid
-          : startAccountSession(store, req, account.did)
+          : upgradeLegacySession(store, req, account.did, auth.payload?.jti)
+      if (refreshSid === '') {
+        sendXrpcError(
+          req,
+          res,
+          401,
+          'ExpiredToken',
+          'This session has been logged out',
+        )
+        return true
+      }
       if (refreshSid && typeof store.touchAccountSession === 'function') {
         store.touchAccountSession(
           refreshSid,

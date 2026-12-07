@@ -3,7 +3,7 @@ import {View} from 'react-native'
 import {Trans, useLingui} from '@lingui/react/macro'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 
-import {useGetTimeAgo} from '#/lib/hooks/useTimeAgo'
+import {formatTimeAgo} from '#/lib/hooks/useTimeAgo'
 import {type QuantZingAccountSession} from '#/lib/quantos/client'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {cleanError} from '#/lib/strings/errors'
@@ -176,12 +176,11 @@ function SessionRow({
   session: QuantZingAccountSession
   onLogOut?: () => void
 }) {
-  const {t: l} = useLingui()
-  const getTimeAgo = useGetTimeAgo()
+  const {t: l, i18n} = useLingui()
   const icon = isMobileDevice(session.deviceLabel) ? PhoneIcon : GlobeIcon
   const lastActive = session.current
     ? l`Active now`
-    : l`Active ${getTimeAgo(session.lastUsedAt, Date.now())} ago`
+    : l`Active ${formatTimeAgo(i18n, session.lastUsedAt)}`
   const details = [session.ipPrefix, lastActive].filter(Boolean).join(' · ')
   const title = session.appPassword
     ? l`${session.deviceLabel} (app password: ${session.appPassword})`

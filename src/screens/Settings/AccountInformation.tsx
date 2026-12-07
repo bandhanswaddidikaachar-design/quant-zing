@@ -100,8 +100,8 @@ export function AccountInformationScreen({}: Props) {
             <Text
               style={[a.text_sm, a.leading_snug, a.flex_1, t.atoms.text_contrast_medium]}>
               <Trans>
-                To change these details, go back to Account. Your account
-                password is required to change your password or email.
+                To change these details, go back to Account. Changing your
+                email or password requires a code sent to your email.
               </Trans>
             </Text>
           </SettingsList.Item>
