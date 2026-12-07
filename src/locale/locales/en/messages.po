@@ -2844,6 +2844,7 @@ msgstr "Blur images"
 msgid "Blur images and filter from feeds"
 msgstr "Blur images and filter from feeds"
 
+#: src/components/PostControls/PostAnalyticsDialog.tsx:74
 #: src/screens/Bookmarks.tsx:88
 msgid "Bookmarks"
 msgstr "Bookmarks"
@@ -3069,9 +3070,9 @@ msgstr "Cancel search"
 msgid "Cancels signing in so you can check your username"
 msgstr "Cancels signing in so you can check your username"
 
-#: src/components/PostControls/index.tsx:115
-#: src/components/PostControls/index.tsx:141
-#: src/components/PostControls/index.tsx:165
+#: src/components/PostControls/index.tsx:117
+#: src/components/PostControls/index.tsx:143
+#: src/components/PostControls/index.tsx:167
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:69
 #: src/state/shell/composer/index.tsx:128
 msgid "Cannot interact with a blocked user"
@@ -4811,6 +4812,8 @@ msgid "Discover top creators, follow topics you love, or invite friends directly
 msgstr "Discover top creators, follow topics you love, or invite friends directly to QuantZing."
 
 #: src/components/Dialog/index.tsx:619
+#: src/components/PostControls/PostAnalyticsDialog.tsx:138
+#: src/components/PostControls/PostAnalyticsDialog.tsx:144
 #: src/features/inviteFriends/components/FollowersPromoBanner.tsx:97
 msgid "Dismiss"
 msgstr "Dismiss"
@@ -5375,6 +5378,14 @@ msgstr "End of feed"
 #: src/screens/Atmosphere/ActivityTab/components/LivestreamCard.tsx:168
 msgid "ENDED"
 msgstr "ENDED"
+
+#: src/components/PostControls/PostAnalyticsDialog.tsx:64
+msgid "Engagement rate"
+msgstr "Engagement rate"
+
+#: src/components/PostControls/PostAnalyticsDialog.tsx:61
+msgid "Engagements"
+msgstr "Engagements"
 
 #: src/view/com/composer/videos/SubtitleDialog.tsx:182
 msgid "Ensure you have selected a language for each caption file."
@@ -7476,6 +7487,14 @@ msgstr "Import contacts to find your friends"
 msgid "Imported on {0}"
 msgstr "Imported on {0}"
 
+#: src/components/PostControls/PostAnalyticsDialog.tsx:60
+msgid "Impressions"
+msgstr "Impressions"
+
+#: src/components/PostControls/PostAnalyticsDialog.tsx:118
+msgid "Impressions count unique viewers who saw this post. Engagements are likes, reposts, replies, quotes and bookmarks."
+msgstr "Impressions count unique viewers who saw this post. Engagements are likes, reposts, replies, quotes and bookmarks."
+
 #: src/ageAssurance/components/NoAccessScreen.tsx:283
 msgid "In order to provide an age-appropriate experience, we need to know your birthdate. This is a one-time thing, and your data will be kept private."
 msgstr "In order to provide an age-appropriate experience, we need to know your birthdate. This is a one-time thing, and your data will be kept private."
@@ -8088,7 +8107,7 @@ msgstr "Like"
 
 #. Accessibility label for the like button when the post has not been liked, verb form followed by number of likes and noun form
 #. placeholder {0}: post.likeCount || 0
-#: src/components/PostControls/index.tsx:274
+#: src/components/PostControls/index.tsx:276
 msgid "Like ({0, plural, one {# like} other {# likes}})"
 msgstr "Like ({0, plural, one {# like} other {# likes}})"
 
@@ -8152,6 +8171,7 @@ msgstr "Liked by {0} and {1}"
 msgid "Liked by {likeCount, plural, one {# user} other {# users}}"
 msgstr "Liked by {likeCount, plural, one {# user} other {# users}}"
 
+#: src/components/PostControls/PostAnalyticsDialog.tsx:70
 #: src/lib/hooks/useNotificationHandler.ts:159
 #: src/screens/Settings/NotificationSettings/index.tsx:162
 #: src/screens/Settings/NotificationSettings/index.tsx:317
@@ -10858,6 +10878,11 @@ msgstr "Zing a video Zing"
 msgid "Post a Zing"
 msgstr "Zing a Zing"
 
+#: src/components/PostControls/PostAnalyticsDialog.tsx:26
+#: src/components/PostControls/PostAnalyticsDialog.tsx:80
+msgid "Post analytics"
+msgstr "Post analytics"
+
 #: src/view/com/composer/Composer.tsx:1595
 msgid "Post anyway"
 msgstr "Zing anyway"
@@ -11335,6 +11360,7 @@ msgstr "Quote Zing was successfully detached"
 msgid "Quote posts disabled"
 msgstr "Quote Zings disabled"
 
+#: src/components/PostControls/PostAnalyticsDialog.tsx:73
 #: src/lib/hooks/useNotificationHandler.ts:187
 #: src/screens/Post/PostQuotes.tsx:33
 #: src/screens/Settings/NotificationSettings/index.tsx:206
@@ -11842,6 +11868,7 @@ msgstr "Replied-to message, tap to scroll to it"
 
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:271
 #: src/components/activity-notifications/SubscribeProfileDialog.tsx:283
+#: src/components/PostControls/PostAnalyticsDialog.tsx:72
 #: src/lib/hooks/useNotificationHandler.ts:173
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:218
 #: src/screens/Settings/NotificationSettings/index.tsx:184
@@ -11876,7 +11903,7 @@ msgstr "Reply"
 
 #. Accessibility label for the reply button, verb form followed by number of replies and noun form
 #. placeholder {0}: post.replyCount || 0
-#: src/components/PostControls/index.tsx:230
+#: src/components/PostControls/index.tsx:232
 msgid "Reply ({0, plural, one {# reply} other {# replies}})"
 msgstr "Reply ({0, plural, one {# reply} other {# replies}})"
 
@@ -12090,6 +12117,7 @@ msgstr "Rezinged"
 msgid "Reposted By"
 msgstr "Rezinged By"
 
+#: src/components/PostControls/PostAnalyticsDialog.tsx:71
 #: src/lib/hooks/useNotificationHandler.ts:166
 #: src/screens/Settings/NotificationSettings/index.tsx:217
 #: src/screens/Settings/NotificationSettings/index.tsx:358
@@ -15151,6 +15179,10 @@ msgstr "Timeline"
 msgid "Timelines and pinned topics"
 msgstr "Timelines and pinned topics"
 
+#: src/components/PostControls/PostAnalyticsDialog.tsx:128
+msgid "Times this post was seen. Only the author can see the full analytics for this post."
+msgstr "Times this post was seen. Only the author can see the full analytics for this post."
+
 #: src/components/SendErrorReportDialog.tsx:68
 #: src/features/profileLinks/components/LinkFormDialog.tsx:370
 msgid "Title"
@@ -15569,7 +15601,7 @@ msgstr "Unlike"
 
 #. Accessibility label for the like button when the post has been liked, verb followed by number of likes and noun
 #. placeholder {0}: post.likeCount || 0
-#: src/components/PostControls/index.tsx:266
+#: src/components/PostControls/index.tsx:268
 msgid "Unlike ({0, plural, one {# like} other {# likes}})"
 msgstr "Unlike ({0, plural, one {# like} other {# likes}})"
 
@@ -16306,6 +16338,15 @@ msgstr "View photos in {title}"
 msgid "View post"
 msgstr "View Zing"
 
+#: src/components/PostControls/index.tsx:684
+msgid "View post analytics"
+msgstr "View post analytics"
+
+#. Accessibility label for the views counter on a post. Opens post analytics.
+#: src/components/PostControls/index.tsx:676
+msgid "View post analytics ({viewCount, plural, one {# view} other {# views}})"
+msgstr "View post analytics ({viewCount, plural, one {# view} other {# views}})"
+
 #: src/components/ProfileHoverCard/index.web.tsx:499
 #: src/components/ProfileHoverCard/index.web.tsx:519
 #: src/components/ProfileHoverCard/index.web.tsx:546
@@ -16383,6 +16424,10 @@ msgstr "View your muted accounts"
 #: src/components/verification/VerificationCheckButton.tsx:102
 msgid "View your QuantZing verifications"
 msgstr "View your QuantZing verifications"
+
+#: src/components/PostControls/PostAnalyticsDialog.tsx:80
+msgid "Views"
+msgstr "Views"
 
 #: src/components/images/AutoSizedImage.tsx:235
 #: src/components/images/AutoSizedImage.tsx:267

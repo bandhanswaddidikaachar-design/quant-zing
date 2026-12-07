@@ -23,6 +23,7 @@ import {
 } from '#/state/shell/progress-guide'
 import {EventStopper} from '#/view/com/util/EventStopper'
 import {atoms as a, useBreakpoints, useTheme} from '#/alf'
+import * as Dialog from '#/components/Dialog'
 import {Reply_Stroke2_Corner0_Rounded as Bubble} from '#/components/icons/Reply'
 import {Sparkle_Stroke2_Corner0_Rounded as SparkleIcon} from '#/components/icons/Sparkle'
 import {useFormatPostStatCount} from '#/components/PostControls/util'
@@ -35,6 +36,7 @@ import {useFeedItemFeedback} from '#/features/feedFeedback'
 import {app} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {BookmarkButton} from './BookmarkButton'
+import {PostAnalyticsDialog} from './PostAnalyticsDialog'
 import {
   PostControlButton,
   PostControlButtonIcon,
@@ -298,6 +300,7 @@ let PostControls = ({
           </PostControlButton>
         </View>
         <PostViewsCounter
+          post={post}
           viewCount={viewCount}
           big={big}
           gtPhone={gtPhone}
@@ -618,10 +621,7 @@ export function AskQuantyButton({
         label="Ask Quanty about this Zing"
         accessibilityHint=""
         style={style}>
-        <PostControlButtonIcon
-          icon={SparkleIcon}
-          style={{color: '#1D9BF0'}}
-        />
+        <PostControlButtonIcon icon={SparkleIcon} style={{color: '#1D9BF0'}} />
       </PostControlButton>
     </EventStopper>
   )
@@ -635,11 +635,7 @@ function AnalyticsChartIcon({
   fill?: string
 }) {
   return (
-    <Svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      aria-hidden={true}>
+    <Svg width={size} height={size} viewBox="0 0 24 24" aria-hidden={true}>
       <Path
         d="M8.75 21V3h2v18h-2zM18 21V8.5h2V21h-2zM4 21l.004-10h2L6 21H4z"
         fill={fill}
@@ -649,62 +645,80 @@ function AnalyticsChartIcon({
 }
 
 function PostViewsCounter({
+  post,
   viewCount,
   big,
   gtPhone,
   t,
 }: {
+  post: Shadow<app.bsky.feed.defs.PostView>
   viewCount: number
   big?: boolean
   gtPhone: boolean
   t: ReturnType<typeof useTheme>
 }) {
+  const {t: l} = useLingui()
   const [hovered, setHovered] = useState(false)
   const formatPostStatCount = useFormatPostStatCount()
-  const activeColor = '#1D9BF0'
+  const analyticsControl = Dialog.useDialogControl()
+  const activeColor = t.palette.primary_500
   const currentColor = hovered ? activeColor : t.palette.contrast_500
 
   return (
     <View style={[a.flex_1, a.align_start]}>
-      <Pressable
-        accessible
-        accessibilityRole="button"
-        accessibilityLabel={
-          viewCount > 0
-            ? `${formatPostStatCount(viewCount)} ${viewCount === 1 ? 'view' : 'views'}`
-            : 'Views'
-        }
-        accessibilityHint=""
-        onHoverIn={() => setHovered(true)}
-        onHoverOut={() => setHovered(false)}
-        style={[
-          a.flex_row,
-          a.align_center,
-          a.rounded_full,
-          gtPhone ? a.gap_xs : {gap: 2},
-          {
-            paddingVertical: 5,
-            paddingHorizontal: gtPhone ? 6 : 4,
-            backgroundColor: hovered ? 'rgba(29, 155, 240, 0.1)' : 'transparent',
-          },
-        ]}>
-        <AnalyticsChartIcon size={big ? 20 : 17} fill={currentColor} />
-        {viewCount > 0 && (
-          <Text
-            testID="viewCount"
-            style={[
-              a.user_select_none,
-              big ? a.text_md : a.text_sm,
-              {
-                color: currentColor,
-                includeFontPadding: false,
-                textAlignVertical: 'center',
-              },
-            ]}>
-            {formatPostStatCount(viewCount)}
-          </Text>
-        )}
-      </Pressable>
+      <EventStopper onKeyDown={false}>
+        <Pressable
+          testID="viewCountBtn"
+          accessible
+          accessibilityRole="button"
+          accessibilityLabel={
+            viewCount > 0
+              ? l({
+                  message: `View post analytics (${plural(viewCount, {
+                    one: '# view',
+                    other: '# views',
+                  })})`,
+                  comment:
+                    'Accessibility label for the views counter on a post. Opens post analytics.',
+                })
+              : l`View post analytics`
+          }
+          accessibilityHint=""
+          onPress={() => analyticsControl.open()}
+          onHoverIn={() => setHovered(true)}
+          onHoverOut={() => setHovered(false)}
+          style={[
+            a.flex_row,
+            a.align_center,
+            a.rounded_full,
+            gtPhone ? a.gap_xs : {gap: 2},
+            {
+              paddingVertical: 5,
+              paddingHorizontal: gtPhone ? 6 : 4,
+              backgroundColor: hovered
+                ? 'rgba(29, 155, 240, 0.1)'
+                : 'transparent',
+            },
+          ]}>
+          <AnalyticsChartIcon size={big ? 20 : 17} fill={currentColor} />
+          {viewCount > 0 && (
+            <Text
+              testID="viewCount"
+              style={[
+                a.user_select_none,
+                big ? a.text_md : a.text_sm,
+                {
+                  color: currentColor,
+                  includeFontPadding: false,
+                  textAlignVertical: 'center',
+                },
+              ]}>
+              {formatPostStatCount(viewCount)}
+            </Text>
+          )}
+        </Pressable>
+        <PostAnalyticsDialog control={analyticsControl} post={post} />
+      </EventStopper>
     </View>
   )
 }
