@@ -7493,7 +7493,7 @@ msgstr "Impressions"
 
 #: src/components/PostControls/PostAnalyticsDialog.tsx:118
 msgid "Impressions count unique viewers who saw this post. Engagements are likes, reposts, replies, quotes and bookmarks."
-msgstr "Impressions count unique viewers who saw this post. Engagements are likes, reposts, replies, quotes and bookmarks."
+msgstr "Impressions count unique viewers who saw this Zing. Engagements are likes, rezings, replies, quotes and bookmarks."
 
 #: src/ageAssurance/components/NoAccessScreen.tsx:283
 msgid "In order to provide an age-appropriate experience, we need to know your birthdate. This is a one-time thing, and your data will be kept private."
@@ -10881,7 +10881,7 @@ msgstr "Zing a Zing"
 #: src/components/PostControls/PostAnalyticsDialog.tsx:26
 #: src/components/PostControls/PostAnalyticsDialog.tsx:80
 msgid "Post analytics"
-msgstr "Post analytics"
+msgstr "Zing analytics"
 
 #: src/view/com/composer/Composer.tsx:1595
 msgid "Post anyway"
@@ -15181,7 +15181,7 @@ msgstr "Timelines and pinned topics"
 
 #: src/components/PostControls/PostAnalyticsDialog.tsx:128
 msgid "Times this post was seen. Only the author can see the full analytics for this post."
-msgstr "Times this post was seen. Only the author can see the full analytics for this post."
+msgstr "Times this Zing was seen. Only the author can see the full analytics for this Zing."
 
 #: src/components/SendErrorReportDialog.tsx:68
 #: src/features/profileLinks/components/LinkFormDialog.tsx:370
@@ -16340,12 +16340,12 @@ msgstr "View Zing"
 
 #: src/components/PostControls/index.tsx:684
 msgid "View post analytics"
-msgstr "View post analytics"
+msgstr "View Zing analytics"
 
 #. Accessibility label for the views counter on a post. Opens post analytics.
 #: src/components/PostControls/index.tsx:676
 msgid "View post analytics ({viewCount, plural, one {# view} other {# views}})"
-msgstr "View post analytics ({viewCount, plural, one {# view} other {# views}})"
+msgstr "View Zing analytics ({viewCount, plural, one {# view} other {# views}})"
 
 #: src/components/ProfileHoverCard/index.web.tsx:499
 #: src/components/ProfileHoverCard/index.web.tsx:519
