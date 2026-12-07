@@ -443,6 +443,27 @@ CREATE TABLE IF NOT EXISTS revoked_tokens (
 CREATE INDEX IF NOT EXISTS idx_revoked_tokens_exp
   ON revoked_tokens(expires_at);
 
+CREATE TABLE IF NOT EXISTS account_sessions (
+  sid TEXT PRIMARY KEY,
+  did TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  last_used_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL,
+  revoked_at INTEGER,
+  device_label TEXT NOT NULL DEFAULT '',
+  ip_prefix TEXT NOT NULL DEFAULT '',
+  app_password_name TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_account_sessions_did
+  ON account_sessions(did, last_used_at DESC);
+
+CREATE TABLE IF NOT EXISTS account_session_cutoffs (
+  did TEXT PRIMARY KEY,
+  cutoff_at INTEGER NOT NULL,
+  keep_sid TEXT NOT NULL DEFAULT ''
+);
+
 CREATE TABLE IF NOT EXISTS reports (
   id INTEGER PRIMARY KEY,
   created_at TEXT NOT NULL,
@@ -1011,6 +1032,45 @@ export class QuantZingStore {
       ),
       pruneRevoked: db.prepare(
         'DELETE FROM revoked_tokens WHERE expires_at > 0 AND expires_at < ?',
+      ),
+      insertAccountSession: db.prepare(`
+        INSERT OR REPLACE INTO account_sessions(
+          sid, did, created_at, last_used_at, expires_at, revoked_at,
+          device_label, ip_prefix, app_password_name
+        ) VALUES (?, ?, ?, ?, ?, NULL, ?, ?, ?)
+      `),
+      getAccountSession: db.prepare(
+        'SELECT * FROM account_sessions WHERE sid = ? LIMIT 1',
+      ),
+      listAccountSessions: db.prepare(`
+        SELECT * FROM account_sessions
+        WHERE did = ? AND revoked_at IS NULL AND expires_at > ?
+        ORDER BY last_used_at DESC
+        LIMIT 200
+      `),
+      listAccountSessionSids: db.prepare(
+        'SELECT sid FROM account_sessions WHERE did = ? AND revoked_at IS NULL AND expires_at > ?',
+      ),
+      touchAccountSession: db.prepare(
+        'UPDATE account_sessions SET last_used_at = ?, expires_at = MAX(expires_at, ?) WHERE sid = ? AND revoked_at IS NULL',
+      ),
+      revokeAccountSession: db.prepare(
+        'UPDATE account_sessions SET revoked_at = ? WHERE sid = ? AND did = ? AND revoked_at IS NULL',
+      ),
+      revokeOtherAccountSessions: db.prepare(
+        'UPDATE account_sessions SET revoked_at = ? WHERE did = ? AND sid != ? AND revoked_at IS NULL',
+      ),
+      revokeAccountSessionsByAppPassword: db.prepare(
+        'UPDATE account_sessions SET revoked_at = ? WHERE did = ? AND app_password_name = ? AND revoked_at IS NULL',
+      ),
+      pruneAccountSessions: db.prepare(
+        'DELETE FROM account_sessions WHERE expires_at < ? OR (revoked_at IS NOT NULL AND revoked_at < ?)',
+      ),
+      getSessionCutoff: db.prepare(
+        'SELECT cutoff_at, keep_sid FROM account_session_cutoffs WHERE did = ? LIMIT 1',
+      ),
+      setSessionCutoff: db.prepare(
+        'INSERT OR REPLACE INTO account_session_cutoffs(did, cutoff_at, keep_sid) VALUES (?, ?, ?)',
       ),
       insertNotification: db.prepare(`
         INSERT OR IGNORE INTO notifications(
@@ -2335,6 +2395,119 @@ export class QuantZingStore {
       this.lastRevokedPruneMs = Date.now()
       this._stmts.pruneRevoked.run(nowSec)
     }
+  }
+
+  // -------------------------------------------------------------------------
+  // Account Sessions (per-login rows backing Settings > Sessions)
+  // -------------------------------------------------------------------------
+
+  createAccountSession({
+    sid,
+    did,
+    expiresAtSec,
+    deviceLabel = '',
+    ipPrefix = '',
+    appPasswordName = null,
+  }) {
+    if (!sid || !did) return
+    const nowSec = Math.floor(Date.now() / 1000)
+    this._stmts.insertAccountSession.run(
+      String(sid),
+      String(did),
+      nowSec,
+      nowSec,
+      Math.floor(Number(expiresAtSec) || nowSec + 90 * 24 * 60 * 60),
+      String(deviceLabel || '').slice(0, 120),
+      String(ipPrefix || '').slice(0, 64),
+      appPasswordName ? String(appPasswordName).slice(0, 64) : null,
+    )
+    if (Date.now() - (this.lastSessionPruneMs || 0) > 60 * 60 * 1000) {
+      this.lastSessionPruneMs = Date.now()
+      // Revoked rows outlive the 90-day refresh TTL so a replayed legacy
+      // refresh token cannot recreate its (deterministic) session row.
+      this._stmts.pruneAccountSessions.run(nowSec, nowSec - 91 * 24 * 60 * 60)
+    }
+  }
+
+  getAccountSession(sid) {
+    if (!sid) return null
+    return this._stmts.getAccountSession.get(String(sid)) || null
+  }
+
+  listAccountSessions(did) {
+    if (!did) return []
+    const nowSec = Math.floor(Date.now() / 1000)
+    return this._stmts.listAccountSessions.all(String(did), nowSec)
+  }
+
+  // Uncapped: revoke must reach sessions beyond the 200-row display list.
+  listAccountSessionSids(did) {
+    if (!did) return []
+    const nowSec = Math.floor(Date.now() / 1000)
+    return this._stmts.listAccountSessionSids
+      .all(String(did), nowSec)
+      .map(r => r.sid)
+  }
+
+  touchAccountSession(sid, expiresAtSec = 0) {
+    if (!sid) return
+    const nowSec = Math.floor(Date.now() / 1000)
+    this._stmts.touchAccountSession.run(
+      nowSec,
+      Math.floor(Number(expiresAtSec) || 0),
+      String(sid),
+    )
+  }
+
+  revokeAccountSession(did, sid) {
+    if (!did || !sid) return 0
+    const nowSec = Math.floor(Date.now() / 1000)
+    const res = this._stmts.revokeAccountSession.run(
+      nowSec,
+      String(sid),
+      String(did),
+    )
+    return Number(res.changes || 0)
+  }
+
+  revokeOtherAccountSessions(did, keepSid) {
+    if (!did) return 0
+    const nowSec = Math.floor(Date.now() / 1000)
+    const res = this._stmts.revokeOtherAccountSessions.run(
+      nowSec,
+      String(did),
+      String(keepSid || ''),
+    )
+    return Number(res.changes || 0)
+  }
+
+  // Legacy (sid-less) tokens issued before the cutoff are rejected for `did`.
+  setSessionCutoff(did, cutoffAtSec, keepSid = '') {
+    if (!did) return
+    this._stmts.setSessionCutoff.run(
+      String(did),
+      Math.floor(Number(cutoffAtSec) || Date.now() / 1000),
+      String(keepSid || ''),
+    )
+  }
+
+  getSessionCutoff(did) {
+    if (!did) return null
+    const row = this._stmts.getSessionCutoff.get(String(did))
+    return row
+      ? {cutoffAt: Number(row.cutoff_at) || 0, keepSid: row.keep_sid || ''}
+      : null
+  }
+
+  revokeAccountSessionsByAppPassword(did, appPasswordName) {
+    if (!did || !appPasswordName) return 0
+    const nowSec = Math.floor(Date.now() / 1000)
+    const res = this._stmts.revokeAccountSessionsByAppPassword.run(
+      nowSec,
+      String(did),
+      String(appPasswordName),
+    )
+    return Number(res.changes || 0)
   }
 
   isTokenRevoked(jti) {

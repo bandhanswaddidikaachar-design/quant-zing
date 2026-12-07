@@ -14,6 +14,7 @@ import {BellRinging_Stroke2_Corner0_Rounded as BellRingingIcon} from '#/componen
 import {EyeSlash_Stroke2_Corner0_Rounded as EyeSlashIcon} from '#/components/icons/EyeSlash'
 import {Key_Stroke2_Corner2_Rounded as KeyIcon} from '#/components/icons/Key'
 import {MagnifyingGlass_Stroke2_Corner0_Rounded as MagnifyingGlassIcon} from '#/components/icons/MagnifyingGlass'
+import {Phone_Stroke2_Corner0_Rounded as DevicesIcon} from '#/components/icons/Phone'
 import {ShieldCheck_Stroke2_Corner0_Rounded as ShieldIcon} from '#/components/icons/Shield'
 import * as Layout from '#/components/Layout'
 import {InlineLinkText} from '#/components/Link'
@@ -81,6 +82,14 @@ export function PrivacyAndSecuritySettingsScreen({}: Props) {
                 {appPasswords.length}
               </SettingsList.BadgeText>
             )}
+          </SettingsList.LinkItem>
+          <SettingsList.LinkItem
+            to="/settings/account/sessions"
+            label={_(msg`Sessions`)}>
+            <SettingsList.ItemIcon icon={DevicesIcon} />
+            <SettingsList.ItemText>
+              <Trans>Sessions</Trans>
+            </SettingsList.ItemText>
           </SettingsList.LinkItem>
           <SettingsList.LinkItem
             label={_(

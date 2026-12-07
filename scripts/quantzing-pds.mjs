@@ -777,7 +777,7 @@ function getJwtSecretFromStoreOrDb(storeOrDb) {
   return storeOrDb.jwtSecret || getActiveStore().getJwtSecret()
 }
 
-export function signJwt(storeOrDb, {did, scope, ttlSeconds, tv}) {
+export function signJwt(storeOrDb, {did, scope, ttlSeconds, tv, sid}) {
   const now = Math.floor(Date.now() / 1000)
   const header = base64UrlEncode(JSON.stringify({alg: 'HS256', typ: 'at+jwt'}))
   const payload = base64UrlEncode(
@@ -789,6 +789,7 @@ export function signJwt(storeOrDb, {did, scope, ttlSeconds, tv}) {
       exp: now + ttlSeconds,
       jti: crypto.randomBytes(12).toString('hex'),
       tv: Number(tv) || 1,
+      ...(sid ? {sid: String(sid)} : {}),
     }),
   )
   const signingInput = `${header}.${payload}`
@@ -809,7 +810,10 @@ function signLiveKitJwt(claims, secret) {
   return `${header}.${payload}.${sig}`
 }
 
-function mintTokens(storeOrDb, did) {
+const ACCESS_TOKEN_TTL_SECONDS = 30 * 24 * 60 * 60
+const REFRESH_TOKEN_TTL_SECONDS = 90 * 24 * 60 * 60
+
+function mintTokens(storeOrDb, did, {sid = null} = {}) {
   const store =
     typeof storeOrDb?.getAccountByDid === 'function'
       ? storeOrDb
@@ -820,15 +824,149 @@ function mintTokens(storeOrDb, did) {
     accessJwt: signJwt(store, {
       did,
       scope: 'com.atproto.access',
-      ttlSeconds: 30 * 24 * 60 * 60,
+      ttlSeconds: ACCESS_TOKEN_TTL_SECONDS,
       tv,
+      sid,
     }),
     refreshJwt: signJwt(store, {
       did,
       scope: 'com.atproto.refresh',
-      ttlSeconds: 90 * 24 * 60 * 60,
+      ttlSeconds: REFRESH_TOKEN_TTL_SECONDS,
       tv,
+      sid,
     }),
+  }
+}
+
+// Settings > Sessions: a coarse device label parsed from the User-Agent on our
+// own server (no GeoIP or device-lookup vendor).
+export function describeUserAgent(userAgent) {
+  const ua = String(userAgent || '')
+  const os = /iPad/.test(ua)
+    ? 'iPad'
+    : /iPhone|iPod/.test(ua)
+      ? 'iPhone'
+      : /Android/.test(ua)
+        ? 'Android'
+        : /CrOS/.test(ua)
+          ? 'ChromeOS'
+          : /Windows/.test(ua)
+            ? 'Windows'
+            : /Macintosh|Mac OS X/.test(ua)
+              ? 'macOS'
+              : /Darwin|CFNetwork/.test(ua)
+                ? 'iOS'
+                : /Linux/.test(ua)
+                  ? 'Linux'
+                  : ''
+  const client = /QuantZing|Expo|okhttp|CFNetwork|Darwin/.test(ua)
+    ? 'QuantZing app'
+    : /Edg\//.test(ua)
+      ? 'Edge'
+      : /OPR\/|Opera/.test(ua)
+        ? 'Opera'
+        : /Firefox\//.test(ua)
+          ? 'Firefox'
+          : /Chrome\/|CriOS\//.test(ua)
+            ? 'Chrome'
+            : /Safari\//.test(ua)
+              ? 'Safari'
+              : ''
+  if (client && os) return `${client} on ${os}`
+  return client || os || 'Unknown device'
+}
+
+// Only a network prefix is kept for the sessions list, never the full address.
+export function ipPrefixForDisplay(ip) {
+  const raw = String(ip || '').trim().replace(/^::ffff:/i, '')
+  if (/^\d{1,3}(\.\d{1,3}){3}$/.test(raw)) {
+    return `${raw.split('.').slice(0, 3).join('.')}.*`
+  }
+  if (raw.includes(':')) {
+    // Only groups before a '::' are network-side; '2001:db8::1' must not
+    // expose the host part, and a '%zone' suffix is dropped.
+    const head = raw.split('%')[0].split('::')[0]
+    const groups = head.split(':').filter(Boolean).slice(0, 3)
+    return groups.length ? `${groups.join(':')}::*` : ''
+  }
+  return ''
+}
+
+function startAccountSession(store, req, did, {appPasswordName = null} = {}) {
+  if (typeof store?.createAccountSession !== 'function') return null
+  const sid = crypto.randomBytes(16).toString('hex')
+  store.createAccountSession({
+    sid,
+    did,
+    expiresAtSec: Math.floor(Date.now() / 1000) + REFRESH_TOKEN_TTL_SECONDS,
+    deviceLabel: describeUserAgent(req?.headers?.['user-agent']),
+    ipPrefix: ipPrefixForDisplay(getClientIp(req)),
+    appPasswordName,
+  })
+  return sid
+}
+
+// Public, non-reversible handle for a session row; the raw sid stays inside
+// the owner's JWTs.
+function publicSessionId(sid) {
+  return crypto
+    .createHash('sha256')
+    .update(`qz-session:${sid}`)
+    .digest('hex')
+    .slice(0, 24)
+}
+
+// A pre-sessions (sid-less) refresh token always upgrades into the same
+// session row, so replaying it cannot mint fresh sessions or bring back a
+// session that was revoked. Returns '' when the row exists but is no longer
+// usable (revoked, expired, or another account's).
+function upgradeLegacySession(store, req, did, jti) {
+  if (!jti || typeof store?.getAccountSession !== 'function') {
+    return startAccountSession(store, req, did)
+  }
+  const sid = crypto
+    .createHash('sha256')
+    .update(`qz-legacy-session:${jti}`)
+    .digest('hex')
+    .slice(0, 32)
+  const existing = store.getAccountSession(sid)
+  if (!existing) {
+    if (typeof store.createAccountSession !== 'function') return null
+    store.createAccountSession({
+      sid,
+      did,
+      expiresAtSec: Math.floor(Date.now() / 1000) + REFRESH_TOKEN_TTL_SECONDS,
+      deviceLabel: describeUserAgent(req?.headers?.['user-agent']),
+      ipPrefix: ipPrefixForDisplay(getClientIp(req)),
+      appPasswordName: null,
+    })
+    return sid
+  }
+  const nowSec = Math.floor(Date.now() / 1000)
+  if (
+    existing.did !== did ||
+    existing.revoked_at != null ||
+    Number(existing.expires_at) <= nowSec
+  ) {
+    return ''
+  }
+  return sid
+}
+
+const sessionTouchAt = new Map()
+const SESSION_TOUCH_INTERVAL_MS = 5 * 60 * 1000
+
+function touchAccountSessionThrottled(store, sid) {
+  if (!sid || typeof store?.touchAccountSession !== 'function') return
+  const nowMs = Date.now()
+  const last = sessionTouchAt.get(sid) || 0
+  if (nowMs - last < SESSION_TOUCH_INTERVAL_MS) return
+  if (sessionTouchAt.size > 50000) sessionTouchAt.clear()
+  sessionTouchAt.set(sid, nowMs)
+  try {
+    store.touchAccountSession(sid)
+  } catch {
+    // last-used bookkeeping must never fail a request
   }
 }
 
@@ -879,6 +1017,23 @@ export function verifyJwt(storeOrDb, token, expectedScope = null) {
   }
   if (payload.jti && store.isTokenRevoked(payload.jti)) {
     return null
+  }
+  // Settings > Sessions revocation. Tokens carrying a sid are valid only while
+  // their session row exists, belongs to the subject and is not revoked.
+  // Sid-less (pre-sessions) tokens are rejected once the owner has run
+  // "Log out of all other sessions" after they were issued.
+  if (payload.sid) {
+    if (typeof store.getAccountSession === 'function') {
+      const row = store.getAccountSession(payload.sid)
+      if (!row || row.revoked_at || row.did !== payload.sub) {
+        return null
+      }
+    }
+  } else if (typeof store.getSessionCutoff === 'function') {
+    const cutoff = store.getSessionCutoff(payload.sub)
+    if (cutoff && !(Number(payload.iat) > cutoff.cutoffAt)) {
+      return null
+    }
   }
   if (expectedScope && payload.scope !== expectedScope) {
     return null
@@ -2159,6 +2314,14 @@ function getAuthedContext(
         message: 'Invalid token scope',
       }
     }
+  }
+  if (verified.payload.sid) {
+    touchAccountSessionThrottled(
+      typeof storeOrDb?.getAccountByDid === 'function'
+        ? storeOrDb
+        : storeOrDb?._store || getActiveStore(),
+      verified.payload.sid,
+    )
   }
   return {
     token,
@@ -5441,6 +5604,152 @@ export async function handleQuantZingPds(req, res) {
       return true
     }
 
+    // Settings > Sessions. Every operation is scoped to the caller's own did;
+    // session ids exposed here are one-way hashes of the internal sid.
+    if (pathname.startsWith('/api/quantzing/account/sessions')) {
+      const auth = getAuthedContext(req, store, {
+        allowedScopes: ['com.atproto.access'],
+      })
+      if (auth.error) {
+        sendXrpcError(req, res, auth.status, auth.error, auth.message)
+        return true
+      }
+      const did = auth.did
+      const currentSid =
+        typeof auth.payload?.sid === 'string' ? auth.payload.sid : ''
+      const rows =
+        typeof store.listAccountSessions === 'function'
+          ? store.listAccountSessions(did)
+          : []
+      // Look the caller's row up directly: the list is capped at 200 rows,
+      // and a session outside it must still be recognised as current.
+      const nowSecForSessions = Math.floor(Date.now() / 1000)
+      const ownRow =
+        currentSid && typeof store.getAccountSession === 'function'
+          ? store.getAccountSession(currentSid)
+          : null
+      const currentRow =
+        ownRow &&
+        ownRow.did === did &&
+        ownRow.revoked_at == null &&
+        Number(ownRow.expires_at) > nowSecForSessions
+          ? ownRow
+          : null
+      if (currentRow && !rows.some(r => r.sid === currentSid)) {
+        rows.unshift(currentRow)
+      }
+
+      if (pathname === '/api/quantzing/account/sessions' && method === 'GET') {
+        const toIso = sec => new Date(Number(sec) * 1000).toISOString()
+        sendJson(req, res, 200, {
+          callerHasSession: Boolean(currentRow),
+          canRevoke: Boolean(currentRow) && !currentRow.app_password_name,
+          sessions: rows.map(r => ({
+            id: publicSessionId(r.sid),
+            deviceLabel: r.device_label || 'Unknown device',
+            ipPrefix: r.ip_prefix || '',
+            createdAt: toIso(r.created_at),
+            lastUsedAt: toIso(r.last_used_at),
+            current: r.sid === currentSid,
+            appPassword: r.app_password_name || null,
+          })),
+        })
+        return true
+      }
+
+      const isRevokeOne =
+        pathname === '/api/quantzing/account/sessions/revoke' &&
+        method === 'POST'
+      const isRevokeOthers =
+        pathname === '/api/quantzing/account/sessions/revoke-others' &&
+        method === 'POST'
+      if (!isRevokeOne && !isRevokeOthers) {
+        sendXrpcError(req, res, 404, 'NotFound', 'Unknown sessions endpoint')
+        return true
+      }
+      if (!currentRow) {
+        // Pre-sessions token: the client refreshes once (which creates a
+        // session row) and retries, so the caller cannot log itself out.
+        sendXrpcError(
+          req,
+          res,
+          409,
+          'SessionUpgradeRequired',
+          'Refresh your session and try again',
+        )
+        return true
+      }
+      if (currentRow.app_password_name) {
+        sendXrpcError(
+          req,
+          res,
+          403,
+          'Forbidden',
+          'Sessions signed in with an app password cannot log out other sessions',
+        )
+        return true
+      }
+      // Keyed per session so a stolen session guessing passwords cannot lock
+      // the owner out of revoking it from another device.
+      if (
+        enforceRateLimit(req, res, {
+          bucketKey: `reauth:${did}:${currentSid}`,
+          maxRequests: 10,
+          windowMs: 15 * 60 * 1000,
+          sendJson,
+        })
+      ) {
+        return true
+      }
+      const rawBody = await readJsonBody(req)
+      const body = rawBody && typeof rawBody === 'object' ? rawBody : {}
+      const password = typeof body.password === 'string' ? body.password : ''
+      const passwordOk = password
+        ? await verifyPasswordAsync(
+            password,
+            auth.account.passwordSalt,
+            auth.account.passwordHash,
+          )
+        : false
+      if (!passwordOk) {
+        sendXrpcError(req, res, 401, 'InvalidPassword', 'Incorrect password')
+        return true
+      }
+
+      if (isRevokeOthers) {
+        const revoked = store.revokeOtherAccountSessions(did, currentSid)
+        store.setSessionCutoff(did, Math.floor(Date.now() / 1000), currentSid)
+        sendJson(req, res, 200, {revoked})
+        return true
+      }
+
+      const targetId = String(body.id || '').trim()
+      const targetSid = targetId
+        ? (typeof store.listAccountSessionSids === 'function'
+            ? store.listAccountSessionSids(did)
+            : rows.map(r => r.sid)
+          ).find(sid => publicSessionId(sid) === targetId) || null
+        : null
+      const target = targetSid ? {sid: targetSid} : null
+      if (!target) {
+        sendXrpcError(req, res, 404, 'NotFound', 'Session not found')
+        return true
+      }
+      if (target.sid === currentSid) {
+        sendXrpcError(
+          req,
+          res,
+          400,
+          'InvalidRequest',
+          'Use Log out to end the current session',
+        )
+        return true
+      }
+      const revoked = store.revokeAccountSession(did, target.sid)
+      sendJson(req, res, 200, {revoked})
+      return true
+    }
+
     if (pathname.startsWith('/api/quantzing/gifs')) {
       sendJson(req, res, 200, {results: [], next: ''})
       return true
@@ -7680,7 +7989,9 @@ export async function handleQuantZingPds(req, res) {
         return created
       })
 
-      const tokens = mintTokens(store, did)
+      const tokens = mintTokens(store, did, {
+        sid: startAccountSession(store, req, did),
+      })
 
       sendJson(req, res, 200, {
         ...tokens,
@@ -7729,6 +8040,7 @@ export async function handleQuantZingPds(req, res) {
             account.passwordHash,
           )
         : false
+      let usedAppPasswordName = null
       if (account && !validPassword && Array.isArray(account.appPasswords)) {
         for (const ap of account.appPasswords) {
           if (
@@ -7737,6 +8049,7 @@ export async function handleQuantZingPds(req, res) {
             (await verifyPasswordAsync(password, ap.salt, ap.hash))
           ) {
             validPassword = true
+            usedAppPasswordName = String(ap.name || '') || 'app-password'
             break
           }
         }
@@ -7766,7 +8079,11 @@ export async function handleQuantZingPds(req, res) {
         return true
       }
 
-      const tokens = mintTokens(store, account.did)
+      const tokens = mintTokens(store, account.did, {
+        sid: startAccountSession(store, req, account.did, {
+          appPasswordName: usedAppPasswordName,
+        }),
+      })
       sendJson(req, res, 200, {
         ...tokens,
         handle: account.handle,
@@ -7833,7 +8150,29 @@ export async function handleQuantZingPds(req, res) {
         )
         return true
       }
-      const tokens = mintTokens(store, account.did)
+      // Keep the session's sid across rotations; a pre-sessions (sid-less)
+      // refresh token is upgraded into a new session row here.
+      const refreshSid =
+        typeof auth.payload?.sid === 'string' && auth.payload.sid
+          ? auth.payload.sid
+          : upgradeLegacySession(store, req, account.did, auth.payload?.jti)
+      if (refreshSid === '') {
+        sendXrpcError(
+          req,
+          res,
+          401,
+          'ExpiredToken',
+          'This session has been logged out',
+        )
+        return true
+      }
+      if (refreshSid && typeof store.touchAccountSession === 'function') {
+        store.touchAccountSession(
+          refreshSid,
+          Math.floor(Date.now() / 1000) + REFRESH_TOKEN_TTL_SECONDS,
+        )
+      }
+      const tokens = mintTokens(store, account.did, {sid: refreshSid})
       sendJson(req, res, 200, {
         ...tokens,
         handle: account.handle,
@@ -7854,6 +8193,13 @@ export async function handleQuantZingPds(req, res) {
       })
       if (auth.payload?.jti) {
         store.revokeToken(auth.payload.jti, auth.payload.exp)
+      }
+      if (
+        auth.did &&
+        auth.payload?.sid &&
+        typeof store.revokeAccountSession === 'function'
+      ) {
+        store.revokeAccountSession(auth.did, auth.payload.sid)
       }
       sendEmpty(req, res, 200)
       return true
@@ -8398,6 +8744,12 @@ export async function handleQuantZingPds(req, res) {
         p => String(p.name).toLowerCase() !== name.toLowerCase(),
       )
       store.upsertAccount({...auth.account, appPasswords: next})
+      // Revoking an app password ends every session signed in with it.
+      for (const p of auth.account.appPasswords || []) {
+        if (String(p.name).toLowerCase() === name.toLowerCase()) {
+          store.revokeAccountSessionsByAppPassword?.(auth.did, String(p.name))
+        }
+      }
       sendEmpty(req, res, 200)
       return true
     }
@@ -8425,6 +8777,8 @@ export async function handleQuantZingPds(req, res) {
         scope: 'com.atproto.serviceAuth',
         ttlSeconds,
         tv: Number(auth.account?.tokenVersion) || 1,
+        // Tie service tokens to the issuing session so revoking it ends them.
+        sid: typeof auth.payload?.sid === 'string' ? auth.payload.sid : null,
       })
       sendJson(req, res, 200, {token})
       return true
