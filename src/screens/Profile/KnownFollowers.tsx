@@ -17,6 +17,7 @@ import {ViewHeader} from '#/view/com/util/ViewHeader'
 import * as Layout from '#/components/Layout'
 import {ListFooter, ListMaybePlaceholder} from '#/components/Lists'
 import {type app} from '#/lexicons'
+import {FollowTabs} from './components/FollowTabs'
 
 function renderItem({
   item,
@@ -91,11 +92,18 @@ export const ProfileKnownFollowersScreen = ({route}: Props) => {
   }, [data])
 
   const isError = Boolean(resolveError || error)
+  const tabs = resolvedDid ? (
+    <FollowTabs
+      profile={{did: resolvedDid, handle: name}}
+      active="known-followers"
+    />
+  ) : null
 
   if (followers.length < 1) {
     return (
       <Layout.Screen>
         <ViewHeader title={_(msg`Followers you know`)} />
+        {tabs}
         <ListMaybePlaceholder
           isLoading={isDidLoading || isFollowersLoading}
           isError={isError}
@@ -113,6 +121,7 @@ export const ProfileKnownFollowersScreen = ({route}: Props) => {
   return (
     <Layout.Screen>
       <ViewHeader title={_(msg`Followers you know`)} />
+      {tabs}
       <List
         data={followers}
         renderItem={renderItem}

@@ -23,21 +23,11 @@ msgid "“{0}”"
 msgstr "“{0}”"
 
 #. Prefilled subject line when sharing a feed to email or Reddit
-#: src/screens/CustomFeed/components/CustomFeedHeader.tsx:434
-#~ msgid "“{0}” feed by @{1} on Bluesky"
-#~ msgstr "“{0}” feed by @{1} on QuantZing"
-
-#. Prefilled subject line when sharing a feed to email or Reddit
 #. placeholder {0}: info.displayName
 #. placeholder {1}: info.creatorHandle
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:434
 msgid "“{0}” feed by @{1} on QuantZing"
 msgstr "“{0}” feed by @{1} on QuantZing"
-
-#. Prefilled subject line when sharing a list to email or Reddit
-#: src/screens/ProfileList/components/MoreOptionsMenu.tsx:392
-#~ msgid "“{0}” list by @{1} on Bluesky"
-#~ msgstr "“{0}” list by @{1} on QuantZing"
 
 #. Prefilled subject line when sharing a list to email or Reddit
 #. placeholder {0}: list.name
@@ -128,12 +118,12 @@ msgid "{0, plural, one {# follower you know} other {# followers you know}}"
 msgstr "{0, plural, one {# follower you know} other {# followers you know}}"
 
 #. placeholder {0}: profile.followersCount ?? 0
-#: src/screens/Profile/ProfileFollowers.tsx:33
+#: src/screens/Profile/ProfileFollowers.tsx:34
 msgid "{0, plural, one {# follower} other {# followers}}"
 msgstr "{0, plural, one {# follower} other {# followers}}"
 
 #. placeholder {0}: profile.followsCount ?? 0
-#: src/screens/Profile/ProfileFollows.tsx:33
+#: src/screens/Profile/ProfileFollows.tsx:34
 msgid "{0, plural, one {# following} other {# following}}"
 msgstr "{0, plural, one {# following} other {# following}}"
 
@@ -206,8 +196,8 @@ msgstr "{0, plural, one {# second} other {# seconds}}"
 
 #. placeholder {0}: numUnreadMessages.numUnread ?? 0
 #. placeholder {0}: numUnreadNotifications ?? 0
-#: src/view/shell/bottom-bar/BottomBar.tsx:295
-#: src/view/shell/bottom-bar/BottomBar.tsx:335
+#: src/view/shell/bottom-bar/BottomBar.tsx:296
+#: src/view/shell/bottom-bar/BottomBar.tsx:336
 msgid "{0, plural, one {# unread item} other {# unread items}}"
 msgstr "{0, plural, one {# unread item} other {# unread items}}"
 
@@ -251,10 +241,6 @@ msgstr "{0, plural, one {following} other {following}}"
 #: src/components/NewPostsPill/index.tsx:169
 msgid "{0, plural, one {Load # new post} other {Load # new posts}}"
 msgstr "{0, plural, one {Load # new Zing} other {Load # new Zings}}"
-
-#: src/screens/Profile/Header/Metrics.tsx:59
-#~ msgid "{0, plural, one {post} other {posts}}"
-#~ msgstr "{0, plural, one {Zing} other {Zings}}"
 
 #. placeholder {0}: policies.length
 #: src/screens/ModerationInbox/Notice.tsx:260
@@ -407,7 +393,7 @@ msgstr "{0} tab, selected"
 
 #. Accessibility hint for the bottom bar chat icon when the number of unread messages exceeds the cap, with the + symbol already included – for example, 99+ unread items
 #. placeholder {0}: numUnreadMessages.numUnread
-#: src/view/shell/bottom-bar/BottomBar.tsx:330
+#: src/view/shell/bottom-bar/BottomBar.tsx:331
 msgid "{0} unread items"
 msgstr "{0} unread items"
 
@@ -926,7 +912,7 @@ msgstr "{name}'s favorite feeds and people - join me!"
 msgid "{name}’s Starter Pack"
 msgstr "{name}’s Starter Pack"
 
-#: src/view/shell/bottom-bar/BottomBarWeb.tsx:400
+#: src/view/shell/bottom-bar/BottomBarWeb.tsx:401
 msgid "{notificationCount, plural, one {# unread item} other {# unread items}}"
 msgstr "{notificationCount, plural, one {# unread item} other {# unread items}}"
 
@@ -1242,11 +1228,6 @@ msgstr "<0>{0}</0> members"
 msgid "<0>{displayName}</0><1/><2> added you</2>"
 msgstr "<0>{displayName}</0><1/><2> added you</2>"
 
-#: src/screens/Hashtag.tsx:232
-#: src/screens/Search/SearchResults.tsx:398
-#~ msgid "<0>Sign in</0><1> or </1><2>create an account</2><3> </3><4>to search for news, sports, politics, and everything else happening on QuantZing.</4>"
-#~ msgstr "<0>Sign in</0><1> or </1><2>create an account</2><3> </3><4>to search for news, sports, politics, and everything else happening on QuantZing.</4>"
-
 #: src/components/ageAssurance/AgeAssuranceAccountCard.tsx:251
 msgid "<0>Tap here to update your approximate location via GPS.</0>"
 msgstr "<0>Tap here to update your approximate location via GPS.</0>"
@@ -1283,10 +1264,6 @@ msgstr "30 days"
 msgid "7 days"
 msgstr "7 days"
 
-#: src/screens/Onboarding/StepFinished/ValuePropositionPager.shared.tsx:27
-#~ msgid "A collection of popular feeds you can find on QuantZing, including News, Booksky, Game Dev, Blacksky, and Fountain Pens"
-#~ msgstr "A collection of popular feeds you can find on QuantZing, including News, Booksky, Game Dev, Blacksky, and Fountain Pens"
-
 #: src/screens/Onboarding/StepFinished/ValuePropositionPager.shared.tsx:34
 msgid "A collection of popular feeds you can find on QuantZing, including News, Markets, Tech, and Science"
 msgstr "A collection of popular feeds you can find on QuantZing, including News, Markets, Tech, and Science"
@@ -1294,10 +1271,6 @@ msgstr "A collection of popular feeds you can find on QuantZing, including News,
 #: src/components/Gallery/Storybook.tsx:44
 msgid "A horizontal strip of any content. Each item keeps its own width and height, and the strip is as tall as the tallest one."
 msgstr "A horizontal strip of any content. Each item keeps its own width and height, and the strip is as tall as the tallest one."
-
-#: src/components/Gallery/Storybook.tsx:236
-#~ msgid "A kawaii scene"
-#~ msgstr "A kawaii scene"
 
 #: src/screens/ModerationInbox/components/hooks/useActionedSubjectLabels.ts:68
 #: src/screens/ModerationInbox/components/util/noticeLabels.ts:87
@@ -1373,33 +1346,10 @@ msgstr "A new form of verification"
 msgid "A reply to a message sent before you joined"
 msgstr "A reply to a message sent before you joined"
 
-#. Contains a post that originally appeared in English. Consider translating the post text if it makes sense in your language, and noting that the post was translated from English.
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:147
-#~ msgid "A screenshot of a post from @esb.lol, showing the user is currently livestreaming content on Twitch. The post reads: \"Hello! I'm live on Twitch, and I'm testing QuantZing's latest feature too!\""
-#~ msgstr "A screenshot of a Zing from @esb.lol, showing the user is currently livestreaming content on Twitch. The Zing reads: \"Hello! I'm live on Twitch, and I'm testing QuantZing's latest feature too!\""
-
-#. Contains a post that originally appeared in English. Consider translating the post text if it makes sense in your language, and noting that the post was translated from English.
-#: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:121
-#~ msgid "A screenshot of a post with a new button next to the share button that allows you to save the post to your bookmarks. The post is from @jcsalterego.bsky.social and reads \"inventing a saturday that immediately follows monday\"."
-#~ msgstr "A screenshot of a Zing with a new button next to the share button that allows you to save the Zing to your bookmarks. The Zing is from @jcsalterego.bsky.social and reads \"inventing a saturday that immediately follows monday\"."
-
-#: src/components/dialogs/nuxs/ActivitySubscriptions.tsx:114
-#~ msgid "A screenshot of a profile page with a bell icon next to the follow button, indicating the new activity notifications feature."
-#~ msgstr ""
-
-#. Contains a post that originally appeared in English. Consider translating the post text if it makes sense in your language, and noting that the post was translated from English.
-#: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:98
-#~ msgid "A screenshot of the post composer with a new button next to the post button that says \"Drafts\", with a rainbow firework effect. Below, the text in the composer reads \"Hey, did you hear the news? Bluesky has drafts now!!!\"."
-#~ msgstr "A screenshot of the Zing composer with a new button next to the Zing button that says \"Drafts\", with a rainbow firework effect. Below, the text in the composer reads \"Hey, did you hear the news? QuantZing has drafts now!!!\"."
-
 #: src/components/dms/dialogs/NewChatDialog.tsx:102
 #: src/components/dms/dialogs/ShareViaChatDialog.tsx:118
 msgid "A selected recipient is not followed by the sender."
 msgstr "A selected recipient is not followed by the sender."
-
-#: src/components/Gallery/Storybook.tsx:249
-#~ msgid "A small kawaii scene with no ratio on record"
-#~ msgstr "A small kawaii scene with no ratio on record"
 
 #: src/Navigation.tsx:545
 #: src/screens/Settings/AboutSettings.tsx:82
@@ -1938,12 +1888,6 @@ msgctxt "moderation-report-filter"
 msgid "All"
 msgstr "All"
 
-#. Tab label in Notifications that shows every notification. Space is tight, so keep it as short as possible.
-#: src/screens/Notifications/index.tsx:106
-#~ msgctxt "notifications tab"
-#~ msgid "All"
-#~ msgstr "All"
-
 #. Tab label showing the total count of reactions on a chat message.
 #. placeholder {0}: tab.count
 #: src/components/dms/ReactionsDialog.tsx:389
@@ -1954,6 +1898,10 @@ msgstr "All {0}"
 #: src/screens/StarterPack/StarterPackScreen.tsx:395
 msgid "All accounts have been followed!"
 msgstr "All accounts have been followed!"
+
+#: src/screens/Bookmarks.tsx:74
+msgid "All bookmarks cleared"
+msgstr "All bookmarks cleared"
 
 #: src/components/contacts/screens/ViewMatches.tsx:150
 msgid "All friends followed!"
@@ -2137,11 +2085,11 @@ msgstr "An error occurred while generating your Starter Pack. Want to try again?
 msgid "An error occurred while hiding suggestion. {0}"
 msgstr "An error occurred while hiding suggestion. {0}"
 
-#: src/components/Post/Embed/VideoEmbed/index.tsx:279
+#: src/components/Post/Embed/VideoEmbed/index.tsx:295
 msgid "An error occurred while loading the video. Please try again later."
 msgstr "An error occurred while loading the video. Please try again later."
 
-#: src/components/Post/Embed/VideoEmbed/index.web.tsx:451
+#: src/components/Post/Embed/VideoEmbed/index.web.tsx:473
 msgid "An error occurred while loading the video. Please try again."
 msgstr "An error occurred while loading the video. Please try again."
 
@@ -2176,26 +2124,9 @@ msgstr "An error occurred while uploading the video. Please check your internet 
 msgid "An error occurred. {0}"
 msgstr "An error occurred. {0}"
 
-#: src/components/contacts/components/HeroImage.tsx:28
-#~ msgid "An illustration depicting user avatars flowing from a contact book into the Bluesky app"
-#~ msgstr "An illustration depicting user avatars flowing from a contact book into the QuantZing app"
-
-#: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:79
-#~ msgid "An illustration depicting user avatars flowing from a contact book into the QuantZing app"
-#~ msgstr "An illustration depicting user avatars flowing from a contact book into the QuantZing app"
-
 #: src/screens/Onboarding/StepFinished/ValuePropositionPager.shared.tsx:52
 msgid "An illustration of several QuantZing Zings alongside Rezing, like, and comment icons"
 msgstr "An illustration of several QuantZing Zings alongside Rezing, like, and comment icons"
-
-#: src/components/dialogs/nuxs/InviteFriendsAnnouncement.tsx:111
-#~ msgid "An illustration of the QuantZing app with a paper airplane flying out of it, representing inviting friends"
-#~ msgstr "An illustration of the QuantZing app with a paper airplane flying out of it, representing inviting friends"
-
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:87
-#: src/components/verification/VerifierDialog.tsx:89
-#~ msgid "An illustration showing that QuantZing selects trusted verifiers, and trusted verifiers in turn verify individual user accounts."
-#~ msgstr "An illustration showing that QuantZing selects trusted verifiers, and trusted verifiers in turn verify individual user accounts."
 
 #: src/screens/Messages/components/InviteLinkDialog.tsx:222
 msgid "An invite link lets people join this group chat without being added directly. You control who can join the chat. You can disable the link at any time."
@@ -2222,10 +2153,6 @@ msgstr "An issue occurred starting the group chat, please try again."
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:218
 msgid "An issue occurred, please try again."
 msgstr "An issue occurred, please try again."
-
-#: src/components/dialogs/nuxs/InitialVerificationAnnouncement.tsx:122
-#~ msgid "An mockup of a iPhone showing the QuantZing app open to the profile of a verified user with a blue checkmark next to their display name."
-#~ msgstr "An mockup of a iPhone showing the QuantZing app open to the profile of a verified user with a blue checkmark next to their display name."
 
 #: src/components/moderation/ModerationDetailsDialog.tsx:154
 #: src/lib/moderation/useModerationCauseDescription.ts:142
@@ -2268,10 +2195,6 @@ msgstr "Any date"
 #: src/components/dialogs/PostInteractionSettingsDialog.tsx:459
 msgid "Anyone"
 msgstr "Anyone"
-
-#: src/view/com/composer/threadgate/ThreadgateBtn.tsx:136
-#~ msgid "Anyone can interact"
-#~ msgstr ""
 
 #: src/components/intents/GroupChatJoinDialog.tsx:361
 msgid "Anyone can join"
@@ -2557,10 +2480,6 @@ msgstr "Article by {authorName}"
 msgid "Article options"
 msgstr "Article options"
 
-#: src/view/screens/Profile.tsx:360
-#~ msgid "Articles"
-#~ msgstr "Articles"
-
 #: src/view/com/composer/labels/LabelsBtn.tsx:167
 msgid "Artistic or non-erotic nudity."
 msgstr "Artistic or non-erotic nudity."
@@ -2642,10 +2561,6 @@ msgstr "Autoplay videos and GIFs"
 #: src/screens/Signup/StepHandle/HandleSuggestions/index.tsx:88
 msgid "Available"
 msgstr "Available"
-
-#: src/screens/Onboarding/StepProfile/index.tsx:327
-#~ msgid "Avatar creator"
-#~ msgstr "Avatar creator"
 
 #: src/screens/ModerationInbox/components/util/reportActionLabel.ts:55
 msgid "Awaiting review"
@@ -2766,10 +2681,6 @@ msgstr "Begin the age assurance process by completing the fields below."
 #: src/screens/Atmosphere/index.tsx:95
 msgid "Beta"
 msgstr "Beta"
-
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:99
-#~ msgid "Beta Feature"
-#~ msgstr ""
 
 #: src/Navigation.tsx:476
 #: src/screens/Settings/BetaFeaturesSettings.tsx:118
@@ -2920,39 +2831,10 @@ msgstr "Blocking will not prevent labels from being applied on your account, but
 msgid "Blogging"
 msgstr "Blogging"
 
-#. Advanced search: Examples of hashtags
-#: src/screens/Search/components/AdvancedSearchDialog/hooks.tsx:17
-#~ msgid "bloomscrolling booksky"
-#~ msgstr "bloomscrolling booksky"
-
-#: src/screens/CustomFeed/components/CustomFeedHeader.tsx:557
-#~ msgid "Bluesky"
-#~ msgstr "QuantZing"
-
-#: src/screens/Login/components/HostingProviderDialog.tsx:236
-#~ msgid "Bluesky is an open network where you can choose your hosting provider. If you're a developer, you can host your own server."
-#~ msgstr "QuantZing is an open network where you can choose your hosting provider. If you're a developer, you can host your own server."
-
-#: src/screens/Onboarding/StepFindContactsIntro/index.tsx:43
-#~ msgid "Bluesky is more fun with friends"
-#~ msgstr "QuantZing is more fun with friends"
-
-#: src/screens/Atmosphere/components/AtmosphereNux.tsx:106
-#~ msgid "Bluesky is part of an open ecosystem of hundreds of apps and integrations. Your account unlocks them all."
-#~ msgstr "QuantZing is part of an open ecosystem of hundreds of apps and integrations. Your account unlocks them all."
-
 #: src/screens/ModerationInbox/Notice.tsx:94
 #: src/screens/ModerationInbox/Report.tsx:72
 msgid "Bluesky Moderation Service"
 msgstr "QuantZing Moderation Service"
-
-#: src/features/inviteFriends/InviteScannerScreen.tsx:109
-#~ msgid "Bluesky needs camera access to scan QR codes from other profiles."
-#~ msgstr "QuantZing needs camera access to scan QR codes from other profiles."
-
-#: src/components/StarterPack/ProfileStarterPacks.tsx:338
-#~ msgid "Bluesky will choose a set of recommended accounts from people in your network."
-#~ msgstr "QuantZing will choose a set of recommended accounts from people in your network."
 
 #: src/lib/moderation/useLabelBehaviorDescription.ts:56
 msgid "Blur images"
@@ -2962,7 +2844,7 @@ msgstr "Blur images"
 msgid "Blur images and filter from feeds"
 msgstr "Blur images and filter from feeds"
 
-#: src/screens/Bookmarks.tsx:87
+#: src/screens/Bookmarks.tsx:88
 msgid "Bookmarks"
 msgstr "Bookmarks"
 
@@ -3036,7 +2918,7 @@ msgstr "Browse topic {displayName}"
 msgid "Business"
 msgstr "Business"
 
-#: src/screens/Bookmarks.tsx:398
+#: src/screens/Bookmarks.tsx:403
 msgid "Button to go back to the home timeline"
 msgstr "Button to go back to the home timeline"
 
@@ -3341,7 +3223,7 @@ msgstr "Channel"
 
 #: src/lib/hooks/useNotificationHandler.ts:134
 #: src/Navigation.tsx:571
-#: src/view/shell/bottom-bar/BottomBar.tsx:326
+#: src/view/shell/bottom-bar/BottomBar.tsx:327
 msgid "Chat"
 msgstr "Chat"
 
@@ -3412,10 +3294,6 @@ msgstr "Chat requests"
 msgid "Chat settings"
 msgstr "Chat settings"
 
-#: src/screens/Messages/Settings.tsx:147
-#~ msgid "Chat Settings"
-#~ msgstr "Chat Settings"
-
 #: src/components/dms/getSystemMessageInfo.ts:133
 msgid "Chat title changed"
 msgstr "Chat title changed"
@@ -3433,12 +3311,6 @@ msgstr "Chat unlocked"
 msgctxt "toast"
 msgid "Chat unmuted"
 msgstr "Chat unmuted"
-
-#: src/screens/Messages/ChatList.tsx:91
-#: src/screens/Messages/ChatList.tsx:555
-#: src/screens/Messages/ChatList.tsx:595
-#~ msgid "Chats"
-#~ msgstr ""
 
 #: src/screens/Settings/components/DeleteAccountDialog.tsx:241
 msgid "Check <0>{currentEmail}</0> for an email with the confirmation code to enter below:"
@@ -3553,10 +3425,23 @@ msgctxt "action"
 msgid "Clear"
 msgstr "Clear"
 
+#: src/screens/Bookmarks.tsx:100
+#: src/screens/Bookmarks.tsx:117
+msgid "Clear all"
+msgstr "Clear all"
+
 #: src/screens/Search/components/SearchHistory.tsx:78
 msgctxt "action"
 msgid "Clear all"
 msgstr "Clear all"
+
+#: src/screens/Bookmarks.tsx:94
+msgid "Clear all bookmarks"
+msgstr "Clear all bookmarks"
+
+#: src/screens/Bookmarks.tsx:112
+msgid "Clear all bookmarks?"
+msgstr "Clear all bookmarks?"
 
 #: src/screens/Search/components/SearchHistory.tsx:71
 msgid "Clear all recent searches"
@@ -3894,11 +3779,6 @@ msgstr "Contact our support team"
 #: src/screens/Signup/index.tsx:256
 msgid "Contact support"
 msgstr "Contact support"
-
-#: src/screens/Onboarding/StepFindContactsIntro/index.tsx:65
-#: src/screens/Settings/FindContactsSettings.tsx:170
-#~ msgid "Contact sync is not available on this device, as the app is unable to access your contacts."
-#~ msgstr ""
 
 #: src/screens/Onboarding/StepFindContactsIntro/index.tsx:71
 msgid "Contact sync is optional. You can continue to explore QuantZing or browse suggested accounts to follow."
@@ -4420,10 +4300,10 @@ msgstr "Create a Starter Pack for me"
 #: src/view/com/auth/NativeSplashScreen.tsx:131
 #: src/view/com/auth/SplashScreen.web.tsx:241
 #: src/view/com/auth/SplashScreen.web.tsx:252
-#: src/view/shell/bottom-bar/BottomBar.tsx:370
-#: src/view/shell/bottom-bar/BottomBar.tsx:374
-#: src/view/shell/bottom-bar/BottomBarWeb.tsx:310
-#: src/view/shell/bottom-bar/BottomBarWeb.tsx:318
+#: src/view/shell/bottom-bar/BottomBar.tsx:371
+#: src/view/shell/bottom-bar/BottomBar.tsx:375
+#: src/view/shell/bottom-bar/BottomBarWeb.tsx:311
+#: src/view/shell/bottom-bar/BottomBarWeb.tsx:319
 #: src/view/shell/NavSignupCard.tsx:51
 #: src/view/shell/NavSignupCard.tsx:56
 msgid "Create account"
@@ -4438,10 +4318,6 @@ msgstr "Create an account"
 #: src/screens/StarterPack/StarterPackLandingScreen.tsx:309
 msgid "Create an account without using this Starter Pack"
 msgstr "Create an account without using this Starter Pack"
-
-#: src/screens/Onboarding/StepProfile/index.tsx:315
-#~ msgid "Create an avatar instead"
-#~ msgstr "Create an avatar instead"
 
 #: src/components/StarterPack/ProfileStarterPacks.tsx:213
 msgid "Create another"
@@ -5070,11 +4946,7 @@ msgstr "Double tap or long press the message to add a reaction"
 msgid "Double tap to close the dialog"
 msgstr "Double tap to close the dialog"
 
-#: src/screens/VideoFeed/index.tsx:1453
-#~ msgid "Double tap to like"
-#~ msgstr ""
-
-#: src/screens/VideoFeed/index.tsx:1718
+#: src/screens/VideoFeed/index.tsx:1730
 msgid "Double tap to like, single tap to hide or show controls, long press to play or pause"
 msgstr "Double tap to like, single tap to hide or show controls, long press to play or pause"
 
@@ -5406,7 +5278,7 @@ msgstr "Embed this Zing in your website. Simply copy the following snippet and p
 msgid "Embed Zing"
 msgstr "Embed Zing"
 
-#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.tsx:94
+#: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerWeb.tsx:101
 msgid "Embedded video player"
 msgstr "Embedded video player"
 
@@ -5597,10 +5469,6 @@ msgstr "Equal-height cards"
 msgid "Error"
 msgstr "Error"
 
-#: src/screens/Settings/FindContactsSettings.tsx:101
-#~ msgid "Error getting the latest data."
-#~ msgstr ""
-
 #: src/screens/PostThread/components/ThreadError.tsx:27
 msgid "Error loading post"
 msgstr "Error loading Zing"
@@ -5710,7 +5578,7 @@ msgstr "Expand Zing text"
 msgid "Expands list of users"
 msgstr "Expands list of users"
 
-#: src/screens/VideoFeed/index.tsx:1544
+#: src/screens/VideoFeed/index.tsx:1556
 msgid "Expands or collapses post text"
 msgstr "Expands or collapses Zing text"
 
@@ -5756,7 +5624,7 @@ msgstr "Explicit sexual images."
 #: src/Navigation.tsx:989
 #: src/screens/Atmosphere/index.tsx:50
 #: src/screens/Search/Shell.tsx:570
-#: src/view/shell/bottom-bar/BottomBar.tsx:253
+#: src/view/shell/bottom-bar/BottomBar.tsx:254
 #: src/view/shell/Drawer.tsx:715
 msgid "Explore"
 msgstr "Explore"
@@ -5990,13 +5858,13 @@ msgid "Failed to lock group chat"
 msgstr "Failed to lock group chat"
 
 #: src/screens/Messages/ChatList.tsx:858
-#: src/view/shell/bottom-bar/BottomBar.tsx:466
+#: src/view/shell/bottom-bar/BottomBar.tsx:467
 msgid "Failed to mark all chats as read"
 msgstr "Failed to mark all chats as read"
 
 #: src/screens/Messages/ChatList.tsx:867
 #: src/screens/Messages/Inbox.tsx:310
-#: src/view/shell/bottom-bar/BottomBar.tsx:475
+#: src/view/shell/bottom-bar/BottomBar.tsx:476
 msgid "Failed to mark all requests as read"
 msgstr "Failed to mark all requests as read"
 
@@ -6332,14 +6200,6 @@ msgstr "Filters"
 msgid "Finalizing"
 msgstr "Finalizing"
 
-#: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:146
-#~ msgid "Finally!"
-#~ msgstr ""
-
-#: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:156
-#~ msgid "Finally! Keep track of posts that matter to you. Save them to revisit anytime."
-#~ msgstr "Finally! Keep track of Zings that matter to you. Save them to revisit anytime."
-
 #: src/lib/interests.ts:67
 msgid "Finance"
 msgstr "Finance"
@@ -6412,10 +6272,6 @@ msgstr "Find some friends to start getting notifications!"
 msgid "Find your friends"
 msgstr "Find your friends"
 
-#: src/screens/Onboarding/StepFindContactsIntro/index.tsx:46
-#~ msgid "Find your friends on Bluesky by verifying your phone number and matching with your contacts. We protect your information and you control what happens next. <0>Learn more</0>"
-#~ msgstr "Find your friends on QuantZing by verifying your phone number and matching with your contacts. We protect your information and you control what happens next. <0>Learn more</0>"
-
 #: src/screens/Onboarding/StepFindContactsIntro/index.tsx:52
 #: src/screens/Settings/FindContactsSettings.tsx:127
 msgid "Find your friends on QuantZing by verifying your phone number and matching with your contacts. We protect your information and you control what happens next. <0>Learn more</0>"
@@ -6475,7 +6331,7 @@ msgstr "Focused {focusCount} times"
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:233
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:170
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:470
-#: src/screens/VideoFeed/index.tsx:1418
+#: src/screens/VideoFeed/index.tsx:1430
 msgid "Follow"
 msgstr "Follow"
 
@@ -6489,7 +6345,7 @@ msgstr "Follow {0}"
 msgid "Follow {displayName}"
 msgstr "Follow {displayName}"
 
-#: src/screens/VideoFeed/index.tsx:1397
+#: src/screens/VideoFeed/index.tsx:1409
 msgid "Follow {handle}"
 msgstr "Follow {handle}"
 
@@ -6578,6 +6434,10 @@ msgctxt "Notifications section header"
 msgid "Followed you"
 msgstr "Followed you"
 
+#: src/screens/Profile/components/FollowTabs.tsx:33
+msgid "Followers"
+msgstr "Followers"
+
 #: src/components/intents/GroupChatJoinDialog.tsx:360
 msgid "Followers can join"
 msgstr "Followers can join"
@@ -6587,8 +6447,9 @@ msgstr "Followers can join"
 msgid "Followers of @{0} that you know"
 msgstr "Followers of @{0} that you know"
 
-#: src/screens/Profile/KnownFollowers.tsx:98
-#: src/screens/Profile/KnownFollowers.tsx:115
+#: src/screens/Profile/components/FollowTabs.tsx:31
+#: src/screens/Profile/KnownFollowers.tsx:105
+#: src/screens/Profile/KnownFollowers.tsx:123
 msgid "Followers you know"
 msgstr "Followers you know"
 
@@ -6600,8 +6461,9 @@ msgstr "Followers you know"
 #: src/screens/Atmosphere/index.tsx:48
 #: src/screens/Notifications/components/NotificationItem/Item/profile.tsx:224
 #: src/screens/PostThread/components/ThreadItemAnchorFollowButton.tsx:173
+#: src/screens/Profile/components/FollowTabs.tsx:34
 #: src/screens/Profile/Header/ProfileHeaderStandard.tsx:466
-#: src/screens/VideoFeed/index.tsx:1416
+#: src/screens/VideoFeed/index.tsx:1428
 msgid "Following"
 msgstr "Following"
 
@@ -6623,7 +6485,7 @@ msgstr "Following {0}"
 msgid "Following {displayName}"
 msgstr "Following {displayName}"
 
-#: src/screens/VideoFeed/index.tsx:1396
+#: src/screens/VideoFeed/index.tsx:1408
 msgid "Following {handle}"
 msgstr "Following {handle}"
 
@@ -6640,12 +6502,6 @@ msgstr "Following feed preferences"
 #: src/screens/Settings/FollowingFeedPreferences.tsx:57
 msgid "Following Feed Preferences"
 msgstr "Following Feed Preferences"
-
-#. Tab label in Notifications that shows people who followed you. Space is tight, so keep it as short as possible.
-#: src/screens/Notifications/index.tsx:133
-#~ msgctxt "notifications tab"
-#~ msgid "Follows"
-#~ msgstr "Follows"
 
 #: src/components/Pills.tsx:215
 #: src/screens/Profile/Header/Handle.tsx:39
@@ -6708,11 +6564,6 @@ msgstr "Forget the noise"
 #: src/screens/Login/LoginForm.tsx:274
 msgid "Forgot password?"
 msgstr "Forgot password?"
-
-#. This is alt text for a marketing image which transcribes English text that appears in the image
-#: src/components/dialogs/nuxs/GroupChatsAnnouncement.tsx:147
-#~ msgid "Four message bubbles representing a group chat. First message: \"Did you hear the news? QuantZing has group chats now!\" Second message: \"omg, no way\" Third message: \"Wow, 50 people in one chat!\" Fourth message: \"You can send invite links too!\""
-#~ msgstr "Four message bubbles representing a group chat. First message: \"Did you hear the news? QuantZing has group chats now!\" Second message: \"omg, no way\" Third message: \"Wow, 50 people in one chat!\" Fourth message: \"You can send invite links too!\""
 
 #: src/screens/Onboarding/StepFinished/ValuePropositionPager.shared.tsx:29
 msgid "Free your feed"
@@ -6895,10 +6746,6 @@ msgctxt "moderation-inbox-setting"
 msgid "Get notified when a label is added to your account and posts."
 msgstr "Get notified when a label is added to your account and Zings."
 
-#: src/components/dialogs/nuxs/ActivitySubscriptions.tsx:139
-#~ msgid "Get notified when someone posts"
-#~ msgstr "Get notified when someone zings"
-
 #: src/components/dialogs/EmailDialog/screens/VerificationReminder.tsx:71
 #: src/components/dialogs/EmailDialog/screens/VerificationReminder.tsx:81
 #: src/screens/Messages/components/InviteLinkDialog.tsx:243
@@ -6915,10 +6762,6 @@ msgstr "GIF"
 msgid "GIF uploaded"
 msgstr "GIF uploaded"
 
-#: src/screens/Onboarding/StepProfile/index.tsx:257
-#~ msgid "Give your profile a face"
-#~ msgstr "Give your profile a face"
-
 #: src/components/moderation/ReportDialog/utils/useReportOptions.ts:140
 msgid "Glorification of violence"
 msgstr "Glorification of violence"
@@ -6934,8 +6777,8 @@ msgstr "Glorification of violence"
 #: src/screens/ProfileList/components/ErrorScreen.tsx:38
 #: src/screens/ProfileList/components/ErrorScreen.tsx:44
 #: src/screens/VideoFeed/components/Header.tsx:149
-#: src/screens/VideoFeed/index.tsx:1800
-#: src/screens/VideoFeed/index.tsx:1804
+#: src/screens/VideoFeed/index.tsx:1812
+#: src/screens/VideoFeed/index.tsx:1816
 #: src/view/com/auth/LoggedOut.tsx:127
 #: src/view/com/profile/ProfileFollowers.tsx:225
 #: src/view/com/profile/ProfileFollowers.tsx:226
@@ -6959,7 +6802,7 @@ msgstr "Go Back"
 msgid "Go back to previous step"
 msgstr "Go back to previous step"
 
-#: src/screens/Bookmarks.tsx:399
+#: src/screens/Bookmarks.tsx:404
 #: src/view/screens/NotFound.tsx:52
 #: src/view/screens/NotFound.tsx:53
 #: src/view/screens/NotFound.tsx:58
@@ -7237,10 +7080,6 @@ msgid "he/him"
 msgstr "he/him"
 
 #: src/components/contacts/screens/PhoneInput.tsx:290
-#~ msgid "Held by Bluesky for 7 days to prevent abuse, then deleted"
-#~ msgstr "Held by QuantZing for 7 days to prevent abuse, then deleted"
-
-#: src/components/contacts/screens/PhoneInput.tsx:290
 msgid "Held by QuantZing for 7 days to prevent abuse, then deleted"
 msgstr "Held by QuantZing for 7 days to prevent abuse, then deleted"
 
@@ -7249,10 +7088,6 @@ msgstr "Held by QuantZing for 7 days to prevent abuse, then deleted"
 #: src/view/shell/Drawer.tsx:680
 msgid "Help"
 msgstr "Help"
-
-#: src/screens/Onboarding/StepProfile/index.tsx:260
-#~ msgid "Help people know you're not a bot by uploading a picture or creating an avatar."
-#~ msgstr "Help people know you're not a bot by uploading a picture or creating an avatar."
 
 #: src/screens/Settings/components/AddAppPasswordDialog.tsx:188
 msgid "Here is your app password!"
@@ -7276,7 +7111,7 @@ msgstr "Hi there!"
 msgid "Hidden"
 msgstr "Hidden"
 
-#: src/screens/VideoFeed/index.tsx:1196
+#: src/screens/VideoFeed/index.tsx:1208
 msgid "Hidden by your moderation settings."
 msgstr "Hidden by your moderation settings."
 
@@ -7375,10 +7210,6 @@ msgstr "Hide verification badges"
 msgid "Hides the content"
 msgstr "Hides the content"
 
-#: src/features/inviteFriends/components/FollowersPromoBanner.tsx:87
-#~ msgid "Hides the invite friends promo banner"
-#~ msgstr "Hides the invite friends promo banner"
-
 #: src/screens/Atmosphere/components/AtmosphereNux.tsx:118
 msgid "Hides this banner permanently"
 msgstr "Hides this banner permanently"
@@ -7433,7 +7264,7 @@ msgstr "Hold up! We’re gradually giving access to video, and you’re still wa
 
 #: src/Navigation.tsx:984
 #: src/Navigation.tsx:1005
-#: src/view/shell/bottom-bar/BottomBar.tsx:233
+#: src/view/shell/bottom-bar/BottomBar.tsx:234
 #: src/view/shell/Drawer.tsx:741
 msgid "Home"
 msgstr "Home"
@@ -7779,14 +7610,6 @@ msgstr "Intro"
 msgid "Intro card"
 msgstr "Intro card"
 
-#: src/components/dialogs/nuxs/ActivitySubscriptions.tsx:33
-#~ msgid "Introducing activity notifications"
-#~ msgstr ""
-
-#: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:49
-#~ msgid "Introducing drafts"
-#~ msgstr ""
-
 #: src/components/dialogs/nuxs/FindContactsAnnouncement.tsx:56
 msgid "Introducing finding friends via contacts"
 msgstr "Introducing finding friends via contacts"
@@ -7794,10 +7617,6 @@ msgstr "Introducing finding friends via contacts"
 #: src/components/dialogs/nuxs/GroupChatsAnnouncement.tsx:82
 msgid "Introducing group chats"
 msgstr "Introducing group chats"
-
-#: src/components/dialogs/nuxs/BookmarksAnnouncement.tsx:38
-#~ msgid "Introducing saved posts AKA bookmarks"
-#~ msgstr "Introducing saved Zings AKA bookmarks"
 
 #: src/screens/Login/LoginForm.tsx:123
 #: src/screens/Settings/components/DisableEmail2FADialog.tsx:80
@@ -8156,11 +7975,6 @@ msgstr "Learn more about these changes and how to share your thoughts with us by
 #: src/components/moderation/ScreenHider.tsx:133
 msgid "Learn more about this warning"
 msgstr "Learn more about this warning"
-
-#: src/components/verification/VerificationsDialog.tsx:154
-#~ msgctxt "english-only-resource"
-#~ msgid "Learn more about verification on Bluesky"
-#~ msgstr "Learn more about verification on QuantZing"
 
 #: src/components/verification/VerificationsDialog.tsx:154
 #: src/components/verification/VerifierDialog.tsx:130
@@ -8775,8 +8589,8 @@ msgstr "Mark all as read"
 
 #: src/screens/Messages/ChatList.tsx:877
 #: src/screens/Messages/ChatList.tsx:881
-#: src/view/shell/bottom-bar/BottomBar.tsx:484
-#: src/view/shell/bottom-bar/BottomBar.tsx:488
+#: src/view/shell/bottom-bar/BottomBar.tsx:485
+#: src/view/shell/bottom-bar/BottomBar.tsx:489
 msgid "Mark all chats as read"
 msgstr "Mark all chats as read"
 
@@ -8786,8 +8600,8 @@ msgstr "Mark all reports as read"
 
 #: src/screens/Messages/ChatList.tsx:885
 #: src/screens/Messages/ChatList.tsx:889
-#: src/view/shell/bottom-bar/BottomBar.tsx:492
-#: src/view/shell/bottom-bar/BottomBar.tsx:496
+#: src/view/shell/bottom-bar/BottomBar.tsx:493
+#: src/view/shell/bottom-bar/BottomBar.tsx:497
 msgid "Mark all requests as read"
 msgstr "Mark all requests as read"
 
@@ -8801,12 +8615,12 @@ msgid "Marked all as read"
 msgstr "Marked all as read"
 
 #: src/screens/Messages/ChatList.tsx:855
-#: src/view/shell/bottom-bar/BottomBar.tsx:463
+#: src/view/shell/bottom-bar/BottomBar.tsx:464
 msgid "Marked all chats as read"
 msgstr "Marked all chats as read"
 
 #: src/screens/Messages/ChatList.tsx:864
-#: src/view/shell/bottom-bar/BottomBar.tsx:472
+#: src/view/shell/bottom-bar/BottomBar.tsx:473
 msgid "Marked all requests as read"
 msgstr "Marked all requests as read"
 
@@ -9681,10 +9495,6 @@ msgstr "No more Zings or replies found in recent activity. Older Zings are unava
 msgid "No name"
 msgstr "No name"
 
-#: src/screens/Notifications/components/PageList.tsx:730
-#~ msgid "No notifications from people you follow yet"
-#~ msgstr "No notifications from people you follow yet"
-
 #: src/screens/Notifications/components/ActivityEmptyMessage.tsx:48
 msgid "No notifications here yet. Click the {bell} bell icon on someone’s profile to keep up with their activity."
 msgstr "No notifications here yet. Click the {bell} bell icon on someone’s profile to keep up with their activity."
@@ -9735,14 +9545,6 @@ msgstr "No Zing filter"
 #: src/screens/Notifications/ActivityList.tsx:41
 msgid "No posts here"
 msgstr "No Zings here"
-
-#: src/screens/Notifications/components/ActivityEmptyMessage.tsx:48
-#~ msgid "No posts here yet. Click the {bell} bell icon on someone’s profile to keep up with their activity."
-#~ msgstr "No Zings here yet. Click the {bell} bell icon on someone’s profile to keep up with their activity."
-
-#: src/screens/Notifications/components/ActivityEmptyMessage.tsx:53
-#~ msgid "No posts here yet. Tap the {bell} bell icon on someone’s profile to keep up with their activity."
-#~ msgstr "No Zings here yet. Tap the {bell} bell icon on someone’s profile to keep up with their activity."
 
 #. Shown only in the rare case where we cannot fully populate the replies feed for a user. "Activity" means posts, replies, reposts, etc. This variant appears when no posts or replies could be shown.
 #: src/components/feeds/RepliesFeedLimited.tsx:21
@@ -9828,10 +9630,6 @@ msgstr "No results."
 msgid "No starter packs are available right now. You can continue and discover people to follow anytime in Explore."
 msgstr "No starter packs are available right now. You can continue and discover people to follow anytime in Explore."
 
-#: src/view/screens/Profile.tsx:624
-#~ msgid "No Starter Packs yet"
-#~ msgstr ""
-
 #: src/screens/FindContactsFlowScreen.tsx:296
 msgid "No suggested people available right now"
 msgstr "No suggested people available right now"
@@ -9848,10 +9646,6 @@ msgstr "No translation received from your device."
 #: src/features/trendingWidget/Sync.native.tsx:40
 msgid "No trending topics are available right now."
 msgstr "No trending topics are available right now."
-
-#: src/view/screens/Profile.tsx:565
-#~ msgid "No video posts yet"
-#~ msgstr "No video Zings yet"
 
 #: src/view/screens/Profile.tsx:648
 msgid "No video Zings yet"
@@ -9907,11 +9701,6 @@ msgstr "None of these words"
 msgid "Not available on this platform"
 msgstr "Not available on this platform"
 
-#: src/screens/FindContactsFlowScreen.tsx:62
-#: src/screens/Settings/FindContactsSettings.tsx:112
-#~ msgid "Not available on this platform."
-#~ msgstr ""
-
 #: src/components/KnownFollowers.tsx:253
 msgid "Not followed by anyone you’re following"
 msgstr "Not followed by anyone you’re following"
@@ -9920,10 +9709,6 @@ msgstr "Not followed by anyone you’re following"
 #: src/view/screens/Profile.tsx:239
 msgid "Not Found"
 msgstr "Not Found"
-
-#: src/components/dialogs/nuxs/DraftsAnnouncement.tsx:131
-#~ msgid "Not ready to hit post? Keep your best ideas in Drafts until the timing is just right."
-#~ msgstr "Not ready to hit Zing? Keep your best ideas in Drafts until the timing is just right."
 
 #: src/view/com/profile/ProfileMenu.tsx:621
 msgid "Note about sharing"
@@ -9937,7 +9722,7 @@ msgstr "Note: QuantZing is part of the Atmosphere, an open public network. These
 msgid "Note: This post is only visible to logged-in users."
 msgstr "Note: This Zing is only visible to logged-in users."
 
-#: src/screens/Bookmarks.tsx:395
+#: src/screens/Bookmarks.tsx:400
 msgid "Nothing saved yet"
 msgstr "Nothing saved yet"
 
@@ -9974,7 +9759,7 @@ msgstr "Notification sounds"
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:93
 #: src/screens/Settings/Settings.tsx:219
 #: src/screens/Settings/Settings.tsx:222
-#: src/view/shell/bottom-bar/BottomBar.tsx:291
+#: src/view/shell/bottom-bar/BottomBar.tsx:292
 msgid "Notifications"
 msgstr "Notifications"
 
@@ -10194,10 +9979,6 @@ msgstr "Open account"
 msgid "Open advanced search options"
 msgstr "Open advanced search options"
 
-#: src/screens/Onboarding/StepProfile/index.tsx:309
-#~ msgid "Open avatar creator"
-#~ msgstr "Open avatar creator"
-
 #: src/components/dms/ChatInvite/Root.tsx:106
 #: src/components/intents/GroupChatJoinDialog.tsx:454
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/ChatSubjectPreview.tsx:32
@@ -10359,11 +10140,6 @@ msgstr "Open system log"
 msgid "Open this group chat"
 msgstr "Open this group chat"
 
-#: src/features/profileLinks/components/LinkPreviewSheet.tsx:85
-#: src/features/profileLinks/components/ProfileLinks.tsx:164
-#~ msgid "Opens {0} outside Bluesky"
-#~ msgstr "Opens {0} outside QuantZing"
-
 #. placeholder {0}: getLinkHost(link.url)
 #. placeholder {0}: link.url
 #: src/features/profileLinks/components/LinkPreviewSheet.tsx:85
@@ -10425,19 +10201,9 @@ msgid "Opens device gallery to select up to {MAX_GALLERY_IMAGES, plural, other {
 msgstr "Opens device gallery to select up to {MAX_GALLERY_IMAGES, plural, other {# images}}, or a single video or GIF."
 
 #: src/screens/Messages/JoinRequest.tsx:309
-#: src/view/com/auth/NativeSplashScreen.tsx:141
-#~ msgid "Opens flow to create a new Bluesky account"
-#~ msgstr "Opens flow to create a new QuantZing account"
-
-#: src/screens/Messages/JoinRequest.tsx:309
 #: src/view/com/auth/NativeSplashScreen.tsx:117
 msgid "Opens flow to create a new QuantZing account"
 msgstr "Opens flow to create a new QuantZing account"
-
-#: src/screens/Messages/JoinRequest.tsx:295
-#: src/view/com/auth/NativeSplashScreen.tsx:170
-#~ msgid "Opens flow to sign in to your existing Bluesky account"
-#~ msgstr "Opens flow to sign in to your existing QuantZing account"
 
 #: src/screens/Messages/JoinRequest.tsx:295
 #: src/view/com/auth/NativeSplashScreen.tsx:185
@@ -10464,10 +10230,6 @@ msgstr "Opens Zing language settings"
 #: src/components/dms/SystemMessageItem.tsx:61
 msgid "Opens profile"
 msgstr "Opens profile"
-
-#: src/features/inviteFriends/components/FollowersPromoBanner.tsx:53
-#~ msgid "Opens the find and invite friends settings"
-#~ msgstr "Opens the find and invite friends settings"
 
 #. Accessibility hint announced after the GIF picker button label, describing what activating it will do.
 #: src/view/com/composer/photos/SelectGifBtn.tsx:45
@@ -10618,10 +10380,6 @@ msgid "Our moderation team has received your report."
 msgstr "Our moderation team has received your report."
 
 #: src/screens/Messages/components/ChatDisabled.tsx:54
-#~ msgid "Our moderators have reviewed reports and decided to disable your access to chats on Bluesky."
-#~ msgstr "Our moderators have reviewed reports and decided to disable your access to chats on QuantZing."
-
-#: src/screens/Messages/components/ChatDisabled.tsx:54
 msgid "Our moderators have reviewed reports and decided to disable your access to chats on QuantZing."
 msgstr "Our moderators have reviewed reports and decided to disable your access to chats on QuantZing."
 
@@ -10672,7 +10430,7 @@ msgstr "Password updated!"
 
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:200
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VideoControls.tsx:384
-#: src/screens/VideoFeed/index.tsx:1604
+#: src/screens/VideoFeed/index.tsx:1616
 msgid "Pause"
 msgstr "Pause"
 
@@ -10727,12 +10485,6 @@ msgstr "People I follow"
 msgctxt "display posts made by"
 msgid "People I follow"
 msgstr "People I follow"
-
-#. Tab label in Notifications that shows only notifications from accounts you follow. Space is tight, so keep it as short as possible, ideally one or two words.
-#: src/screens/Notifications/index.tsx:115
-#~ msgctxt "notifications tab"
-#~ msgid "People I follow"
-#~ msgstr "People I follow"
 
 #: src/screens/Messages/components/InviteLinkDialog.tsx:160
 msgid "People I follow can join instantly"
@@ -10856,7 +10608,7 @@ msgstr "Pinned to your feeds"
 
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:200
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VideoControls.tsx:385
-#: src/screens/VideoFeed/index.tsx:1604
+#: src/screens/VideoFeed/index.tsx:1616
 msgid "Play"
 msgstr "Play"
 
@@ -10869,7 +10621,7 @@ msgstr "Play {0}"
 msgid "Play GIF"
 msgstr "Play GIF"
 
-#: src/components/Post/Embed/VideoEmbed/index.tsx:260
+#: src/components/Post/Embed/VideoEmbed/index.tsx:276
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/web-controls/VideoControls.tsx:336
 msgid "Play video"
 msgstr "Play video"
@@ -10910,10 +10662,6 @@ msgstr "Please choose your handle."
 #: src/screens/Signup/StepInfo/index.tsx:163
 msgid "Please choose your password."
 msgstr "Please choose your password."
-
-#: src/components/dialogs/EmailDialog/screens/Update.tsx:283
-#~ msgid "Please click on the link in the email we just sent you to verify your new email address. This is an important step to allow you to continue enjoying all the features of Bluesky."
-#~ msgstr "Please click on the link in the email we just sent you to verify your new email address. This is an important step to allow you to continue enjoying all the features of QuantZing."
 
 #: src/components/dialogs/EmailDialog/screens/Update.tsx:283
 msgid "Please click on the link in the email we just sent you to verify your new email address. This is an important step to allow you to continue enjoying all the features of QuantZing."
@@ -11044,18 +10792,6 @@ msgid "Please submit your report through the Report non-consensual intimate imag
 msgstr "Please submit your report through the Report non-consensual intimate imagery (NCII) form."
 
 #: src/features/inviteFriends/InviteScannerScreen.web.tsx:40
-#~ msgid "Please use the Bluesky mobile app to scan a QR code."
-#~ msgstr "Please use the QuantZing mobile app to scan a QR code."
-
-#: src/screens/Settings/FindContactsSettings.tsx:113
-#~ msgid "Please use the native app to import your contacts."
-#~ msgstr ""
-
-#: src/screens/FindContactsFlowScreen.tsx:63
-#~ msgid "Please use the native app to sync your contacts."
-#~ msgstr ""
-
-#: src/features/inviteFriends/InviteScannerScreen.web.tsx:40
 msgid "Please use the QuantZing mobile app to scan a QR code."
 msgstr "Please use the QuantZing mobile app to scan a QR code."
 
@@ -11096,11 +10832,6 @@ msgstr "Portrait, square, and landscape frames as plain children. The frames, no
 msgid "Post"
 msgstr "Zing"
 
-#: src/view/com/composer/Composer.tsx:1922
-#~ msgctxt "action"
-#~ msgid "Post"
-#~ msgstr "Zing"
-
 #: src/screens/PostThread/index.tsx:580
 msgctxt "description"
 msgid "Post"
@@ -11117,11 +10848,6 @@ msgstr "Zing {index} of {count}"
 msgid "Post a photo"
 msgstr "Zing a photo"
 
-#: src/view/screens/Profile.tsx:569
-#: src/view/screens/Profile.tsx:570
-#~ msgid "Post a video"
-#~ msgstr "Zing a video"
-
 #: src/view/screens/Profile.tsx:652
 #: src/view/screens/Profile.tsx:653
 msgid "Post a video Zing"
@@ -11131,17 +10857,6 @@ msgstr "Zing a video Zing"
 #: src/view/screens/Profile.tsx:584
 msgid "Post a Zing"
 msgstr "Zing a Zing"
-
-#. Tab label in Notifications that shows new posts from accounts you get activity notifications for. Space is tight, so keep it as short as possible.
-#: src/screens/Notifications/index.tsx:142
-#~ msgctxt "notifications tab"
-#~ msgid "Post alerts"
-#~ msgstr "Zing alerts"
-
-#: src/view/com/composer/Composer.tsx:1920
-#~ msgctxt "action"
-#~ msgid "Post All"
-#~ msgstr "Zing All"
 
 #: src/view/com/composer/Composer.tsx:1595
 msgid "Post anyway"
@@ -11183,7 +10898,7 @@ msgstr "Zing failed to upload. Please check your Internet connection and try aga
 #: src/screens/PostThread/components/ThreadItemAnchor.tsx:140
 #: src/screens/PostThread/components/ThreadItemPost.tsx:126
 #: src/screens/PostThread/components/ThreadItemTreePost.tsx:112
-#: src/screens/VideoFeed/index.tsx:939
+#: src/screens/VideoFeed/index.tsx:951
 msgid "Post has been deleted"
 msgstr "Zing has been deleted"
 
@@ -11229,10 +10944,6 @@ msgstr "Zing not found"
 msgctxt "toast"
 msgid "Post pinned"
 msgstr "Zing pinned"
-
-#: src/screens/Atmosphere/components/AtmosphereCardMenu.tsx:258
-#~ msgid "Post to Bluesky"
-#~ msgstr "Zing to QuantZing"
 
 #: src/screens/Atmosphere/components/AtmosphereCardMenu.tsx:258
 msgid "Post to QuantZing"
@@ -11519,7 +11230,7 @@ msgstr "QR code has been downloaded!"
 msgid "QR code saved to your camera roll!"
 msgstr "QR code saved to your camera roll!"
 
-#: src/view/shell/bottom-bar/BottomBar.tsx:269
+#: src/view/shell/bottom-bar/BottomBar.tsx:270
 msgid "Quanty"
 msgstr "Quanty"
 
@@ -11684,11 +11395,11 @@ msgstr "Read about how to use advanced search filters"
 msgid "Read blog post"
 msgstr "Read blog post"
 
-#: src/screens/VideoFeed/index.tsx:1545
+#: src/screens/VideoFeed/index.tsx:1557
 msgid "Read less"
 msgstr "Read less"
 
-#: src/screens/VideoFeed/index.tsx:1545
+#: src/screens/VideoFeed/index.tsx:1557
 msgid "Read more"
 msgstr "Read more"
 
@@ -11768,11 +11479,6 @@ msgstr "Recommended by <0>{name}</0> +{others}"
 msgid "Reconnect"
 msgstr "Reconnect"
 
-#: src/Navigation.tsx:631
-#: src/view/shell/bottom-bar/BottomBar.tsx:271
-#~ msgid "Reels"
-#~ msgstr "Reels"
-
 #. Pill on the notifications list, shown when there are new notifications to load.
 #: src/screens/Notifications/components/RefreshPill.tsx:101
 msgid "Refresh"
@@ -11817,7 +11523,7 @@ msgstr "Reload notice"
 #: src/components/StarterPack/Main/ProfilesList.tsx:207
 #: src/components/StarterPack/Wizard/WizardListCard.tsx:110
 #: src/components/StarterPack/Wizard/WizardListCard.tsx:117
-#: src/screens/Bookmarks.tsx:361
+#: src/screens/Bookmarks.tsx:366
 #: src/screens/Messages/ConversationSettings/Member.tsx:162
 #: src/screens/Messages/ConversationSettings/prompts.tsx:170
 #: src/screens/Moderation/index.tsx:528
@@ -11928,7 +11634,7 @@ msgstr "Remove from saved feeds"
 #: src/components/PostControls/BookmarkButton.tsx:48
 #: src/components/PostControls/PostMenu/PostMenuControlItems.tsx:161
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:88
-#: src/screens/Bookmarks.tsx:355
+#: src/screens/Bookmarks.tsx:360
 msgid "Remove from saved posts"
 msgstr "Remove from saved Zings"
 
@@ -12035,7 +11741,7 @@ msgid "Removed from saved feeds"
 msgstr "Removed from saved feeds"
 
 #: src/components/PostControls/BookmarkButton.tsx:129
-#: src/screens/Bookmarks.tsx:314
+#: src/screens/Bookmarks.tsx:319
 msgid "Removed from saved posts"
 msgstr "Removed from saved Zings"
 
@@ -12143,12 +11849,6 @@ msgstr "Replied-to message, tap to scroll to it"
 #: src/view/screens/Profile.tsx:355
 msgid "Replies"
 msgstr "Replies"
-
-#. Tab label in Notifications that shows replies, quotes and mentions. Space is tight, so keep it as short as possible.
-#: src/screens/Notifications/index.tsx:124
-#~ msgctxt "notifications tab"
-#~ msgid "Replies"
-#~ msgstr "Replies"
 
 #: src/components/WhoCanReply.tsx:86
 msgid "Replies disabled"
@@ -12616,7 +12316,7 @@ msgstr "Returns to home page"
 
 #: src/screens/ProfileList/components/ErrorScreen.tsx:39
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:577
-#: src/screens/VideoFeed/index.tsx:1801
+#: src/screens/VideoFeed/index.tsx:1813
 #: src/view/screens/NotFound.tsx:55
 msgid "Returns to previous page"
 msgstr "Returns to previous page"
@@ -12755,11 +12455,6 @@ msgstr "Save your position in the Following feed between sessions. New Zings wai
 #: src/components/PostControls/ShareMenu/ShareSheetItems.tsx:78
 msgid "Saved"
 msgstr "Saved"
-
-#: src/view/shell/Drawer.tsx:884
-#~ msgctxt "link to bookmarks screen"
-#~ msgid "Saved"
-#~ msgstr ""
 
 #: src/screens/SavedFeeds.tsx:198
 #: src/screens/SavedFeeds.tsx:375
@@ -12908,11 +12603,6 @@ msgstr "Search for people"
 #: src/features/gifPicker/components/GifPickerHeader.tsx:40
 msgid "Search GIFs"
 msgstr "Search GIFs"
-
-#: src/screens/Hashtag.tsx:230
-#: src/screens/Search/SearchResults.tsx:396
-#~ msgid "Search is currently unavailable when logged out"
-#~ msgstr ""
 
 #. Placeholder text inside the GIF search input. KLIPY is the third-party GIF provider; keep the brand name as-is.
 #: src/features/gifPicker/components/GifPickerHeader.tsx:45
@@ -13497,10 +13187,6 @@ msgid "Share this Starter Pack"
 msgstr "Share this Starter Pack"
 
 #: src/components/StarterPack/ShareDialog.tsx:87
-#~ msgid "Share this Starter Pack and help people join your community on Bluesky."
-#~ msgstr "Share this Starter Pack and help people join your community on QuantZing."
-
-#: src/components/StarterPack/ShareDialog.tsx:87
 msgid "Share this Starter Pack and help people join your community on QuantZing."
 msgstr "Share this Starter Pack and help people join your community on QuantZing."
 
@@ -13579,8 +13265,8 @@ msgstr "Show alt text"
 #: src/features/liveNow/components/LiveStatusDialog.tsx:315
 #: src/features/liveNow/components/LiveStatusDialog.tsx:319
 #: src/screens/List/ListHiddenScreen.tsx:193
-#: src/screens/VideoFeed/index.tsx:1199
-#: src/screens/VideoFeed/index.tsx:1205
+#: src/screens/VideoFeed/index.tsx:1211
+#: src/screens/VideoFeed/index.tsx:1217
 msgid "Show anyway"
 msgstr "Show anyway"
 
@@ -13697,11 +13383,6 @@ msgstr "Show warning"
 msgid "Show warning and filter from feeds"
 msgstr "Show warning and filter from feeds"
 
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:60
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:171
-#~ msgid "Show when you’re live"
-#~ msgstr ""
-
 #. placeholder {0}: tab.label
 #: src/screens/Atmosphere/AppsTab.tsx:145
 msgid "Shows {0} apps"
@@ -13742,10 +13423,10 @@ msgstr "Shows the content"
 #: src/view/com/auth/NativeSplashScreen.tsx:200
 #: src/view/com/auth/SplashScreen.web.tsx:313
 #: src/view/com/auth/SplashScreen.web.tsx:329
-#: src/view/shell/bottom-bar/BottomBar.tsx:379
-#: src/view/shell/bottom-bar/BottomBar.tsx:383
-#: src/view/shell/bottom-bar/BottomBarWeb.tsx:323
-#: src/view/shell/bottom-bar/BottomBarWeb.tsx:331
+#: src/view/shell/bottom-bar/BottomBar.tsx:380
+#: src/view/shell/bottom-bar/BottomBar.tsx:384
+#: src/view/shell/bottom-bar/BottomBarWeb.tsx:324
+#: src/view/shell/bottom-bar/BottomBarWeb.tsx:332
 #: src/view/shell/NavSignupCard.tsx:61
 #: src/view/shell/NavSignupCard.tsx:66
 msgid "Sign in"
@@ -13776,10 +13457,6 @@ msgstr "Sign in to accept invite."
 #: src/components/AccountList.tsx:70
 msgid "Sign in to account that is not listed"
 msgstr "Sign in to account that is not listed"
-
-#: src/components/dialogs/Signin.tsx:47
-#~ msgid "Sign in to Bluesky or create a new account"
-#~ msgstr "Sign in to QuantZing or create a new account"
 
 #: src/components/dialogs/Signin.tsx:47
 msgid "Sign in to QuantZing or create a new account"
@@ -14165,12 +13842,6 @@ msgstr "Starter Pack is invalid"
 msgid "Starter pack unavailable"
 msgstr "Starter pack unavailable"
 
-#: src/screens/Search/Explore.tsx:663
-#: src/screens/Search/SearchResults.tsx:114
-#: src/view/screens/Profile.tsx:275
-#~ msgid "Starter Packs"
-#~ msgstr ""
-
 #: src/components/StarterPack/ProfileStarterPacks.tsx:294
 msgid "Starter Packs let you easily share your favorite feeds and people with your friends."
 msgstr "Starter Packs let you easily share your favorite feeds and people with your friends."
@@ -14205,10 +13876,6 @@ msgstr "Stored as part of a secure code for matching with others"
 #: src/screens/Settings/Settings.tsx:484
 msgid "Storybook"
 msgstr "Storybook"
-
-#: src/components/dialogs/nuxs/LiveNowBetaDialog.tsx:182
-#~ msgid "Streaming on Twitch? Set your live status on QuantZing to add a badge to your avatar. Tapping it takes people straight to your stream."
-#~ msgstr "Streaming on Twitch? Set your live status on QuantZing to add a badge to your avatar. Tapping it takes people straight to your stream."
 
 #: src/components/Gallery/Storybook.tsx:368
 msgid "Stretching cards"
@@ -14564,10 +14231,6 @@ msgstr "Task complete - 10 likes!"
 msgid "Teach our algorithm what you like"
 msgstr "Teach our algorithm what you like"
 
-#: src/lib/interests.ts:73
-#~ msgid "Tech"
-#~ msgstr ""
-
 #: src/lib/interests.ts:82
 msgid "Technology"
 msgstr "Technology"
@@ -14672,7 +14335,7 @@ msgstr "That username is already taken"
 msgid "That's all, folks!"
 msgstr "That's all, folks!"
 
-#: src/screens/VideoFeed/index.tsx:1771
+#: src/screens/VideoFeed/index.tsx:1783
 msgid "That's everything!"
 msgstr "That's everything!"
 
@@ -14703,10 +14366,6 @@ msgstr "The app will be restarted"
 #: src/screens/ModerationInbox/Notice.tsx:368
 msgid "The appeal window has closed."
 msgstr "The appeal window has closed."
-
-#: src/screens/Atmosphere/components/AboutAtmosphereDialog.tsx:36
-#~ msgid "The Atmosphere is an open network of connected apps. Bluesky is one of them, so you’re already part of it!"
-#~ msgstr "The Atmosphere is an open network of connected apps. QuantZing is one of them, so you’re already part of it!"
 
 #: src/screens/Atmosphere/components/AboutAtmosphereDialog.tsx:58
 msgid "The Atmosphere is an open network of connected apps. QuantZing is one of them, so you’re already part of it!"
@@ -14969,10 +14628,6 @@ msgid "There was an unexpected issue in the application. Please let us know if t
 msgstr "There was an unexpected issue in the application. Please let us know if this happened to you!"
 
 #: src/screens/SignupQueued.tsx:148
-#~ msgid "There's been a rush of new users to Bluesky! We'll activate your account as soon as we can."
-#~ msgstr "There's been a rush of new users to QuantZing! We'll activate your account as soon as we can."
-
-#: src/screens/SignupQueued.tsx:148
 msgid "There's been a rush of new users to QuantZing! We'll activate your account as soon as we can."
 msgstr "There's been a rush of new users to QuantZing! We'll activate your account as soon as we can."
 
@@ -15068,11 +14723,6 @@ msgstr "This appeal will be sent to <0>{sourceName}</0>."
 
 #: src/features/liveNow/components/GoLiveDisabledDialog.tsx:112
 #: src/screens/Messages/components/ChatDisabled.tsx:135
-#~ msgid "This appeal will be sent to Bluesky's moderation service."
-#~ msgstr "This appeal will be sent to QuantZing's moderation service."
-
-#: src/features/liveNow/components/GoLiveDisabledDialog.tsx:112
-#: src/screens/Messages/components/ChatDisabled.tsx:135
 msgid "This appeal will be sent to QuantZing's moderation service."
 msgstr "This appeal will be sent to QuantZing's moderation service."
 
@@ -15080,10 +14730,6 @@ msgstr "This appeal will be sent to QuantZing's moderation service."
 #: src/screens/PostThread/components/ThreadItemPostNoUnauthenticated.tsx:47
 msgid "This author has chosen to make their posts visible only to people who are signed in."
 msgstr "This author has chosen to make their Zings visible only to people who are signed in."
-
-#: src/screens/Profile/components/GermButton.tsx:284
-#~ msgid "This button lets others open the Germ DM app to send you a message. You can manage its visibility from the Germ DM app, or you can disconnect your Bluesky account from Germ DM altogether by clicking the button below."
-#~ msgstr "This button lets others open the Germ DM app to send you a message. You can manage its visibility from the Germ DM app, or you can disconnect your QuantZing account from Germ DM altogether by clicking the button below."
 
 #: src/screens/Profile/components/GermButton.tsx:284
 msgid "This button lets others open the Germ DM app to send you a message. You can manage its visibility from the Germ DM app, or you can disconnect your QuantZing account from Germ DM altogether by clicking the button below."
@@ -15149,10 +14795,6 @@ msgstr "This content is hosted by {0}. Do you want to enable external media?"
 #: src/lib/moderation/useModerationCauseDescription.ts:82
 msgid "This content is not available because one of the users involved has blocked the other."
 msgstr "This content is not available because one of the users involved has blocked the other."
-
-#: src/view/com/posts/PostFeedErrorMessage.tsx:120
-#~ msgid "This content is not viewable without a Bluesky account."
-#~ msgstr "This content is not viewable without a QuantZing account."
 
 #: src/view/com/posts/PostFeedErrorMessage.tsx:120
 msgid "This content is not viewable without a QuantZing account."
@@ -15268,10 +14910,6 @@ msgid "This labeler hasn't declared what labels it publishes, and may not be act
 msgstr "This labeler hasn't declared what labels it publishes, and may not be active."
 
 #: src/features/profileLinks/components/LinkFormDialog.tsx:249
-#~ msgid "This link can’t be added. It goes to a site that’s blocked on Bluesky."
-#~ msgstr "This link can’t be added. It goes to a site that’s blocked on QuantZing."
-
-#: src/features/profileLinks/components/LinkFormDialog.tsx:249
 msgid "This link can’t be added. It goes to a site that’s blocked on QuantZing."
 msgstr "This link can’t be added. It goes to a site that’s blocked on QuantZing."
 
@@ -15279,18 +14917,10 @@ msgstr "This link can’t be added. It goes to a site that’s blocked on QuantZ
 msgid "This link is taking you to the following website:"
 msgstr "This link is taking you to the following website:"
 
-#: src/screens/List/ListHiddenScreen.tsx:154
-#~ msgid "This list – created by <0>{0}</0> – contains possible violations of Bluesky's community guidelines in its name or description."
-#~ msgstr "This list – created by <0>{0}</0> – contains possible violations of QuantZing's community guidelines in its name or description."
-
 #. placeholder {0}: sanitizeHandle(list.creator.handle, '@')
 #: src/screens/List/ListHiddenScreen.tsx:154
 msgid "This list – created by <0>{0}</0> – contains possible violations of QuantZing's community guidelines in its name or description."
 msgstr "This list – created by <0>{0}</0> – contains possible violations of QuantZing's community guidelines in its name or description."
-
-#: src/screens/List/ListHiddenScreen.tsx:149
-#~ msgid "This list – created by you – contains possible violations of Bluesky's community guidelines in its name or description."
-#~ msgstr "This list – created by you – contains possible violations of QuantZing's community guidelines in its name or description."
 
 #: src/screens/List/ListHiddenScreen.tsx:149
 msgid "This list – created by you – contains possible violations of QuantZing's community guidelines in its name or description."
@@ -15341,7 +14971,7 @@ msgstr "This Zing has an unknown type of threadgate on it. Your app may be out o
 msgid "This post is only visible to logged-in users."
 msgstr "This Zing is only visible to logged-in users."
 
-#: src/screens/Bookmarks.tsx:351
+#: src/screens/Bookmarks.tsx:356
 msgid "This post was deleted by its author"
 msgstr "This Zing was deleted by its author"
 
@@ -15435,7 +15065,7 @@ msgstr "This user is new here. Press for more info about when they joined."
 msgid "This user isn't following anyone."
 msgstr "This user isn't following anyone."
 
-#: src/components/Post/Embed/VideoEmbed/index.web.tsx:447
+#: src/components/Post/Embed/VideoEmbed/index.web.tsx:469
 msgid "This video can’t be played on your device. Your browser or system may be missing the required video codecs (H.264/AAC)."
 msgstr "This video can’t be played on your device. Your browser or system may be missing the required video codecs (H.264/AAC)."
 
@@ -15468,6 +15098,10 @@ msgstr "This will irreversibly delete your QuantZing account <0>{currentHandle}<
 #: src/screens/Settings/Settings.tsx:697
 msgid "This will remove @{0} from the quick access list."
 msgstr "This will remove @{0} from the quick access list."
+
+#: src/screens/Bookmarks.tsx:114
+msgid "This will remove all saved Zings from your bookmarks."
+msgstr "This will remove all saved Zings from your bookmarks."
 
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:861
 msgid "This will remove your post from this quote post for all users, and replace it with a placeholder."
@@ -15657,10 +15291,6 @@ msgstr "Trending"
 #: src/features/gifPicker/components/GifCategoryPills.tsx:45
 msgid "Trending GIFs"
 msgstr "Trending GIFs"
-
-#: src/features/trendingWidget/Sync.native.tsx:46
-#~ msgid "Trending on Bluesky"
-#~ msgstr "Trending on QuantZing"
 
 #: src/features/trendingWidget/Sync.native.tsx:46
 msgid "Trending on QuantZing"
@@ -15901,7 +15531,7 @@ msgstr "Unfollow {0}"
 msgid "Unfollow account"
 msgstr "Unfollow account"
 
-#: src/screens/VideoFeed/index.tsx:1400
+#: src/screens/VideoFeed/index.tsx:1412
 msgid "Unfollows the user"
 msgstr "Unfollows the user"
 
@@ -16148,10 +15778,6 @@ msgstr "Upload a different photo"
 msgid "Upload a photo"
 msgstr "Upload a photo"
 
-#: src/screens/Onboarding/StepProfile/index.tsx:313
-#~ msgid "Upload a photo instead"
-#~ msgstr "Upload a photo instead"
-
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:485
 msgid "Upload a text file to:"
 msgstr "Upload a text file to:"
@@ -16336,10 +15962,6 @@ msgid "Verification Settings"
 msgstr "Verification Settings"
 
 #: src/screens/Moderation/VerificationSettings.tsx:43
-#~ msgid "Verifications on Bluesky work differently than on other platforms. <0>Learn more here.</0>"
-#~ msgstr "Verifications on QuantZing work differently than on other platforms. <0>Learn more here.</0>"
-
-#: src/screens/Moderation/VerificationSettings.tsx:43
 msgid "Verifications on QuantZing work differently than on other platforms. <0>Learn more here.</0>"
 msgstr "Verifications on QuantZing work differently than on other platforms. <0>Learn more here.</0>"
 
@@ -16438,8 +16060,8 @@ msgstr "Version {0}"
 msgid "via starter pack <0/> <1>{name}</1>"
 msgstr "via starter pack <0/> <1>{name}</1>"
 
-#: src/components/Post/Embed/VideoEmbed/index.tsx:156
-#: src/components/Post/Embed/VideoEmbed/index.web.tsx:289
+#: src/components/Post/Embed/VideoEmbed/index.tsx:172
+#: src/components/Post/Embed/VideoEmbed/index.web.tsx:305
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:128
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:194
 #: src/screens/Atmosphere/components/appCategories.ts:11
@@ -16455,12 +16077,8 @@ msgstr "Video failed to process"
 msgid "Video from {0}: {text}"
 msgstr "Video from {0}: {text}"
 
-#: src/screens/VideoFeed/index.tsx:1449
-#~ msgid "Video from {0}. Tap to play or pause the video"
-#~ msgstr ""
-
 #. placeholder {0}: sanitizeHandle( post.author.handle, '@', )
-#: src/screens/VideoFeed/index.tsx:1714
+#: src/screens/VideoFeed/index.tsx:1726
 msgid "Video from {0}. Tap to toggle controls"
 msgstr "Video from {0}. Tap to toggle controls"
 
@@ -16468,15 +16086,15 @@ msgstr "Video from {0}. Tap to toggle controls"
 msgid "Video Games"
 msgstr "Video Games"
 
-#: src/screens/VideoFeed/index.tsx:1713
+#: src/screens/VideoFeed/index.tsx:1725
 msgid "Video is paused"
 msgstr "Video is paused"
 
-#: src/screens/VideoFeed/index.tsx:1713
+#: src/screens/VideoFeed/index.tsx:1725
 msgid "Video is playing"
 msgstr "Video is playing"
 
-#: src/components/Post/Embed/VideoEmbed/index.web.tsx:442
+#: src/components/Post/Embed/VideoEmbed/index.web.tsx:464
 msgid "Video not found."
 msgstr "Video not found."
 
@@ -16489,8 +16107,8 @@ msgid "Video uploaded"
 msgstr "Video uploaded"
 
 #. placeholder {0}: embed.alt
-#: src/components/Post/Embed/VideoEmbed/index.tsx:156
-#: src/components/Post/Embed/VideoEmbed/index.web.tsx:289
+#: src/components/Post/Embed/VideoEmbed/index.tsx:172
+#: src/components/Post/Embed/VideoEmbed/index.web.tsx:305
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoEmbedInnerNative.tsx:128
 msgid "Video: {0}"
 msgstr "Video: {0}"
@@ -16528,7 +16146,7 @@ msgstr "View {0}'s avatar"
 #. placeholder {0}: sanitizeDisplayName( post.author.displayName || post.author.handle, )
 #: src/screens/CustomFeed/components/CustomFeedHeader.tsx:548
 #: src/screens/Search/components/SearchProfileCard.tsx:37
-#: src/screens/VideoFeed/index.tsx:1361
+#: src/screens/VideoFeed/index.tsx:1373
 msgid "View {0}'s profile"
 msgstr "View {0}'s profile"
 
@@ -16612,8 +16230,8 @@ msgstr "View blogpost for more details"
 msgid "View debug entry"
 msgstr "View debug entry"
 
-#: src/screens/VideoFeed/index.tsx:1227
-#: src/screens/VideoFeed/index.tsx:1245
+#: src/screens/VideoFeed/index.tsx:1239
+#: src/screens/VideoFeed/index.tsx:1257
 msgid "View details"
 msgstr "View details"
 
@@ -16750,11 +16368,6 @@ msgstr "View your blocked accounts"
 msgid "View your default Zing interaction settings"
 msgstr "View your default Zing interaction settings"
 
-#: src/view/com/home/HomeHeaderLayout.web.tsx:72
-#: src/view/com/home/HomeHeaderLayoutMobile.tsx:104
-#~ msgid "View your feeds and explore more"
-#~ msgstr ""
-
 #: src/screens/Moderation/index.tsx:285
 msgid "View your moderation inbox"
 msgstr "View your moderation inbox"
@@ -16856,10 +16469,6 @@ msgstr "We could not connect to the service that provides this custom feed. It m
 #: src/view/com/feeds/MissingFeed.tsx:147
 msgid "We could not find this list. It was probably deleted."
 msgstr "We could not find this list. It was probably deleted."
-
-#: src/screens/Hashtag.tsx:262
-#~ msgid "We couldn't find any results for that tag."
-#~ msgstr ""
 
 #: src/screens/Topic.tsx:168
 msgid "We couldn't find any results for that topic."
@@ -17021,10 +16630,6 @@ msgid "We’re introducing a new layer of verification on QuantZing — an easy-
 msgstr "We’re introducing a new layer of verification on QuantZing — an easy-to-see checkmark."
 
 #: src/ageAssurance/useVerificationFlow.ts:117
-#~ msgid "We're sorry, but based on the data shared by your device, you are not old enough to access Bluesky."
-#~ msgstr "We're sorry, but based on the data shared by your device, you are not old enough to access QuantZing."
-
-#: src/ageAssurance/useVerificationFlow.ts:117
 msgid "We're sorry, but based on the data shared by your device, you are not old enough to access QuantZing."
 msgstr "We're sorry, but based on the data shared by your device, you are not old enough to access QuantZing."
 
@@ -17119,10 +16724,6 @@ msgstr "Welcome to the social internet 😀"
 #: src/components/dialogs/NewskieDialog/index.tsx:119
 msgid "Welcome, friend!"
 msgstr "Welcome, friend!"
-
-#: src/screens/Onboarding/StepInterests/index.tsx:98
-#~ msgid "What are your interests?"
-#~ msgstr "What are your interests?"
 
 #: src/screens/StarterPack/Wizard/StepDetails.tsx:44
 msgid "What do you want to call your Starter Pack?"
@@ -17279,11 +16880,6 @@ msgstr "Would you like to save this as a draft before viewing your drafts?"
 msgid "Would you like to save this as a draft to edit later?"
 msgstr "Would you like to save this as a draft to edit later?"
 
-#: src/view/screens/Profile.tsx:500
-#: src/view/screens/Profile.tsx:501
-#~ msgid "Write a post"
-#~ msgstr "Write a Zing"
-
 #: src/view/com/composer/Composer.tsx:1747
 msgid "Write post"
 msgstr "Write Zing"
@@ -17380,10 +16976,6 @@ msgstr "You are creating an account on"
 msgid "You are currently blocked from using the Go Live feature. To appeal this moderation decision, please submit the form below."
 msgstr "You are currently blocked from using the Go Live feature. To appeal this moderation decision, please submit the form below."
 
-#: src/components/ageAssurance/AgeAssuranceAccountCard.tsx:125
-#~ msgid "You are currently unable to access Bluesky's Age Assurance flow. Please <0>contact our moderation team</0> if you believe this is an error."
-#~ msgstr "You are currently unable to access QuantZing's Age Assurance flow. Please <0>contact our moderation team</0> if you believe this is an error."
-
 #: src/ageAssurance/components/NoAccessScreen.tsx:404
 #: src/components/ageAssurance/AgeAssuranceAccountCard.tsx:125
 msgid "You are currently unable to access QuantZing's Age Assurance flow. Please <0>contact our moderation team</0> if you believe this is an error."
@@ -17460,10 +17052,6 @@ msgstr "You can choose whether chat notifications have sound in the chat setting
 msgid "You can continue ongoing conversations regardless of which setting you choose."
 msgstr "You can continue ongoing conversations regardless of which setting you choose."
 
-#: src/components/dialogs/nuxs/ActivitySubscriptions.tsx:150
-#~ msgid "You can now choose to be notified when specific people post. If there’s someone you want timely updates from, go to their profile and find the new bell icon near the follow button."
-#~ msgstr "You can now choose to be notified when specific people Zing. If there’s someone you want timely updates from, go to their profile and find the new bell icon near the follow button."
-
 #: src/components/dialogs/nuxs/InviteFriendsAnnouncement.tsx:167
 msgid "You can now invite friends with a link or QR code. Share the link anywhere, or let them scan the code to join you on QuantZing."
 msgstr "You can now invite friends with a link or QR code. Share the link anywhere, or let them scan the code to join you on QuantZing."
@@ -17515,10 +17103,6 @@ msgstr "You can submit one account appeal at a time. A different moderator will 
 msgid "You can update this later from your settings."
 msgstr "You can update this later from your settings."
 
-#: src/screens/Atmosphere/components/AboutAtmosphereDialog.tsx:43
-#~ msgid "You can use your Bluesky account to explore other Atmosphere apps for blogging, photos, livestreams, and more. You don't have to start over with a new account every time you try something new."
-#~ msgstr "You can use your QuantZing account to explore other Atmosphere apps for blogging, photos, livestreams, and more. You don't have to start over with a new account every time you try something new."
-
 #: src/screens/Atmosphere/components/AboutAtmosphereDialog.tsx:65
 msgid "You can use your QuantZing account to explore other Atmosphere apps for blogging, photos, livestreams, and more. You don't have to start over with a new account every time you try something new."
 msgstr "You can use your QuantZing account to explore other Atmosphere apps for blogging, photos, livestreams, and more. You don't have to start over with a new account every time you try something new."
@@ -17538,7 +17122,7 @@ msgstr "You cannot create a group chat yet."
 msgid "You cannot update your birthdate while using an app password. Please sign in with your main password to update your birthdate."
 msgstr "You cannot update your birthdate while using an app password. Please sign in with your main password to update your birthdate."
 
-#: src/screens/Profile/KnownFollowers.tsx:103
+#: src/screens/Profile/KnownFollowers.tsx:111
 msgid "You don't follow any users who follow @{name}."
 msgstr "You don't follow any users who follow @{name}."
 
@@ -17922,7 +17506,7 @@ msgstr "You've reached your daily limit for video uploads (too many bytes)"
 msgid "You've reached your daily limit for video uploads (too many videos)"
 msgstr "You've reached your daily limit for video uploads (too many videos)"
 
-#: src/screens/VideoFeed/index.tsx:1780
+#: src/screens/VideoFeed/index.tsx:1792
 msgid "You've run out of videos to watch. Maybe it's a good time to take a break?"
 msgstr "You've run out of videos to watch. Maybe it's a good time to take a break?"
 
@@ -17979,10 +17563,6 @@ msgid "Your account is suspended"
 msgstr "Your account is suspended"
 
 #: src/screens/ModerationInbox/components/AccountStatus.tsx:50
-#~ msgid "Your account is suspended on Bluesky. See your notices for details and available appeal options."
-#~ msgstr "Your account is suspended on QuantZing. See your notices for details and available appeal options."
-
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:50
 msgid "Your account is suspended on QuantZing. See your notices for details and available appeal options."
 msgstr "Your account is suspended on QuantZing. See your notices for details and available appeal options."
 
@@ -17991,10 +17571,6 @@ msgstr "Your account is suspended on QuantZing. See your notices for details and
 #: src/screens/ModerationInbox/components/YourAccountRow.tsx:25
 msgid "Your account is temporarily suspended"
 msgstr "Your account is temporarily suspended"
-
-#: src/screens/ModerationInbox/components/AccountStatus.tsx:55
-#~ msgid "Your account is temporarily suspended on Bluesky. See your notices for details and available appeal options."
-#~ msgstr "Your account is temporarily suspended on QuantZing. See your notices for details and available appeal options."
 
 #: src/screens/ModerationInbox/components/AccountStatus.tsx:55
 msgid "Your account is temporarily suspended on QuantZing. See your notices for details and available appeal options."
@@ -18064,10 +17640,6 @@ msgid "Your contact {name}"
 msgstr "Your contact {name}"
 
 #: src/screens/Notifications/components/NotificationItem/kinds/profile.tsx:355
-#~ msgid "Your contact <0/> is on Bluesky"
-#~ msgstr "Your contact <0/> is on QuantZing"
-
-#: src/screens/Notifications/components/NotificationItem/kinds/profile.tsx:355
 msgid "Your contact <0/> is on QuantZing"
 msgstr "Your contact <0/> is on QuantZing"
 
@@ -18107,10 +17679,6 @@ msgid "Your email appears to be invalid."
 msgstr "Your email appears to be invalid."
 
 #: src/components/dialogs/EmailDialog/screens/VerificationReminder.tsx:62
-#~ msgid "Your email has not yet been verified. Please verify your email in order to enjoy all the features of Bluesky."
-#~ msgstr "Your email has not yet been verified. Please verify your email in order to enjoy all the features of QuantZing."
-
-#: src/components/dialogs/EmailDialog/screens/VerificationReminder.tsx:62
 msgid "Your email has not yet been verified. Please verify your email in order to enjoy all the features of QuantZing."
 msgstr "Your email has not yet been verified. Please verify your email in order to enjoy all the features of QuantZing."
 
@@ -18130,10 +17698,6 @@ msgstr "Your following feed is empty! Follow more users to see what's happening.
 #: src/screens/Settings/components/ChangeHandleDialog.tsx:247
 msgid "Your full handle will be <0>@{0}</0>"
 msgstr "Your full handle will be <0>@{0}</0>"
-
-#: src/screens/Login/components/HostingProviderDialog.tsx:182
-#~ msgid "Your hosting provider can’t be detected from an email address, so the default Bluesky service will be used. Enter your username instead, or set your provider manually."
-#~ msgstr "Your hosting provider can’t be detected from an email address, so the default QuantZing service will be used. Enter your username instead, or set your provider manually."
 
 #: src/screens/Login/components/HostingProviderDialog.tsx:182
 msgid "Your hosting provider can’t be detected from an email address, so the default QuantZing service will be used. Enter your username instead, or set your provider manually."
@@ -18212,11 +17776,6 @@ msgstr "Your Zings were sent"
 #: src/components/ageAssurance/AgeAssuranceInitDialog.tsx:298
 msgid "Your preferred language"
 msgstr "Your preferred language"
-
-#: src/screens/Onboarding/StepFinished/ValuePropositionPager.tsx:111
-#: src/screens/Onboarding/StepFinished/ValuePropositionPager.web.tsx:54
-#~ msgid "Your profile picture"
-#~ msgstr "Your profile picture"
 
 #: src/screens/Onboarding/StepFinished/ValuePropositionPager.shared.tsx:43
 msgid "Your profile picture surrounded by concentric circles of other users' profile pictures"

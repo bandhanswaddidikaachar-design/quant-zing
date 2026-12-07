@@ -9,6 +9,7 @@ import {useProfileQuery} from '#/state/queries/profile'
 import {useResolveDidQuery} from '#/state/queries/resolve-uri'
 import {ProfileFollowers as ProfileFollowersComponent} from '#/view/com/profile/ProfileFollowers'
 import * as Layout from '#/components/Layout'
+import {FollowTabs} from './components/FollowTabs'
 
 type Props = NativeStackScreenProps<CommonNavigatorParams, 'ProfileFollowers'>
 export const ProfileFollowersScreen = ({route}: Props) => {
@@ -41,6 +42,7 @@ export const ProfileFollowersScreen = ({route}: Props) => {
         </Layout.Header.Content>
         <Layout.Header.Slot />
       </Layout.Header.Outer>
+      {profile && <FollowTabs profile={profile} active="followers" />}
       <ProfileFollowersComponent name={name} />
     </Layout.Screen>
   )

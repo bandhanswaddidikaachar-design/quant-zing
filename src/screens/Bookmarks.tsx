@@ -48,6 +48,7 @@ type Props = NativeStackScreenProps<CommonNavigatorParams, 'Bookmarks'>
 export function BookmarksScreen({}: Props) {
   const ax = useAnalytics()
   const t = useTheme()
+  const {_} = useLingui()
   const [searchQuery, setSearchQuery] = useState('')
   const {data, refetch} = useBookmarksQuery()
   const {mutateAsync: toggleBookmark} = useBookmarkMutation()
@@ -70,9 +71,9 @@ export function BookmarksScreen({}: Props) {
         await toggleBookmark({uri, action: 'delete'})
       } catch {}
     }
-    toast.show('All bookmarks cleared')
+    toast.show(_(msg`All bookmarks cleared`))
     void refetch()
-  }, [data?.pages, refetch, toggleBookmark])
+  }, [_, data?.pages, refetch, toggleBookmark])
 
   const hasBookmarks = Boolean(
     data && data.pages.some(p => p.bookmarks.length > 0),
@@ -90,12 +91,14 @@ export function BookmarksScreen({}: Props) {
         <Layout.Header.Slot>
           {hasBookmarks && (
             <Button
-              label="Clear all"
+              label={_(msg`Clear all bookmarks`)}
               size="tiny"
               variant="ghost"
               color="negative"
               onPress={() => clearPromptControl.open()}>
-              <ButtonText style={{color: t.palette.negative_400}}>Clear all</ButtonText>
+              <ButtonText style={{color: t.palette.negative_400}}>
+                <Trans>Clear all</Trans>
+              </ButtonText>
             </Button>
           )}
         </Layout.Header.Slot>
@@ -106,10 +109,12 @@ export function BookmarksScreen({}: Props) {
       />
       <Prompt.Basic
         control={clearPromptControl}
-        title="Clear all bookmarks?"
-        description="This will remove all saved Zings from your bookmarks."
+        title={_(msg`Clear all bookmarks?`)}
+        description={_(
+          msg`This will remove all saved Zings from your bookmarks.`,
+        )}
         onConfirm={handleClearAll}
-        confirmButtonCta="Clear all"
+        confirmButtonCta={_(msg`Clear all`)}
         confirmButtonColor="negative"
       />
     </Layout.Screen>
