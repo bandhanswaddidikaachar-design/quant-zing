@@ -17,7 +17,8 @@ This document records the licensing status of first-party QuantZing brand assets
 | [`bskyweb/static/media/MaterialIcons.*.ttf`](#1-permissively-licensed-assets-safe-to-redistribute) | Google, Inc. | Separate — Apache 2.0 | **Keep, with the Apache 2.0 notice in `NOTICE.md`** |
 | [`assets/icons/brands/AppleLogo.svg`, `AndroidLogo.svg`, `assets/icons/community/`](#3-third-party-nominative-trademarks) | Apple Inc., Google LLC, and respective platform owners | No | Nominative identification of external platforms |
 | ~~assets/illustrations/~~ (purged) | Owen D. Pomery, via Brilliant Artists Ltd (upstream license) | No | **Purged from repository**; replaced by QuantZing monochrome welcome screens (`src/view/com/auth/NativeSplashScreen.tsx`, `src/view/com/auth/SplashScreen.web.tsx`) |
-| [`assets/icons/ui/`](#4-legacy-upstream-carved-out-directories) | Iconists (David & Storm GbR) | No | Carved out from MIT; license directly or replace for third-party forks |
+| [`assets/icons/ui/`](#1-permissively-licensed-assets-safe-to-redistribute) and the fonts/glyph maps generated from it in `assets/nano-icons/nanoicons/icons-ui.*` | Phosphor Icons (MIT) and Lucide Icons and Contributors (ISC; Feather-derived icons MIT, Cole Bemis) | Separate — MIT / ISC | **Keep, with the notices in `NOTICE.md`**. The Iconists (Central) glyphs were replaced in commit `0ba9a95`. See section 4 for the native symbol caveat |
+| [`assets/nano-icons/symbols/icons-ui.*`](#4-legacy-upstream-carved-out-directories) (iOS `.symbolset`, Android vector drawables) | Stale: generated before the `0ba9a95` swap; source not confirmed | No | **Stale.** Not regenerated after the swap. Rebuild from `assets/icons/ui/` before shipping native binaries |
 | [`assets/images/`](#4-legacy-upstream-carved-out-directories) | Mixed upstream provenance | No | Carved out from MIT; replace or omit in commercial binary builds |
 
 ---
@@ -32,6 +33,10 @@ These assets are licensed on open terms that permit redistribution in QuantZing 
 | **Noto Sans Families** | `bskyogcard/scripts/install-fonts.ts` | Adobe, Google LLC, The Noto Project Authors | SIL Open Font License 1.1 | [`OFL-NOTO.txt`](./bskyogcard/src/assets/fonts/OFL-NOTO.txt) |
 | **country-flag-icons** | `assets/icons/flags/` | @catamphetamine | MIT | [`LICENSE`](./assets/icons/flags/LICENSE) |
 | **Material Icons** | `bskyweb/static/media/MaterialIcons.*.ttf` | Google, Inc. | Apache License 2.0 | [`NOTICE.md`](./NOTICE.md) |
+| **Phosphor Icons** (`@phosphor-icons/core@2.1.1`, `regular` and `fill` weights) | `assets/icons/ui/` (most glyphs), `assets/nano-icons/nanoicons/icons-ui.*` | Phosphor Icons | MIT | [`licenses/PHOSPHOR-MIT.txt`](./licenses/PHOSPHOR-MIT.txt) |
+| **Lucide** (`lucide-static@1.79.0`) | `assets/icons/ui/` (remaining glyphs), `assets/nano-icons/nanoicons/icons-ui.*` | Lucide Icons and Contributors; Feather-derived icons Cole Bemis | ISC; Feather-derived icons MIT | [`licenses/LUCIDE-ISC.txt`](./licenses/LUCIDE-ISC.txt) |
+
+The per-glyph source mapping lives in `SEMANTIC_MAP` in [`scripts/icons/migrate-to-mit.mjs`](./scripts/icons/migrate-to-mit.mjs) and is listed in [`assets/icons/ui-sources.md`](./assets/icons/ui-sources.md). Each upstream SVG is flattened to a single path and rescaled. That is a modification, which both licenses permit as long as the notice is kept.
 
 ---
 
@@ -51,7 +56,7 @@ Logos in `assets/icons/brands/` (`AppleLogo.svg`, `AndroidLogo.svg`), `assets/ic
 
 Per upstream repository disclosures:
 - **~~assets/illustrations/~~ (purged)**: Commissioned illustration files originally licensed exclusively to Bluesky Social PBC by Owen D. Pomery have been removed from the QuantZing repository. QuantZing's web and native onboarding flows use QuantZing's monochrome first-party brand components (`src/view/icons/Logo.tsx`, `src/view/com/auth/NativeSplashScreen.tsx`, and `src/view/com/auth/SplashScreen.web.tsx`).
-- **`assets/icons/ui/`**: Glyph files from the Central icon system (Iconists / David & Storm GbR). Any downstream commercial distribution must either hold an Iconists license or substitute open-source SVG icons.
+- **`assets/icons/ui/`**: No longer carved out. The upstream Central icon system glyphs (Iconists / David & Storm GbR) were replaced with Phosphor (MIT) and Lucide (ISC) artwork in commit `0ba9a95`; see section 1. **Open caveat:** the native symbol assets in `assets/nano-icons/symbols/` (`icons-ui.symbols/*.symbolset` and `icons-ui.drawables/*.xml`) are stale: generated before the `0ba9a95` swap; source not confirmed. Rebuild them from the current `assets/icons/ui/` sources before relying on them.
 - **~~assets/kawaii.png~~ and ~~assets/kawaii_smol.png~~ (purged), and `assets/images/`**: Legacy upstream mascot graphics (`kawaii.png` / `kawaii_smol.png`) have been purged; remaining `assets/images/` files are legacy upstream product graphics not covered by the MIT source code license.
 
 ---
