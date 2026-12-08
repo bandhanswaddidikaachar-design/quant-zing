@@ -1,6 +1,6 @@
 # assets/icons/ui source mapping
 
-Generated from `SEMANTIC_MAP` in [`scripts/icons/migrate-to-mit.mjs`](../../scripts/icons/migrate-to-mit.mjs) (commit `0ba9a95`). Each file was replaced with the listed upstream icon, flattened to a single path. Rows marked `custom-mit` in the script use the closest available upstream icon and need a design review. Licenses: [Phosphor MIT](../../licenses/PHOSPHOR-MIT.txt), [Lucide ISC](../../licenses/LUCIDE-ISC.txt).
+Generated from `SEMANTIC_MAP` in [`scripts/icons/migrate-to-mit.mjs`](../../scripts/icons/migrate-to-mit.mjs) (commit `0ba9a95`). Each file was replaced with the listed upstream icon, flattened to a single path. The 6 rows noted "closest match, TODO: review" are tagged `custom-mit` in the script; that tag is not a license. They are single upstream icons (flattened like every other row, not composed) under the package license shown in the row: Phosphor (MIT) for `BubbleSmile`, `EmojiHeartEyes` and `LikeRepost`, Lucide (ISC) for `Explosion`, `RepostRepost` and `Shaka`. They are not original artwork and need design review. Licenses: [Phosphor MIT](../../licenses/PHOSPHOR-MIT.txt), [Lucide ISC](../../licenses/LUCIDE-ISC.txt).
 
 | File | Source package (license) | Source icon | Weight | Note |
 |---|---|---|---|---|
