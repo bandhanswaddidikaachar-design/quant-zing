@@ -1,9 +1,9 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="24dp"
+    android:width="44.033dp"
     android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-  <group android:translateX="0" android:translateY="0">
-    <path android:fillColor="#000000" android:pathData="M4.213,6.886 C3.54,5.536 4.547,3.997 6.019,3.997 L17.98,3.997 C19.452,3.997 20.459,5.536 19.786,6.887 L13.804,18.884 C13.064,20.368 10.934,20.368 10.194,18.884 L4.213,6.886 Z"/>
+    android:viewportWidth="16.516"
+    android:viewportHeight="9.002">
+  <group android:translateX="-3.742" android:translateY="-8.25">
+    <path android:fillColor="#000000" android:pathData="M12.53,17.03 L12.531,17.031 Q12.425,17.134 12.287,17.193 Q12.149,17.252 12,17.251 Q11.851,17.25 11.713,17.193 Q11.575,17.136 11.469,17.031 L3.969,9.531 Q3.891,9.452 3.838,9.354 Q3.786,9.256 3.763,9.147 Q3.742,9.038 3.753,8.927 Q3.764,8.816 3.807,8.713 Q3.85,8.61 3.92,8.524 Q3.99,8.438 4.083,8.376 Q4.176,8.314 4.282,8.282 Q4.389,8.25 4.5,8.25 L19.5,8.25 Q19.608,8.25 19.717,8.282 Q19.826,8.314 19.917,8.376 Q20.008,8.438 20.08,8.524 Q20.152,8.61 20.194,8.713 Q20.236,8.816 20.247,8.926 Q20.258,9.036 20.236,9.146 Q20.214,9.256 20.162,9.354 Q20.11,9.452 20.03,9.53 L12.53,17.03 Z"/>
   </group>
 </vector>
