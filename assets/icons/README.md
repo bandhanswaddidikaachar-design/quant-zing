@@ -4,7 +4,7 @@ The user-interface glyphs in [`ui/`](./ui/) are adapted from [Phosphor Icons](ht
 
 License texts: [`licenses/PHOSPHOR-MIT.txt`](../../licenses/PHOSPHOR-MIT.txt) and [`licenses/LUCIDE-ISC.txt`](../../licenses/LUCIDE-ISC.txt). Keep these notices when you redistribute the icons. See also [`NOTICE.md`](../../NOTICE.md).
 
-**Known gap:** the native symbol assets in [`../nano-icons/symbols/`](../nano-icons/symbols/) (`icons-ui.symbols/` and `icons-ui.drawables/`) are stale: generated before the `0ba9a95` swap; source not confirmed. Regenerate them from `ui/` before shipping native binaries. See [`ASSETS.md`](../../ASSETS.md#4-legacy-upstream-carved-out-directories).
+The native symbol assets in [`../nano-icons/symbols/`](../nano-icons/symbols/) (`icons-ui.symbols/` and `icons-ui.drawables/`) were regenerated from the current sources in `30eaedf`; no build consumes them yet. **Known gap:** `../nano-icons/symbols/.nanoicons-catalog.json` is stale and intentionally untouched until the symbol-config follow-up. See [`ASSETS.md`](../../ASSETS.md#4-legacy-upstream-carved-out-directories).
 
 This notice covers the SVG files in `ui/`. It does not cover:
 
