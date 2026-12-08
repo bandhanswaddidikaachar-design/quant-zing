@@ -1,5 +1,3 @@
-Source: lucide-static@1.79.0 (https://unpkg.com/lucide-static@1.79.0/LICENSE)
-
 ISC License
 
 Copyright (c) 2026 Lucide Icons and Contributors

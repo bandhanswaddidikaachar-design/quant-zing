@@ -71,7 +71,7 @@ The OG card build downloads Noto Sans Arabic, Hebrew, HK, JP, KR, SC, TC, and Th
 
 **Package:** `@phosphor-icons/core@2.1.1` (`regular` and `fill` weights)
 **Paths:** most glyphs in `assets/icons/ui/`, plus the generated `src/components/icons/` modules and `assets/nano-icons/nanoicons/icons-ui.*` font and glyph map
-**License:** MIT. Full text at [`licenses/PHOSPHOR-MIT.txt`](./licenses/PHOSPHOR-MIT.txt)
+**License:** MIT. Full text at [`licenses/PHOSPHOR-MIT.txt`](./licenses/PHOSPHOR-MIT.txt), copied from https://unpkg.com/@phosphor-icons/core@2.1.1/LICENSE (line endings normalized to LF)
 
 ```
 Copyright (c) 2023 Phosphor Icons
@@ -83,7 +83,7 @@ Copyright (c) 2023 Phosphor Icons
 
 **Package:** `lucide-static@1.79.0`
 **Paths:** the remaining glyphs in `assets/icons/ui/`, plus their generated components and font glyphs
-**License:** ISC. Icons Lucide derived from Feather are also under MIT. Full text and the Feather-derived icon list are at [`licenses/LUCIDE-ISC.txt`](./licenses/LUCIDE-ISC.txt)
+**License:** ISC. Icons Lucide derived from Feather are also under MIT. Full text and the Feather-derived icon list are at [`licenses/LUCIDE-ISC.txt`](./licenses/LUCIDE-ISC.txt), copied verbatim from https://unpkg.com/lucide-static@1.79.0/LICENSE
 
 ```
 Copyright (c) 2026 Lucide Icons and Contributors
