@@ -1,5 +1,13 @@
 export type ProfileTab =
-  'posts' | 'replies' | 'media' | 'videos' | 'feeds' | 'starter-packs' | 'lists'
+  | 'posts'
+  | 'replies'
+  | 'media'
+  | 'videos'
+  | 'feeds'
+  | 'articles'
+  /** Legacy alias for 'articles'; kept so old `?tab=starter-packs` links resolve. */
+  | 'starter-packs'
+  | 'lists'
 
 /** Resolve a profile tab index, falling back to the posts tab. */
 export function getProfileTabIndex(

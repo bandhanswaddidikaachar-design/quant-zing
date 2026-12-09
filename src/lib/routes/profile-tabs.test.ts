@@ -8,6 +8,7 @@ describe('getProfileTabIndex', () => {
     media: 4,
     videos: 5,
     feeds: 6,
+    articles: 7,
     'starter-packs': 7,
     lists: 8,
   }
@@ -18,6 +19,8 @@ describe('getProfileTabIndex', () => {
     ['media', 4],
     ['videos', 5],
     ['feeds', 6],
+    ['articles', 7],
+    // Legacy alias for the Articles tab.
     ['starter-packs', 7],
     ['lists', 8],
   ])('resolves the %s tab', (tab, index) => {
@@ -42,6 +45,7 @@ describe('getProfileTabIndex', () => {
     'media',
     'videos',
     'feeds',
+    'articles',
     'starter-packs',
     'lists',
   ])('parses profile links with tab=%s', tab => {

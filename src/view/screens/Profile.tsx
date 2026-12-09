@@ -357,7 +357,7 @@ function ProfileScreenLoaded({
     showVideosTab ? _(msg`Videos`) : undefined,
     showLikesTab ? _(msg`Likes`) : undefined,
     showFeedsTab ? _(msg`Feeds`) : undefined,
-    _(msg`Highlights`),
+    _(msg`Articles`),
     showListsTab && !hasLabeler ? _(msg`Lists`) : undefined,
   ].filter(Boolean) as string[]
 
@@ -408,6 +408,8 @@ function ProfileScreenLoaded({
       media: mediaIndex,
       videos: videosIndex,
       feeds: feedsIndex,
+      articles: articlesIndex,
+      // Legacy alias: this slot used to be keyed 'starter-packs'.
       'starter-packs': articlesIndex,
       lists: listsIndex,
     },

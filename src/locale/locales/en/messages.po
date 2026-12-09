@@ -2512,6 +2512,10 @@ msgstr "Article by {authorName}"
 msgid "Article options"
 msgstr "Article options"
 
+#: src/view/screens/Profile.tsx:360
+msgid "Articles"
+msgstr "Articles"
+
 #: src/view/com/composer/labels/LabelsBtn.tsx:167
 msgid "Artistic or non-erotic nudity."
 msgstr "Artistic or non-erotic nudity."
@@ -2673,7 +2677,7 @@ msgstr "Before creating a Zing or replying, you must first verify your email."
 #: src/components/dialogs/StarterPackDialog.tsx:67
 #: src/components/StarterPack/ProfileStarterPacks.tsx:263
 #: src/components/StarterPack/ProfileStarterPacks.tsx:273
-#: src/view/screens/Profile.tsx:486
+#: src/view/screens/Profile.tsx:488
 msgid "Before creating a Starter Pack, you must first verify your email."
 msgstr "Before creating a Starter Pack, you must first verify your email."
 
@@ -7284,10 +7288,6 @@ msgstr "Hides the content"
 msgid "Hides this banner permanently"
 msgstr "Hides this banner permanently"
 
-#: src/view/screens/Profile.tsx:360
-msgid "Highlights"
-msgstr "Highlights"
-
 #: src/components/dialogs/BirthDateSettings.tsx:76
 msgid "Hmm, it looks like you're signed in with an <0>App Password</0>. To set your birthdate, you'll need to sign in with your main account password, or ask whomever controls this account to do so."
 msgstr "Hmm, it looks like you're signed in with an <0>App Password</0>. To set your birthdate, you'll need to sign in with your main account password, or ask whomever controls this account to do so."
@@ -9411,7 +9411,7 @@ msgstr "New Starter Pack"
 msgid "New user info dialog"
 msgstr "New user info dialog"
 
-#: src/view/screens/Profile.tsx:720
+#: src/view/screens/Profile.tsx:722
 msgid "New Zing"
 msgstr "New Zing"
 
@@ -9563,7 +9563,7 @@ msgstr "No language filter"
 
 #: src/components/LikedByList.tsx:90
 #: src/view/com/post-thread/PostLikedBy.tsx:90
-#: src/view/screens/Profile.tsx:675
+#: src/view/screens/Profile.tsx:677
 msgid "No likes yet"
 msgstr "No likes yet"
 
@@ -9587,7 +9587,7 @@ msgstr "No longer following {name}"
 msgid "No media filter"
 msgstr "No media filter"
 
-#: src/view/screens/Profile.tsx:621
+#: src/view/screens/Profile.tsx:623
 msgid "No media yet"
 msgstr "No media yet"
 
@@ -9689,7 +9689,7 @@ msgstr "No recommendations right now. Check back soon."
 msgid "No replies to show yet"
 msgstr "No replies to show yet"
 
-#: src/view/screens/Profile.tsx:606
+#: src/view/screens/Profile.tsx:608
 msgid "No replies yet"
 msgstr "No replies yet"
 
@@ -9764,11 +9764,11 @@ msgstr "No translation received from your device."
 msgid "No trending topics are available right now."
 msgstr "No trending topics are available right now."
 
-#: src/view/screens/Profile.tsx:648
+#: src/view/screens/Profile.tsx:650
 msgid "No video Zings yet"
 msgstr "No video Zings yet"
 
-#: src/view/screens/Profile.tsx:579
+#: src/view/screens/Profile.tsx:581
 msgid "No Zings yet"
 msgstr "No Zings yet"
 
@@ -10971,18 +10971,18 @@ msgctxt "post-number-in-thread"
 msgid "Post {index} of {count}"
 msgstr "Zing {index} of {count}"
 
-#: src/view/screens/Profile.tsx:625
-#: src/view/screens/Profile.tsx:626
+#: src/view/screens/Profile.tsx:627
+#: src/view/screens/Profile.tsx:628
 msgid "Post a photo"
 msgstr "Zing a photo"
 
-#: src/view/screens/Profile.tsx:652
-#: src/view/screens/Profile.tsx:653
+#: src/view/screens/Profile.tsx:654
+#: src/view/screens/Profile.tsx:655
 msgid "Post a video Zing"
 msgstr "Zing a video Zing"
 
-#: src/view/screens/Profile.tsx:583
-#: src/view/screens/Profile.tsx:584
+#: src/view/screens/Profile.tsx:585
+#: src/view/screens/Profile.tsx:586
 msgid "Post a Zing"
 msgstr "Zing a Zing"
 
@@ -16047,7 +16047,7 @@ msgstr "Use this to sign in to the other app along with your handle."
 msgid "Use your account email address, or another real email address you control, in case KWS or QuantZing needs to contact you."
 msgstr "Use your account email address, or another real email address you control, in case KWS or QuantZing needs to contact you."
 
-#: src/view/screens/Profile.tsx:530
+#: src/view/screens/Profile.tsx:532
 msgid "user"
 msgstr "user"
 
