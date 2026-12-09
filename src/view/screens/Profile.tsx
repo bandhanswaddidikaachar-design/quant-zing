@@ -26,7 +26,7 @@ import {
   type NavigationProp,
 } from '#/lib/routes/types'
 import {combinedDisplayName} from '#/lib/strings/display-names'
-import {cleanError} from '#/lib/strings/errors'
+import {cleanError, isMissingProfileError} from '#/lib/strings/errors'
 import {isInvalidHandle} from '#/lib/strings/handles'
 import {colors} from '#/lib/styles'
 import {useProfileShadow} from '#/state/cache/profile-shadow'
@@ -229,6 +229,18 @@ function ProfileScreenInner({route}: Props) {
       <Layout.Content>
         <ProfileHeaderLoading />
       </Layout.Content>
+    )
+  }
+  if (isMissingProfileError(resolveError || profileError)) {
+    return (
+      <SafeAreaView style={[a.flex_1]}>
+        <ErrorScreen
+          testID="profileNotFoundScreen"
+          title={_(msg`This account doesn't exist`)}
+          message={_(msg`Try searching for another.`)}
+          showHeader
+        />
+      </SafeAreaView>
     )
   }
   if (resolveError || profileError) {
