@@ -46,7 +46,7 @@ msgid "“{note}”"
 msgstr "“{note}”"
 
 #. A reply summary in chat
-#: src/components/dms/MessageItem.tsx:917
+#: src/components/dms/MessageItem.tsx:936
 msgid "(blocked message hidden)"
 msgstr "(blocked message hidden)"
 
@@ -61,7 +61,7 @@ msgid "(contains embedded content)"
 msgstr "(contains embedded content)"
 
 #. A reply summary in chat
-#: src/components/dms/MessageItem.tsx:933
+#: src/components/dms/MessageItem.tsx:952
 msgid "(deleted message)"
 msgstr "(deleted message)"
 
@@ -76,7 +76,7 @@ msgid "(invalid chat invite link)"
 msgstr "(invalid chat invite link)"
 
 #. A reply summary in chat
-#: src/components/dms/MessageItem.tsx:927
+#: src/components/dms/MessageItem.tsx:946
 msgid "(message sent before you joined)"
 msgstr "(message sent before you joined)"
 
@@ -181,7 +181,7 @@ msgstr "{0, plural, one {# new join request} other {# new join requests}}"
 
 #. placeholder {0}: reactions.length
 #. placeholder {1}: groupedReactions.map(g => g.value).join(' ')
-#: src/components/dms/MessageItem.tsx:383
+#: src/components/dms/MessageItem.tsx:390
 msgid "{0, plural, one {# person} other {# people}} reacted – {1}"
 msgstr "{0, plural, one {# person} other {# people}} reacted – {1}"
 
@@ -331,7 +331,7 @@ msgid "{0} is a recognized support link. It gets the green support button."
 msgstr "{0} is a recognized support link. It gets the green support button."
 
 #. placeholder {0}: sanitizeHandle(profile.handle, '@')
-#: src/components/dms/MessageItem.tsx:739
+#: src/components/dms/MessageItem.tsx:758
 msgid "{0} is blocking you"
 msgstr "{0} is blocking you"
 
@@ -394,7 +394,7 @@ msgstr "{0} out of 50"
 
 #. placeholder {0}: createSanitizedDisplayName(memberSender)
 #. placeholder {1}: reaction.value
-#: src/components/dms/MessageItem.tsx:378
+#: src/components/dms/MessageItem.tsx:385
 msgid "{0} reacted {1}"
 msgstr "{0} reacted {1}"
 
@@ -975,15 +975,15 @@ msgstr "{rank}."
 msgid "{remaining, plural, one {# character remaining} other {# characters remaining}}"
 msgstr "{remaining, plural, one {# character remaining} other {# characters remaining}}"
 
-#: src/components/dms/MessageItem.tsx:826
+#: src/components/dms/MessageItem.tsx:845
 msgid "{replierDisplayName} replied"
 msgstr "{replierDisplayName} replied"
 
-#: src/components/dms/MessageItem.tsx:825
+#: src/components/dms/MessageItem.tsx:844
 msgid "{replierDisplayName} replied to {originalName}"
 msgstr "{replierDisplayName} replied to {originalName}"
 
-#: src/components/dms/MessageItem.tsx:823
+#: src/components/dms/MessageItem.tsx:842
 msgid "{replierDisplayName} replied to you"
 msgstr "{replierDisplayName} replied to you"
 
@@ -1354,7 +1354,7 @@ msgstr "A new code has been sent"
 msgid "A new form of verification"
 msgstr "A new form of verification"
 
-#: src/components/dms/MessageItem.tsx:836
+#: src/components/dms/MessageItem.tsx:855
 msgid "A reply to a message sent before you joined"
 msgstr "A reply to a message sent before you joined"
 
@@ -2544,9 +2544,13 @@ msgstr "AT Protocol FAQ"
 msgid "Atmosphere"
 msgstr "Atmosphere"
 
-#: src/screens/Messages/components/MessageComposer.tsx:292
+#: src/screens/Messages/components/MessageComposer.tsx:404
 msgid "Attach photo"
 msgstr "Attach photo"
+
+#: src/screens/Messages/components/MessageComposer.tsx:555
+msgid "Attached photo"
+msgstr "Attached photo"
 
 #: src/screens/Atmosphere/components/appCategories.ts:16
 msgid "Audio"
@@ -3563,7 +3567,7 @@ msgstr "Click here to view the invite link for this group chat"
 msgid "Click to open tag menu for {0}"
 msgstr "Click to open tag menu for {0}"
 
-#: src/components/dms/MessageItem.tsx:658
+#: src/components/dms/MessageItem.tsx:677
 msgid "Click to retry failed message"
 msgstr "Click to retry failed message"
 
@@ -4169,7 +4173,7 @@ msgstr "Could not copy – please try again"
 msgid "Could not download – please try again"
 msgstr "Could not download – please try again"
 
-#: src/screens/Messages/components/MessageInputEmbed.tsx:212
+#: src/screens/Messages/components/MessageInputEmbed.tsx:223
 msgid "Could not fetch post"
 msgstr "Could not fetch Zing"
 
@@ -4266,6 +4270,10 @@ msgstr "Could not upload contacts. {0}"
 msgid "Could not upload contacts. You need to re-verify your phone number to proceed"
 msgstr "Could not upload contacts. You need to re-verify your phone number to proceed"
 
+#: src/screens/Messages/components/MessageComposer.tsx:333
+msgid "Couldn't attach the photo"
+msgstr "Couldn't attach the photo"
+
 #. Title of the error screen shown when the GIF provider request fails.
 #: src/features/gifPicker/components/GifPickerPlaceholder.tsx:51
 msgid "Couldn’t load GIFs"
@@ -4283,6 +4291,10 @@ msgstr "Couldn’t load more Zings. Try again"
 #: src/components/ShareDialog/ShareRow.tsx:127
 msgid "Couldn’t open {label}"
 msgstr "Couldn’t open {label}"
+
+#: src/screens/Messages/components/MessageComposer.tsx:231
+msgid "Couldn't upload the photo. Please try again."
+msgstr "Couldn't upload the photo. Please try again."
 
 #: src/components/Gallery/Storybook.tsx:467
 msgid "Counter"
@@ -4991,7 +5003,7 @@ msgstr "Don't worry! All existing messages and settings are saved and will be av
 msgid "Done"
 msgstr "Done"
 
-#: src/components/dms/MessageItem.tsx:556
+#: src/components/dms/MessageItem.tsx:575
 msgid "Double tap or long press the message to add a reaction"
 msgstr "Double tap or long press the message to add a reaction"
 
@@ -8514,7 +8526,7 @@ msgstr "Load older actions"
 msgid "Loading Atmosphere content"
 msgstr "Loading Atmosphere content"
 
-#: src/screens/Messages/components/MessageComposer.tsx:362
+#: src/screens/Messages/components/MessageComposer.tsx:481
 msgctxt "placeholder"
 msgid "Loading chat…"
 msgstr "Loading chat…"
@@ -8823,7 +8835,7 @@ msgctxt "action"
 msgid "Message"
 msgstr "Message"
 
-#: src/screens/Messages/components/MessageComposer.tsx:363
+#: src/screens/Messages/components/MessageComposer.tsx:482
 msgctxt "description"
 msgid "Message"
 msgstr "Message"
@@ -8850,7 +8862,7 @@ msgctxt "toast"
 msgid "Message deleted"
 msgstr "Message deleted"
 
-#: src/components/dms/MessageItem.tsx:652
+#: src/components/dms/MessageItem.tsx:671
 msgid "Message failed to send."
 msgstr "Message failed to send."
 
@@ -8865,11 +8877,11 @@ msgstr "Message from @{0}: {1}"
 msgid "Message from server: {0}"
 msgstr "Message from server: {0}"
 
-#: src/screens/Messages/components/MessageComposer.tsx:359
+#: src/screens/Messages/components/MessageComposer.tsx:478
 msgid "Message input field"
 msgstr "Message input field"
 
-#: src/screens/Messages/components/MessageComposer.tsx:174
+#: src/screens/Messages/components/MessageComposer.tsx:201
 msgid "Message is too long ({graphemeCount}/{MAX_DM_GRAPHEME_LENGTH})"
 msgstr "Message is too long ({graphemeCount}/{MAX_DM_GRAPHEME_LENGTH})"
 
@@ -8886,11 +8898,11 @@ msgstr "Message options"
 msgid "Messages"
 msgstr "Messages"
 
-#: src/components/dms/MessageItem.tsx:751
+#: src/components/dms/MessageItem.tsx:770
 msgid "Messages from this person are hidden while they are blocking you."
 msgstr "Messages from this person are hidden while they are blocking you."
 
-#: src/components/dms/MessageItem.tsx:746
+#: src/components/dms/MessageItem.tsx:765
 msgid "Messages from this person are hidden while you are blocking them."
 msgstr "Messages from this person are hidden while you are blocking them."
 
@@ -9918,7 +9930,7 @@ msgstr "OK"
 #: src/components/BotAccountAlert.tsx:52
 #: src/components/BotAccountAlert.tsx:57
 #: src/components/dms/InitiateChatFlow.tsx:838
-#: src/components/dms/MessageItem.tsx:758
+#: src/components/dms/MessageItem.tsx:777
 #: src/screens/Login/PasswordUpdatedForm.tsx:35
 #: src/screens/PostThread/components/ThreadItemAnchor.tsx:709
 msgid "Okay"
@@ -10125,7 +10137,7 @@ msgstr "Open draft"
 msgid "Open drawer menu"
 msgstr "Open drawer menu"
 
-#: src/screens/Messages/components/MessageComposer.tsx:321
+#: src/screens/Messages/components/MessageComposer.tsx:440
 #: src/view/com/composer/Composer.tsx:2558
 msgid "Open emoji picker"
 msgstr "Open emoji picker"
@@ -10666,8 +10678,8 @@ msgid "Photo {position} of {total}"
 msgstr "Photo {position} of {total}"
 
 #: src/screens/Messages/components/MessageComposer.tsx:215
-msgid "Photo attached"
-msgstr "Photo attached"
+#~ msgid "Photo attached"
+#~ msgstr "Photo attached"
 
 #: src/screens/Atmosphere/components/AtmosphereCardMenu.tsx:149
 msgid "Photo options"
@@ -11715,9 +11727,9 @@ msgstr "Remove Banner"
 msgid "Remove caption file"
 msgstr "Remove caption file"
 
-#: src/screens/Messages/components/MessageInputEmbed.tsx:246
-#: src/screens/Messages/components/MessageInputEmbed.tsx:301
-#: src/screens/Messages/components/MessageInputEmbed.tsx:356
+#: src/screens/Messages/components/MessageInputEmbed.tsx:257
+#: src/screens/Messages/components/MessageInputEmbed.tsx:312
+#: src/screens/Messages/components/MessageInputEmbed.tsx:367
 msgid "Remove embed"
 msgstr "Remove embed"
 
@@ -11810,6 +11822,10 @@ msgstr "Remove mute word from your list"
 #: src/view/com/composer/Composer.tsx:2180
 msgid "Remove option"
 msgstr "Remove option"
+
+#: src/screens/Messages/components/MessageComposer.tsx:571
+msgid "Remove photo"
+msgstr "Remove photo"
 
 #: src/view/com/composer/Composer.tsx:2138
 #: src/view/com/composer/Composer.tsx:2144
@@ -11962,15 +11978,15 @@ msgstr "Replied to you"
 msgid "replied to you: {previewNode}"
 msgstr "replied to you: {previewNode}"
 
-#: src/components/dms/MessageItem.tsx:943
+#: src/components/dms/MessageItem.tsx:962
 msgid "Replied-to message from {senderName}, tap to scroll to it"
 msgstr "Replied-to message from {senderName}, tap to scroll to it"
 
-#: src/components/dms/MessageItem.tsx:941
+#: src/components/dms/MessageItem.tsx:960
 msgid "Replied-to message was sent before you joined"
 msgstr "Replied-to message was sent before you joined"
 
-#: src/components/dms/MessageItem.tsx:944
+#: src/components/dms/MessageItem.tsx:963
 msgid "Replied-to message, tap to scroll to it"
 msgstr "Replied-to message, tap to scroll to it"
 
@@ -12654,7 +12670,7 @@ msgstr "Scroll left"
 msgid "Scroll right"
 msgstr "Scroll right"
 
-#: src/components/dms/MessageItem.tsx:835
+#: src/components/dms/MessageItem.tsx:854
 msgid "Scroll to the message this is replying to"
 msgstr "Scroll to the message this is replying to"
 
@@ -13074,7 +13090,7 @@ msgstr "Send error report"
 msgid "Send feedback"
 msgstr "Send feedback"
 
-#: src/screens/Messages/components/MessageComposer.tsx:422
+#: src/screens/Messages/components/MessageComposer.tsx:603
 msgid "Send message"
 msgstr "Send message"
 
@@ -13797,7 +13813,7 @@ msgid "Someone left the group"
 msgstr "Someone left the group"
 
 #. placeholder {0}: reaction.value
-#: src/components/dms/MessageItem.tsx:380
+#: src/components/dms/MessageItem.tsx:387
 msgid "Someone reacted {0}"
 msgstr "Someone reacted {0}"
 
@@ -13806,7 +13822,7 @@ msgstr "Someone reacted {0}"
 msgid "Someone reacted {0} to {target}"
 msgstr "Someone reacted {0} to {target}"
 
-#: src/components/dms/MessageItem.tsx:828
+#: src/components/dms/MessageItem.tsx:847
 msgid "Someone replied"
 msgstr "Someone replied"
 
@@ -14286,7 +14302,7 @@ msgstr "Tall card"
 msgid "Tap below to allow QuantZing to access your approximate location via GPS. We will then use that data to more accurately determine the content and features available in your region."
 msgstr "Tap below to allow QuantZing to access your approximate location via GPS. We will then use that data to more accurately determine the content and features available in your region."
 
-#: src/components/dms/MessageItem.tsx:697
+#: src/components/dms/MessageItem.tsx:716
 msgid "Tap for details"
 msgstr "Tap for details"
 
@@ -14347,7 +14363,7 @@ msgstr "Tap to remove your {0} reaction"
 msgid "Tap to request access to join this group chat"
 msgstr "Tap to request access to join this group chat"
 
-#: src/components/dms/MessageItem.tsx:662
+#: src/components/dms/MessageItem.tsx:681
 msgid "Tap to retry"
 msgstr "Tap to retry"
 
@@ -14360,7 +14376,7 @@ msgstr "Tap to show {0} reactions"
 msgid "Tap to show all reactions"
 msgstr "Tap to show all reactions"
 
-#: src/components/dms/MessageItem.tsx:406
+#: src/components/dms/MessageItem.tsx:413
 msgid "Tap to view reactions"
 msgstr "Tap to view reactions"
 
@@ -15103,13 +15119,13 @@ msgstr "This list is empty."
 msgid "This message is hidden"
 msgstr "This message is hidden"
 
-#: src/components/dms/MessageItem.tsx:695
-#: src/components/dms/MessageItem.tsx:724
+#: src/components/dms/MessageItem.tsx:714
+#: src/components/dms/MessageItem.tsx:743
 msgid "This message is hidden because this user is blocking you."
 msgstr "This message is hidden because this user is blocking you."
 
-#: src/components/dms/MessageItem.tsx:694
-#: src/components/dms/MessageItem.tsx:720
+#: src/components/dms/MessageItem.tsx:713
+#: src/components/dms/MessageItem.tsx:739
 msgid "This message is hidden because you are blocking this user."
 msgstr "This message is hidden because you are blocking this user."
 
@@ -15620,7 +15636,7 @@ msgstr "Unavailable"
 msgid "Unavailable feed information"
 msgstr "Unavailable feed information"
 
-#: src/components/dms/MessageItem.tsx:762
+#: src/components/dms/MessageItem.tsx:781
 #: src/components/dms/MessagesListBlockedFooter.tsx:97
 #: src/components/dms/MessagesListBlockedFooter.tsx:104
 #: src/components/moderation/BlockDialog.tsx:140
@@ -17180,7 +17196,7 @@ msgid "You are accessing QuantZing from a region that legally requires us to ver
 msgstr "You are accessing QuantZing from a region that legally requires us to verify your age before allowing you to access the app."
 
 #. placeholder {0}: sanitizeHandle(profile.handle, '@')
-#: src/components/dms/MessageItem.tsx:735
+#: src/components/dms/MessageItem.tsx:754
 msgid "You are blocking {0}"
 msgstr "You are blocking {0}"
 
@@ -17562,7 +17578,7 @@ msgid "You probably want to restart the app now."
 msgstr "You probably want to restart the app now."
 
 #. placeholder {0}: reaction.value
-#: src/components/dms/MessageItem.tsx:373
+#: src/components/dms/MessageItem.tsx:380
 msgid "You reacted {0}"
 msgstr "You reacted {0}"
 
@@ -17576,15 +17592,15 @@ msgstr "You reacted {0} to {target}"
 msgid "You recently changed your birthdate"
 msgstr "You recently changed your birthdate"
 
-#: src/components/dms/MessageItem.tsx:821
+#: src/components/dms/MessageItem.tsx:840
 msgid "You replied"
 msgstr "You replied"
 
-#: src/components/dms/MessageItem.tsx:820
+#: src/components/dms/MessageItem.tsx:839
 msgid "You replied to {originalName}"
 msgstr "You replied to {originalName}"
 
-#: src/components/dms/MessageItem.tsx:818
+#: src/components/dms/MessageItem.tsx:837
 msgid "You replied to yourself"
 msgstr "You replied to yourself"
 
