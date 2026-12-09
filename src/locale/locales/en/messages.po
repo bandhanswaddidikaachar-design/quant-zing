@@ -2548,11 +2548,11 @@ msgstr "AT Protocol FAQ"
 msgid "Atmosphere"
 msgstr "Atmosphere"
 
-#: src/screens/Messages/components/MessageComposer.tsx:404
+#: src/screens/Messages/components/MessageComposer.tsx:408
 msgid "Attach photo"
 msgstr "Attach photo"
 
-#: src/screens/Messages/components/MessageComposer.tsx:555
+#: src/screens/Messages/components/MessageComposer.tsx:560
 msgid "Attached photo"
 msgstr "Attached photo"
 
@@ -4278,7 +4278,7 @@ msgstr "Could not upload contacts. {0}"
 msgid "Could not upload contacts. You need to re-verify your phone number to proceed"
 msgstr "Could not upload contacts. You need to re-verify your phone number to proceed"
 
-#: src/screens/Messages/components/MessageComposer.tsx:333
+#: src/screens/Messages/components/MessageComposer.tsx:337
 msgid "Couldn't attach the photo"
 msgstr "Couldn't attach the photo"
 
@@ -8535,7 +8535,7 @@ msgstr "Load older actions"
 msgid "Loading Atmosphere content"
 msgstr "Loading Atmosphere content"
 
-#: src/screens/Messages/components/MessageComposer.tsx:481
+#: src/screens/Messages/components/MessageComposer.tsx:486
 msgctxt "placeholder"
 msgid "Loading chat…"
 msgstr "Loading chat…"
@@ -8844,7 +8844,7 @@ msgctxt "action"
 msgid "Message"
 msgstr "Message"
 
-#: src/screens/Messages/components/MessageComposer.tsx:482
+#: src/screens/Messages/components/MessageComposer.tsx:487
 msgctxt "description"
 msgid "Message"
 msgstr "Message"
@@ -8886,7 +8886,7 @@ msgstr "Message from @{0}: {1}"
 msgid "Message from server: {0}"
 msgstr "Message from server: {0}"
 
-#: src/screens/Messages/components/MessageComposer.tsx:478
+#: src/screens/Messages/components/MessageComposer.tsx:483
 msgid "Message input field"
 msgstr "Message input field"
 
@@ -10146,7 +10146,7 @@ msgstr "Open draft"
 msgid "Open drawer menu"
 msgstr "Open drawer menu"
 
-#: src/screens/Messages/components/MessageComposer.tsx:440
+#: src/screens/Messages/components/MessageComposer.tsx:445
 #: src/view/com/composer/Composer.tsx:2558
 msgid "Open emoji picker"
 msgstr "Open emoji picker"
@@ -11832,7 +11832,7 @@ msgstr "Remove mute word from your list"
 msgid "Remove option"
 msgstr "Remove option"
 
-#: src/screens/Messages/components/MessageComposer.tsx:571
+#: src/screens/Messages/components/MessageComposer.tsx:576
 msgid "Remove photo"
 msgstr "Remove photo"
 
@@ -13099,7 +13099,7 @@ msgstr "Send error report"
 msgid "Send feedback"
 msgstr "Send feedback"
 
-#: src/screens/Messages/components/MessageComposer.tsx:603
+#: src/screens/Messages/components/MessageComposer.tsx:608
 msgid "Send message"
 msgstr "Send message"
 
