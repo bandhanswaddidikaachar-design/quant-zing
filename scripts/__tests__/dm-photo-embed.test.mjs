@@ -356,6 +356,38 @@ await runTest('svg blob (non-allowed mime) is rejected as an image embed', async
   assert.equal(res.body.error, 'InvalidRequest')
 })
 
+await runTest('sendMessageBatch with a non-member convo later in the batch sends nothing', async () => {
+  const foreign = store.createConvo({
+    id: 'dmembedconvo2',
+    members: [bob.did, carol.did],
+    rev: '3333333333333',
+  })
+  const listMessages = () =>
+    call({
+      url: `/xrpc/chat.bsky.convo.getMessages?convoId=${convo.id}`,
+      token: aliceToken,
+    })
+  const before = await listMessages()
+  const res = await call({
+    method: 'POST',
+    url: '/xrpc/chat.bsky.convo.sendMessageBatch',
+    token: aliceToken,
+    body: {
+      items: [
+        {convoId: convo.id, message: {text: 'first item must not be sent'}},
+        {convoId: foreign.id, message: {text: 'not a member here'}},
+      ],
+    },
+  })
+  assert.equal(res.statusCode, 403)
+  const after = await listMessages()
+  assert.equal(after.body.messages.length, before.body.messages.length)
+  assert.ok(
+    !after.body.messages.some(m => m.text === 'first item must not be sent'),
+    'earlier batch item must not be stored',
+  )
+})
+
 closeAllStores()
 try {
   fs.rmSync(tempDir, {recursive: true, force: true})

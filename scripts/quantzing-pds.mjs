@@ -12092,7 +12092,22 @@ export async function handleQuantZingPds(req, res) {
         const body = await readJsonBody(req)
         const items = Array.isArray(body.items) ? body.items : []
         const validatedItems = []
+        const targetConvos = []
+        // Validation pass: membership and embed checks for every item run
+        // before anything is sent, so the batch is all-or-nothing.
         for (const item of items) {
+          const targetConvo = store.getConvoById(item?.convoId)
+          if (!targetConvo || !targetConvo.members.includes(viewerDid)) {
+            sendXrpcError(
+              req,
+              res,
+              403,
+              'Forbidden',
+              'You are not a member of one or more target conversations',
+            )
+            return true
+          }
+          targetConvos.push(targetConvo)
           try {
             validatedItems.push(
               validateDmMessageInput(store, item?.message, viewerDid),
@@ -12105,17 +12120,7 @@ export async function handleQuantZingPds(req, res) {
         }
         const sentItems = []
         for (const [index, item] of items.entries()) {
-          const convo = store.getConvoById(item?.convoId)
-          if (!convo || !convo.members.includes(viewerDid)) {
-            sendXrpcError(
-              req,
-              res,
-              403,
-              'Forbidden',
-              'You are not a member of one or more target conversations',
-            )
-            return true
-          }
+          const convo = targetConvos[index]
           const {text, embed} = validatedItems[index]
           const msg = store.sendConvoMessage({
             convoId: convo.id,
