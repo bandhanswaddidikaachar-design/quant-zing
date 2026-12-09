@@ -72,6 +72,7 @@ import {InviteLinkDialogProvider} from './InviteLinkDialogProvider'
 import {getMessageComposerKeyboardOffsets} from './messageComposerLayout'
 import {
   type MessageEmbedState,
+  type MessageImagesAttachment,
   MessageInputEmbed,
   useMessageEmbed,
 } from './MessageInputEmbed'
@@ -523,6 +524,7 @@ export function MessagesList({
       text: string,
       embedState?: MessageEmbedState,
       reply?: $Typed<chat.bsky.convo.defs.MessageView>,
+      images?: MessageImagesAttachment,
     ) => {
       let rt = new RichText({text: text.trimEnd()}, {cleanNewlines: true})
 
@@ -537,6 +539,7 @@ export function MessagesList({
       let embed: chat.bsky.convo.defs.MessageInput['embed']
       let embedView:
         | $Typed<app.bsky.embed.record.View>
+        | $Typed<app.bsky.embed.images.View>
         | $Typed<chat.bsky.embed.joinLink.View>
         | undefined
       let replyTo: chat.bsky.convo.defs.ReplyRef | undefined
@@ -571,7 +574,17 @@ export function MessagesList({
         }
       }
 
-      if (embedState?.type === 'post') {
+      if (images) {
+        /*
+         * A message carries one embed, and an attached photo wins over a
+         * link card (any link stays in the text). The chat embed union is
+         * open in the lexicon; the generated type only lists record and
+         * joinLink.
+         */
+        embed =
+          images.embed as unknown as chat.bsky.convo.defs.MessageInput['embed']
+        embedView = images.view
+      } else if (embedState?.type === 'post') {
         try {
           const post = await getPost({uri: embedState.uri})
           if (post) {
@@ -922,6 +935,7 @@ function Composer({
     message: string,
     embed?: MessageEmbedState,
     replyTo?: $Typed<chat.bsky.convo.defs.MessageView>,
+    images?: MessageImagesAttachment,
   ) => Promise<void>
   messageEmbed: MessageEmbedState | undefined
   setEmbed: (embedUrl: string | undefined) => void
@@ -932,8 +946,9 @@ function Composer({
       message: string,
       embed?: MessageEmbedState,
       replyTo?: $Typed<chat.bsky.convo.defs.MessageView>,
+      images?: MessageImagesAttachment,
     ) => {
-      void onSendMessage(message, embed, replyTo)
+      void onSendMessage(message, embed, replyTo, images)
     },
   )
 

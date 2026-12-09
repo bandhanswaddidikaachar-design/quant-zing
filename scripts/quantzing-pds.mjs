@@ -25,6 +25,7 @@ import {
   loadPlatformSettings,
   normalizeRole,
 } from './quantzing-admin.mjs'
+import {DmEmbedError, validateDmMessageInput} from './quantzing-dm-embed.mjs'
 import {createQuantyBridge} from './quantzing-quanty.mjs'
 import {
   DEFAULT_QUANTID_CLIENT_ID,
@@ -1191,24 +1192,27 @@ function storeLocalBlob(storeOrDb, did, buffer, mimeType) {
     const targetPath = store.ensureBlobWritePath(cid)
     fs.writeFileSync(targetPath, buffer)
   }
-  store.putBlobMeta({
+  // Identical bytes always map to the same CID. The first upload keeps the
+  // blob row (owner, mime type); later uploaders only gain an ownership entry.
+  const stored = store.registerBlobUpload({
     cid,
     did,
     mimeType,
     size: buffer.length,
   })
+  const storedMimeType = stored?.mimeType || mimeType
   if (storeOrDb && storeOrDb._isCompatView && storeOrDb.blobs) {
     storeOrDb.blobs[cid] = {
       cid,
-      did,
-      mimeType,
+      did: stored?.did || did,
+      mimeType: storedMimeType,
       size: buffer.length,
     }
   }
   return {
     $type: 'blob',
     ref: {$link: cid},
-    mimeType,
+    mimeType: storedMimeType,
     size: buffer.length,
   }
 }
@@ -1492,7 +1496,7 @@ async function optimizeVideoBlobIfPossible(
         const existingMeta = store.getBlobMeta(cid)
         store.putBlobMeta({
           cid,
-          did: ownerDid || existingMeta?.did || QUANTZING_OFFICIAL_DID,
+          did: existingMeta?.did || ownerDid || QUANTZING_OFFICIAL_DID,
           mimeType: finalMimeType,
           size: finalSize,
         })
@@ -8031,6 +8035,12 @@ export async function handleQuantZingPds(req, res) {
         return true
       }
 
+      // Blobs attached to a DM message must not sit in shared caches.
+      const blobCacheControl =
+        typeof store.isDmBlobCid === 'function' && store.isDmBlobCid(cid)
+          ? 'private, no-store'
+          : 'public, max-age=31536000, immutable'
+
       if (isThumbPath || isThumbQuery) {
         let thumbFile = `${blobFile}.thumb.jpg`
         if (!fs.existsSync(thumbFile)) {
@@ -8051,7 +8061,7 @@ export async function handleQuantZingPds(req, res) {
         const thumbHeaders = corsHeaders(req, {
           'content-type': 'image/jpeg',
           'content-length': thumbStat.size,
-          'cache-control': 'public, max-age=31536000, immutable',
+          'cache-control': blobCacheControl,
         })
         if (method === 'HEAD') {
           res.writeHead(200, thumbHeaders)
@@ -8080,7 +8090,7 @@ export async function handleQuantZingPds(req, res) {
             'content-type': contentType,
             'content-length': total,
             'accept-ranges': 'bytes',
-            'cache-control': 'public, max-age=31536000, immutable',
+            'cache-control': blobCacheControl,
           }),
         )
         res.end()
@@ -8109,7 +8119,7 @@ export async function handleQuantZingPds(req, res) {
             'content-length': chunkLen,
             'content-range': `bytes ${start}-${end}/${total}`,
             'accept-ranges': 'bytes',
-            'cache-control': 'public, max-age=31536000, immutable',
+            'cache-control': blobCacheControl,
           }),
         )
         const stream = fs.createReadStream(blobFile, {start, end})
@@ -8126,7 +8136,7 @@ export async function handleQuantZingPds(req, res) {
           'content-type': contentType,
           'content-length': total,
           'accept-ranges': 'bytes',
-          'cache-control': 'public, max-age=31536000, immutable',
+          'cache-control': blobCacheControl,
         }),
       )
       const stream = fs.createReadStream(blobFile)
@@ -9774,7 +9784,10 @@ export async function handleQuantZingPds(req, res) {
             corsHeaders(req, {
               'content-type': meta?.mimeType || 'application/octet-stream',
               'content-length': stat.size,
-              'cache-control': 'public, max-age=31536000, immutable',
+              'cache-control':
+                typeof store.isDmBlobCid === 'function' && store.isDmBlobCid(cid)
+                  ? 'private, no-store'
+                  : 'public, max-age=31536000, immutable',
             }),
           )
           const stream = fs.createReadStream(blobFile)
@@ -12484,12 +12497,19 @@ export async function handleQuantZingPds(req, res) {
           }
         }
 
-        const text = String(body.message?.text || '')
+        let validated
+        try {
+          validated = validateDmMessageInput(store, body.message, viewerDid)
+        } catch (err) {
+          if (!(err instanceof DmEmbedError)) throw err
+          sendXrpcError(req, res, 400, 'InvalidRequest', err.message)
+          return true
+        }
+        const {text, embed} = validated
         const facets =
           Array.isArray(body.message?.facets) && body.message.facets.length > 0
             ? body.message.facets
             : buildFacetsForText(store, text)
-        const embed = body.message?.embed || null
         const msg = store.sendConvoMessage({
           convoId: convo.id,
           messageId: generateTid(),
@@ -12517,10 +12537,13 @@ export async function handleQuantZingPds(req, res) {
         }
         const body = await readJsonBody(req)
         const items = Array.isArray(body.items) ? body.items : []
-        const sentItems = []
+        const validatedItems = []
+        const targetConvos = []
+        // Validation pass: membership and embed checks for every item run
+        // before anything is sent, so the batch is all-or-nothing.
         for (const item of items) {
-          const convo = store.getConvoById(item?.convoId)
-          if (!convo || !convo.members.includes(viewerDid)) {
+          const targetConvo = store.getConvoById(item?.convoId)
+          if (!targetConvo || !targetConvo.members.includes(viewerDid)) {
             sendXrpcError(
               req,
               res,
@@ -12530,7 +12553,21 @@ export async function handleQuantZingPds(req, res) {
             )
             return true
           }
-          const text = String(item.message?.text || '')
+          targetConvos.push(targetConvo)
+          try {
+            validatedItems.push(
+              validateDmMessageInput(store, item?.message, viewerDid),
+            )
+          } catch (err) {
+            if (!(err instanceof DmEmbedError)) throw err
+            sendXrpcError(req, res, 400, 'InvalidRequest', err.message)
+            return true
+          }
+        }
+        const sentItems = []
+        for (const [index, item] of items.entries()) {
+          const convo = targetConvos[index]
+          const {text, embed} = validatedItems[index]
           const msg = store.sendConvoMessage({
             convoId: convo.id,
             messageId: generateTid(),
@@ -12539,7 +12576,7 @@ export async function handleQuantZingPds(req, res) {
             text,
             facets:
               item.message?.facets || buildFacetsForText(store, text),
-            embed: item.message?.embed || null,
+            embed,
           })
           sentItems.push(msg)
         }

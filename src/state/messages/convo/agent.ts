@@ -124,6 +124,7 @@ export class Convo {
       message: chat.bsky.convo.defs.MessageInput
       optimisticEmbedView?:
         | $Typed<app.bsky.embed.record.View>
+        | $Typed<app.bsky.embed.images.View>
         | $Typed<chat.bsky.embed.joinLink.View>
       optimisticReplyTo?: $Typed<chat.bsky.convo.defs.MessageView>
     }
@@ -1177,6 +1178,7 @@ export class Convo {
     message: chat.bsky.convo.defs.MessageInput,
     optimisticEmbedView?:
       | $Typed<app.bsky.embed.record.View>
+      | $Typed<app.bsky.embed.images.View>
       | $Typed<chat.bsky.embed.joinLink.View>,
     optimisticReplyTo?: $Typed<chat.bsky.convo.defs.MessageView>,
   ) {
@@ -1566,7 +1568,13 @@ export class Convo {
         key: m.id,
         message: {
           ...m.message,
-          embed: m.optimisticEmbedView,
+          /*
+           * The messageView embed union is open in the lexicon but the
+           * generated type only lists record and joinLink views; DM photos
+           * are rendered by MessageItem from the images view.
+           */
+          embed:
+            m.optimisticEmbedView as unknown as chat.bsky.convo.defs.MessageView['embed'],
           replyTo: optimisticReplyTo,
           $type: 'chat.bsky.convo.defs#messageView',
           id: nanoid(),

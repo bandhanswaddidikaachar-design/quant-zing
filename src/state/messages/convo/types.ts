@@ -105,6 +105,7 @@ type SendMessage = (
   message: chat.bsky.convo.defs.MessageInput,
   optimisticEmbedView:
     | $Typed<app.bsky.embed.record.View>
+    | $Typed<app.bsky.embed.images.View>
     | $Typed<chat.bsky.embed.joinLink.View>
     | undefined,
   optimisticReplyTo?: $Typed<chat.bsky.convo.defs.MessageView>,
