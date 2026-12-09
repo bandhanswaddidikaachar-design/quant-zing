@@ -55,7 +55,9 @@ import {Text} from '#/components/Typography'
 import {app, chat} from '#/lexicons'
 import * as bsky from '#/types/bsky'
 import {DateDivider} from './DateDivider'
+import {getDmImagesView} from './messageImages'
 import {MessageItemEmbed} from './MessageItemEmbed'
+import {MessageItemImagesEmbed} from './MessageItemImagesEmbed'
 import {MessageItemInviteEmbed} from './MessageItemInviteEmbed'
 import {groupReactions} from './ReactionsDialog'
 import {
@@ -261,9 +263,14 @@ let MessageItem = ({
 
   const isEmojiOnly = isOnlyEmoji(message.text)
 
+  const imagesView = useMemo(
+    () => getDmImagesView(message.embed, message.sender.did),
+    [message.embed, message.sender.did],
+  )
   const hasEmbed =
     bsky.isType(app.bsky.embed.record.view, message.embed) ||
-    bsky.isType(chat.bsky.embed.joinLink.view, message.embed)
+    bsky.isType(chat.bsky.embed.joinLink.view, message.embed) ||
+    imagesView !== undefined
   const hasEmbedAndText = hasEmbed && rt.text.length > 0
 
   const targetBottomRadius = squaredBottomCorner
@@ -542,6 +549,18 @@ let MessageItem = ({
                   ) && (
                     <MessageItemInviteEmbed
                       embed={message.embed}
+                      isFromSelf={isFromSelf}
+                      isGroupChat={isGroupChat}
+                      squaredBottomCorner={
+                        squaredBottomCorner || hasEmbedAndText
+                      }
+                      squaredTopCorner={squaredTopCorner}
+                      highlightSV={highlightSV}
+                    />
+                  )}
+                  {imagesView && (
+                    <MessageItemImagesEmbed
+                      view={imagesView}
                       isFromSelf={isFromSelf}
                       isGroupChat={isGroupChat}
                       squaredBottomCorner={
