@@ -25,6 +25,7 @@ import {
   loadPlatformSettings,
   normalizeRole,
 } from './quantzing-admin.mjs'
+import {DmEmbedError, validateDmMessageInput} from './quantzing-dm-embed.mjs'
 import {createQuantyBridge} from './quantzing-quanty.mjs'
 import {
   closeAllStores,
@@ -12047,12 +12048,19 @@ export async function handleQuantZingPds(req, res) {
           }
         }
 
-        const text = String(body.message?.text || '')
+        let validated
+        try {
+          validated = validateDmMessageInput(store, body.message, viewerDid)
+        } catch (err) {
+          if (!(err instanceof DmEmbedError)) throw err
+          sendXrpcError(req, res, 400, 'InvalidRequest', err.message)
+          return true
+        }
+        const {text, embed} = validated
         const facets =
           Array.isArray(body.message?.facets) && body.message.facets.length > 0
             ? body.message.facets
             : buildFacetsForText(store, text)
-        const embed = body.message?.embed || null
         const msg = store.sendConvoMessage({
           convoId: convo.id,
           messageId: generateTid(),
@@ -12080,8 +12088,20 @@ export async function handleQuantZingPds(req, res) {
         }
         const body = await readJsonBody(req)
         const items = Array.isArray(body.items) ? body.items : []
-        const sentItems = []
+        const validatedItems = []
         for (const item of items) {
+          try {
+            validatedItems.push(
+              validateDmMessageInput(store, item?.message, viewerDid),
+            )
+          } catch (err) {
+            if (!(err instanceof DmEmbedError)) throw err
+            sendXrpcError(req, res, 400, 'InvalidRequest', err.message)
+            return true
+          }
+        }
+        const sentItems = []
+        for (const [index, item] of items.entries()) {
           const convo = store.getConvoById(item?.convoId)
           if (!convo || !convo.members.includes(viewerDid)) {
             sendXrpcError(
@@ -12093,7 +12113,7 @@ export async function handleQuantZingPds(req, res) {
             )
             return true
           }
-          const text = String(item.message?.text || '')
+          const {text, embed} = validatedItems[index]
           const msg = store.sendConvoMessage({
             convoId: convo.id,
             messageId: generateTid(),
@@ -12102,7 +12122,7 @@ export async function handleQuantZingPds(req, res) {
             text,
             facets:
               item.message?.facets || buildFacetsForText(store, text),
-            embed: item.message?.embed || null,
+            embed,
           })
           sentItems.push(msg)
         }
