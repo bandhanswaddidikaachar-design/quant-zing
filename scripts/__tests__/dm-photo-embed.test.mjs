@@ -1,0 +1,300 @@
+import assert from 'node:assert/strict'
+import crypto from 'node:crypto'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import {Readable} from 'node:stream'
+import {handleQuantZingPds} from '../quantzing-pds.mjs'
+import {closeAllStores, getStore} from '../quantzing-store.mjs'
+
+console.log('DM photo embed (chat.bsky.convo.sendMessage) test suite\n')
+
+let passCount = 0
+let failCount = 0
+
+async function runTest(name, fn) {
+  try {
+    await fn()
+    console.log(`  PASS: ${name}`)
+    passCount++
+  } catch (err) {
+    console.error(`  FAIL: ${name}`)
+    console.error(`     ${err.stack || err.message}`)
+    failCount++
+  }
+}
+
+const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'quantzing-dm-embed-'))
+process.env.QUANTZING_DATA_DIR = tempDir
+
+function createMockReq({method = 'GET', url = '/', headers = {}, body = null}) {
+  const payload = body ? Buffer.from(JSON.stringify(body)) : Buffer.alloc(0)
+  const stream = Readable.from([payload])
+  stream.method = method
+  stream.url = url
+  stream.headers = {
+    host: 'quantzing.com',
+    'content-type': 'application/json',
+    'x-forwarded-for': '203.0.113.9',
+    ...headers,
+  }
+  stream.socket = {remoteAddress: '203.0.113.9'}
+  return stream
+}
+
+function createMockRes() {
+  const res = {
+    statusCode: 200,
+    headers: {},
+    body: null,
+    chunks: [],
+    writableEnded: false,
+    writeHead(code, headers = {}) {
+      res.statusCode = code
+      Object.assign(res.headers, headers)
+      return res
+    },
+    setHeader(k, v) {
+      res.headers[k.toLowerCase()] = v
+      return res
+    },
+    write(chunk) {
+      res.chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk)))
+      return true
+    },
+    end(chunk) {
+      if (chunk) {
+        res.chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(String(chunk)))
+      }
+      res.writableEnded = true
+      const full = Buffer.concat(res.chunks).toString('utf8')
+      try {
+        res.body = JSON.parse(full)
+      } catch {
+        res.body = full
+      }
+      return res
+    },
+  }
+  return res
+}
+
+async function call({method = 'GET', url, token, body}) {
+  const headers = {}
+  if (token) headers.authorization = `Bearer ${token}`
+  const req = createMockReq({method, url, headers, body})
+  const res = createMockRes()
+  const handled = await handleQuantZingPds(req, res)
+  assert.equal(handled, true, `handler must handle ${method} ${url}`)
+  return res
+}
+
+function makeAccount(store, {did, handle, password}) {
+  const salt = crypto.randomBytes(16).toString('hex')
+  const hash = crypto.scryptSync(password, salt, 64).toString('hex')
+  return store.upsertAccount({
+    did,
+    handle,
+    email: `${handle.split('.')[0]}@quantzing.com`,
+    passwordHash: hash,
+    passwordSalt: salt,
+    status: 'active',
+    role: 'user',
+  })
+}
+
+async function login(identifier, password) {
+  const res = await call({
+    method: 'POST',
+    url: '/xrpc/com.atproto.server.createSession',
+    body: {identifier, password},
+  })
+  assert.equal(res.statusCode, 200, `login failed: ${JSON.stringify(res.body)}`)
+  return res.body.accessJwt
+}
+
+const store = getStore(tempDir)
+const PW = 'dm-embed-test-password-1'
+const alice = makeAccount(store, {
+  did: 'did:plc:dmembedalice00000000001',
+  handle: 'dmalice.quantzing.com',
+  password: PW,
+})
+const bob = makeAccount(store, {
+  did: 'did:plc:dmembedbob0000000000001',
+  handle: 'dmbob.quantzing.com',
+  password: PW,
+})
+const carol = makeAccount(store, {
+  did: 'did:plc:dmembedcarol00000000001',
+  handle: 'dmcarol.quantzing.com',
+  password: PW,
+})
+
+const aliceToken = await login('dmalice.quantzing.com', PW)
+const carolToken = await login('dmcarol.quantzing.com', PW)
+
+const convo = store.createConvo({
+  id: 'dmembedconvo1',
+  members: [alice.did, bob.did],
+  rev: '2222222222222',
+})
+
+const ALICE_CID = 'bafkreidmembedalicephoto0000000000000000000000000000001'
+const BOB_CID = 'bafkreidmembedbobphoto000000000000000000000000000000001'
+const ALICE_PDF_CID = 'bafkreidmembedalicepdf00000000000000000000000000000001'
+store.putBlobMeta({cid: ALICE_CID, did: alice.did, mimeType: 'image/jpeg', size: 1234})
+store.putBlobMeta({cid: BOB_CID, did: bob.did, mimeType: 'image/png', size: 1234})
+store.putBlobMeta({
+  cid: ALICE_PDF_CID,
+  did: alice.did,
+  mimeType: 'application/pdf',
+  size: 1234,
+})
+
+function blobRef(cid, mimeType = 'image/jpeg') {
+  return {$type: 'blob', ref: {$link: cid}, mimeType, size: 1234}
+}
+
+function imagesEmbed(cid, extra = {}) {
+  return {
+    $type: 'app.bsky.embed.images',
+    images: [
+      {image: blobRef(cid), alt: '', aspectRatio: {width: 4, height: 3}, ...extra},
+    ],
+  }
+}
+
+function send(token, message, convoId = convo.id) {
+  return call({
+    method: 'POST',
+    url: '/xrpc/chat.bsky.convo.sendMessage',
+    token,
+    body: {convoId, message},
+  })
+}
+
+await runTest('valid image embed with empty text is accepted and returned by getMessages', async () => {
+  const res = await send(aliceToken, {text: '', embed: imagesEmbed(ALICE_CID)})
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body))
+  assert.equal(res.body.embed?.$type, 'app.bsky.embed.images')
+  const list = await call({
+    url: `/xrpc/chat.bsky.convo.getMessages?convoId=${convo.id}`,
+    token: aliceToken,
+  })
+  assert.equal(list.statusCode, 200, JSON.stringify(list.body))
+  const found = list.body.messages.find(m => m.id === res.body.id)
+  assert.ok(found, 'sent message must be listed')
+  assert.equal(found.embed?.$type, 'app.bsky.embed.images')
+  assert.equal(found.embed.images[0].image.ref.$link, ALICE_CID)
+})
+
+await runTest('unknown blob CID is rejected', async () => {
+  const res = await send(aliceToken, {
+    text: 'hi',
+    embed: imagesEmbed('bafkreidmembedmissing00000000000000000000000000000001'),
+  })
+  assert.equal(res.statusCode, 400)
+  assert.equal(res.body.error, 'InvalidRequest')
+})
+
+await runTest("another user's blob is rejected", async () => {
+  const res = await send(aliceToken, {text: 'hi', embed: imagesEmbed(BOB_CID)})
+  assert.equal(res.statusCode, 400)
+  assert.equal(res.body.error, 'InvalidRequest')
+})
+
+await runTest('non-image blob, too many images and long alt are rejected', async () => {
+  const pdf = await send(aliceToken, {text: 'x', embed: imagesEmbed(ALICE_PDF_CID)})
+  assert.equal(pdf.statusCode, 400)
+  const five = await send(aliceToken, {
+    text: 'x',
+    embed: {
+      $type: 'app.bsky.embed.images',
+      images: Array.from({length: 5}, () => ({image: blobRef(ALICE_CID), alt: ''})),
+    },
+  })
+  assert.equal(five.statusCode, 400)
+  const longAlt = await send(aliceToken, {
+    text: 'x',
+    embed: imagesEmbed(ALICE_CID, {alt: 'a'.repeat(1001)}),
+  })
+  assert.equal(longAlt.statusCode, 400)
+})
+
+await runTest('unsupported embed type is rejected', async () => {
+  const res = await send(aliceToken, {
+    text: 'hi',
+    embed: {$type: 'app.bsky.embed.external', external: {uri: 'https://example.com'}},
+  })
+  assert.equal(res.statusCode, 400)
+  assert.equal(res.body.error, 'InvalidRequest')
+})
+
+await runTest('empty text without embed is rejected', async () => {
+  const res = await send(aliceToken, {text: '   '})
+  assert.equal(res.statusCode, 400)
+  assert.equal(res.body.error, 'InvalidRequest')
+})
+
+await runTest('non-member cannot send', async () => {
+  const res = await send(carolToken, {text: 'hello'})
+  assert.equal(res.statusCode, 403)
+})
+
+await runTest('record embed (post share) is still accepted', async () => {
+  const res = await send(aliceToken, {
+    text: '',
+    embed: {
+      $type: 'app.bsky.embed.record',
+      record: {
+        uri: `at://${bob.did}/app.bsky.feed.post/3kdmembedpost1`,
+        cid: 'bafyreidmembedpostcid000000000000000000000000000000001',
+      },
+    },
+  })
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body))
+  assert.equal(res.body.embed?.$type, 'app.bsky.embed.record')
+})
+
+await runTest('sendMessageBatch validates every item before sending', async () => {
+  const before = await call({
+    url: `/xrpc/chat.bsky.convo.getMessages?convoId=${convo.id}`,
+    token: aliceToken,
+  })
+  const res = await call({
+    method: 'POST',
+    url: '/xrpc/chat.bsky.convo.sendMessageBatch',
+    token: aliceToken,
+    body: {
+      items: [
+        {convoId: convo.id, message: {text: 'ok'}},
+        {convoId: convo.id, message: {text: 'bad', embed: imagesEmbed(BOB_CID)}},
+      ],
+    },
+  })
+  assert.equal(res.statusCode, 400)
+  const after = await call({
+    url: `/xrpc/chat.bsky.convo.getMessages?convoId=${convo.id}`,
+    token: aliceToken,
+  })
+  assert.equal(after.body.messages.length, before.body.messages.length)
+  const ok = await call({
+    method: 'POST',
+    url: '/xrpc/chat.bsky.convo.sendMessageBatch',
+    token: aliceToken,
+    body: {
+      items: [{convoId: convo.id, message: {text: '', embed: imagesEmbed(ALICE_CID)}}],
+    },
+  })
+  assert.equal(ok.statusCode, 200, JSON.stringify(ok.body))
+  assert.equal(ok.body.items.length, 1)
+})
+
+closeAllStores()
+try {
+  fs.rmSync(tempDir, {recursive: true, force: true})
+} catch {}
+
+console.log(`\n${passCount} passed, ${failCount} failed`)
+process.exit(failCount > 0 ? 1 : 0)
