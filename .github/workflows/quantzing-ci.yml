@@ -33,6 +33,7 @@ jobs:
           node -e "JSON.parse(require('fs').readFileSync('package.json', 'utf8')); console.log('package.json valid')"
           node --check ./scripts/quantzing-pds.mjs
           node --check ./scripts/quantzing-store.mjs
+          node --check ./scripts/quantzing-dm-embed.mjs
           node --check ./scripts/quantzing-quanty.mjs
           node --check ./scripts/serve-quantzing.mjs
           node --check ./scripts/quantzing-admin.mjs

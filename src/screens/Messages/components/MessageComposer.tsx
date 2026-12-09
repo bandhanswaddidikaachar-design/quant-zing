@@ -304,6 +304,9 @@ export function MessageComposer({
 
   const isFlushingAutocorrectSuggestion = useRef(false)
   const onPressAttachPhoto = useCallback(async () => {
+    // A send (and its photo upload) is in flight: replacing the photo now
+    // would be dropped by `setPhoto(undefined)` once the upload finishes.
+    if (isSubmittingRef.current) return
     let picked: Awaited<ReturnType<typeof openPicker>>[number] | undefined
     try {
       const res = await openPicker({
@@ -316,6 +319,7 @@ export function MessageComposer({
       return
     }
     if (!picked?.path) return
+    if (isSubmittingRef.current) return
 
     try {
       const image = await createComposerImage(picked)
@@ -407,6 +411,7 @@ export function MessageComposer({
               variant="ghost"
               color="secondary"
               shape="round"
+              disabled={isUploadingPhoto}
               onPress={() => void onPressAttachPhoto()}>
               <ButtonIcon icon={ImageIcon} size="md" />
             </Button>

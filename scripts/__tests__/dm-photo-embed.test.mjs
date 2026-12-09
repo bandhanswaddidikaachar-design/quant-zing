@@ -405,6 +405,46 @@ await runTest('blobs attached to a DM are served with private, no-store caching'
   assert.equal(afterSend.headers['cache-control'], 'private, no-store')
 })
 
+await runTest('stored embed keeps known fields only and joinLink/record are validated', async () => {
+  const res = await send(aliceToken, {
+    text: '',
+    embed: {
+      $type: 'app.bsky.embed.images',
+      evil: 'x',
+      images: [
+        {
+          image: {...blobRef(ALICE_CID), extra: 'y', mimeType: 'text/html'},
+          alt: 'ok',
+          aspectRatio: {width: 4, height: 3, extra: 1},
+          junk: {a: 1},
+        },
+      ],
+    },
+  })
+  assert.equal(res.statusCode, 200, JSON.stringify(res.body))
+  assert.deepEqual(Object.keys(res.body.embed).sort(), ['$type', 'images'])
+  const img = res.body.embed.images[0]
+  assert.deepEqual(Object.keys(img).sort(), ['alt', 'aspectRatio', 'image'])
+  assert.deepEqual(img.aspectRatio, {width: 4, height: 3})
+  assert.equal(img.image.mimeType, 'image/jpeg', 'mime comes from the server')
+  assert.equal(img.image.extra, undefined)
+  const badJoin = await send(aliceToken, {
+    text: 'x',
+    embed: {$type: 'chat.bsky.embed.joinLink', code: {nested: true}},
+  })
+  assert.equal(badJoin.statusCode, 400)
+  const badRecord = await send(aliceToken, {
+    text: 'x',
+    embed: {$type: 'app.bsky.embed.record', record: {uri: 'https://example.com/x'}},
+  })
+  assert.equal(badRecord.statusCode, 400)
+  const hugeAspect = await send(aliceToken, {
+    text: 'x',
+    embed: imagesEmbed(ALICE_CID, {aspectRatio: {width: 1e9, height: 1}}),
+  })
+  assert.equal(hugeAspect.statusCode, 400)
+})
+
 closeAllStores()
 try {
   fs.rmSync(tempDir, {recursive: true, force: true})
