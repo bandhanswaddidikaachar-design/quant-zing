@@ -7598,6 +7598,12 @@ export async function handleQuantZingPds(req, res) {
         return true
       }
 
+      // Blobs attached to a DM message must not sit in shared caches.
+      const blobCacheControl =
+        typeof store.isDmBlobCid === 'function' && store.isDmBlobCid(cid)
+          ? 'private, no-store'
+          : 'public, max-age=31536000, immutable'
+
       if (isThumbPath || isThumbQuery) {
         let thumbFile = `${blobFile}.thumb.jpg`
         if (!fs.existsSync(thumbFile)) {
@@ -7618,7 +7624,7 @@ export async function handleQuantZingPds(req, res) {
         const thumbHeaders = corsHeaders(req, {
           'content-type': 'image/jpeg',
           'content-length': thumbStat.size,
-          'cache-control': 'public, max-age=31536000, immutable',
+          'cache-control': blobCacheControl,
         })
         if (method === 'HEAD') {
           res.writeHead(200, thumbHeaders)
@@ -7647,7 +7653,7 @@ export async function handleQuantZingPds(req, res) {
             'content-type': contentType,
             'content-length': total,
             'accept-ranges': 'bytes',
-            'cache-control': 'public, max-age=31536000, immutable',
+            'cache-control': blobCacheControl,
           }),
         )
         res.end()
@@ -7676,7 +7682,7 @@ export async function handleQuantZingPds(req, res) {
             'content-length': chunkLen,
             'content-range': `bytes ${start}-${end}/${total}`,
             'accept-ranges': 'bytes',
-            'cache-control': 'public, max-age=31536000, immutable',
+            'cache-control': blobCacheControl,
           }),
         )
         const stream = fs.createReadStream(blobFile, {start, end})
@@ -7693,7 +7699,7 @@ export async function handleQuantZingPds(req, res) {
           'content-type': contentType,
           'content-length': total,
           'accept-ranges': 'bytes',
-          'cache-control': 'public, max-age=31536000, immutable',
+          'cache-control': blobCacheControl,
         }),
       )
       const stream = fs.createReadStream(blobFile)
@@ -9341,7 +9347,10 @@ export async function handleQuantZingPds(req, res) {
             corsHeaders(req, {
               'content-type': meta?.mimeType || 'application/octet-stream',
               'content-length': stat.size,
-              'cache-control': 'public, max-age=31536000, immutable',
+              'cache-control':
+                typeof store.isDmBlobCid === 'function' && store.isDmBlobCid(cid)
+                  ? 'private, no-store'
+                  : 'public, max-age=31536000, immutable',
             }),
           )
           const stream = fs.createReadStream(blobFile)

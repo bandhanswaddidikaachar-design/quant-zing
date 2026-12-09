@@ -388,6 +388,23 @@ await runTest('sendMessageBatch with a non-member convo later in the batch sends
   )
 })
 
+await runTest('blobs attached to a DM are served with private, no-store caching', async () => {
+  const bytes = crypto.randomBytes(256)
+  const up = await uploadRaw({token: aliceToken, bytes, contentType: 'image/jpeg'})
+  assert.equal(up.statusCode, 200, JSON.stringify(up.body))
+  const cid = up.body.blob.ref.$link
+  const head = () =>
+    call({method: 'HEAD', url: `/blob/${encodeURIComponent(alice.did)}/${cid}`})
+  const beforeSend = await head()
+  assert.equal(beforeSend.statusCode, 200)
+  assert.match(String(beforeSend.headers['cache-control']), /public/)
+  const sent = await send(aliceToken, {text: '', embed: imagesEmbed(cid)})
+  assert.equal(sent.statusCode, 200, JSON.stringify(sent.body))
+  const afterSend = await head()
+  assert.equal(afterSend.statusCode, 200)
+  assert.equal(afterSend.headers['cache-control'], 'private, no-store')
+})
+
 closeAllStores()
 try {
   fs.rmSync(tempDir, {recursive: true, force: true})
