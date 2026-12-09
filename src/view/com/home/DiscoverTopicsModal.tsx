@@ -24,7 +24,7 @@ import {createGetSuggestedUsersForSeeMoreQueryKey} from '#/state/queries/trendin
 import {createSuggestedStarterPacksQueryKey} from '#/state/queries/useSuggestedStarterPacksQuery'
 import {usePdsClient, useSession} from '#/state/session'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
-import {atoms as a, web} from '#/alf'
+import {atoms as a, useTheme, utils, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {Check_Stroke2_Corner0_Rounded as CheckIcon} from '#/components/icons/Check'
@@ -86,12 +86,50 @@ export const DISCOVER_TOPICS = FOLLOW_HUB_TOPICS
 
 type TabType = 'topics' | 'contacts' | 'suggested'
 
+/**
+ * Theme-dependent colors for the sheet. The dark palette resolves to the
+ * original X "Lights Out" values (#000000 canvas, #16181C cards, #2F3336
+ * borders, #EFF3F4 text, #71767B muted, #1D9BF0 accent).
+ */
+function useSheetColors() {
+  const t = useTheme()
+  return useMemo(() => {
+    const p = t.palette
+    return {
+      palette: p,
+      surface: {backgroundColor: p.contrast_0},
+      card: {backgroundColor: p.contrast_25, borderColor: p.contrast_100},
+      cardPressed: {backgroundColor: p.contrast_50},
+      closeBtn: {backgroundColor: p.contrast_25},
+      tabBar: {borderBottomColor: p.contrast_100},
+      tabBtnActive: {borderBottomColor: p.primary_500},
+      textPrimary: {color: p.contrast_900},
+      textStrong: {color: p.contrast_1000},
+      textMuted: {color: p.contrast_500},
+      textSoft: {color: p.contrast_600},
+      pillSelected: {
+        backgroundColor: utils.alpha(p.primary_500, 0.14),
+        borderColor: p.primary_500,
+      },
+      pillToggleUnselected: {borderLeftColor: p.contrast_100},
+      pillToggleSelected: {
+        backgroundColor: p.primary_500,
+        borderLeftColor: p.primary_500,
+      },
+      accentTint: {backgroundColor: utils.alpha(p.primary_500, 0.12)},
+      primaryBg: {backgroundColor: p.primary_500},
+      secondaryCtaBorder: {borderColor: p.contrast_300},
+    }
+  }, [t])
+}
+
 export function DiscoverTopicsModal({
   control,
 }: {
   control: Dialog.DialogControlProps
 }) {
   const insets = useSafeAreaInsets()
+  const c = useSheetColors()
   const navigation = useNavigation<NavigationProp>()
   const ax = useAnalytics()
   const {hasSession} = useSession()
@@ -188,18 +226,16 @@ export function DiscoverTopicsModal({
       <Dialog.Handle />
       <Dialog.ScrollableInner
         label="Follow hub"
-        style={[
-          styles.dialogOuter,
-          web({maxWidth: 560, marginHorizontal: 'auto'}),
-        ]}
+        style={[c.surface, web({maxWidth: 560, marginHorizontal: 'auto'})]}
         contentContainerStyle={[
           styles.dialogContent,
+          c.surface,
           {paddingBottom: Math.max(insets.bottom, 24) + 16},
         ]}>
         <View style={styles.modalHeader}>
           <View style={a.flex_1}>
-            <Text style={styles.modalTitle}>Follow</Text>
-            <Text style={styles.modalSubtitle}>
+            <Text style={[styles.modalTitle, c.textPrimary]}>Follow</Text>
+            <Text style={[styles.modalSubtitle, c.textMuted]}>
               Personalize what you see and connect with creators
             </Text>
           </View>
@@ -211,29 +247,31 @@ export function DiscoverTopicsModal({
             hitSlop={8}
             style={({pressed}) => [
               styles.closeBtn,
+              c.closeBtn,
               pressed && styles.pressedOpacity,
             ]}>
-            <TimesIcon width={18} height={18} style={{color: '#EFF3F4'}} />
+            <TimesIcon
+              width={18}
+              height={18}
+              style={{color: c.palette.contrast_900}}
+            />
           </Pressable>
         </View>
 
         {/* 3 crisp X-style tabs */}
-        <View style={styles.tabBar} accessibilityRole="tablist">
+        <View style={[styles.tabBar, c.tabBar]} accessibilityRole="tablist">
           <Pressable
             accessibilityRole="tab"
             accessibilityLabel="Topics"
             accessibilityHint=""
             onPress={() => setActiveTab('topics')}
-            style={[
-              styles.tabBtn,
-              activeTab === 'topics' && styles.tabBtnActive,
-            ]}>
+            style={[styles.tabBtn, activeTab === 'topics' && c.tabBtnActive]}>
             <Text
               style={[
                 styles.tabLabel,
                 activeTab === 'topics'
-                  ? styles.tabLabelActive
-                  : styles.tabLabelInactive,
+                  ? [styles.tabLabelActive, c.textPrimary]
+                  : [styles.tabLabelInactive, c.textMuted],
               ]}>
               Topics
             </Text>
@@ -246,14 +284,14 @@ export function DiscoverTopicsModal({
             onPress={() => setActiveTab('contacts')}
             style={[
               styles.tabBtn,
-              activeTab === 'contacts' && styles.tabBtnActive,
+              activeTab === 'contacts' && c.tabBtnActive,
             ]}>
             <Text
               style={[
                 styles.tabLabel,
                 activeTab === 'contacts'
-                  ? styles.tabLabelActive
-                  : styles.tabLabelInactive,
+                  ? [styles.tabLabelActive, c.textPrimary]
+                  : [styles.tabLabelInactive, c.textMuted],
               ]}>
               You may know
             </Text>
@@ -266,14 +304,14 @@ export function DiscoverTopicsModal({
             onPress={() => setActiveTab('suggested')}
             style={[
               styles.tabBtn,
-              activeTab === 'suggested' && styles.tabBtnActive,
+              activeTab === 'suggested' && c.tabBtnActive,
             ]}>
             <Text
               style={[
                 styles.tabLabel,
                 activeTab === 'suggested'
-                  ? styles.tabLabelActive
-                  : styles.tabLabelInactive,
+                  ? [styles.tabLabelActive, c.textPrimary]
+                  : [styles.tabLabelInactive, c.textMuted],
               ]}>
               Suggested
             </Text>
@@ -283,8 +321,10 @@ export function DiscoverTopicsModal({
         {activeTab === 'topics' && (
           <View style={styles.tabContentWrap}>
             <View style={styles.sectionTitleRow}>
-              <Text style={styles.sectionHeader}>Topics</Text>
-              <Text style={styles.sectionHelper}>Tap to explore or follow</Text>
+              <Text style={[styles.sectionHeader, c.textPrimary]}>Topics</Text>
+              <Text style={[styles.sectionHelper, c.textMuted]}>
+                Tap to explore or follow
+              </Text>
             </View>
 
             <View style={styles.topicsGrid}>
@@ -297,9 +337,7 @@ export function DiscoverTopicsModal({
                     key={topic.id}
                     style={[
                       styles.pillContainer,
-                      isSelected
-                        ? styles.pillContainerSelected
-                        : styles.pillContainerUnselected,
+                      isSelected ? c.pillSelected : c.card,
                     ]}>
                     <Pressable
                       accessibilityRole="button"
@@ -313,15 +351,18 @@ export function DiscoverTopicsModal({
                       <SearchIcon
                         width={13}
                         height={13}
-                        style={{color: isSelected ? '#1D9BF0' : '#71767B'}}
+                        style={{
+                          color: isSelected
+                            ? c.palette.primary_500
+                            : c.palette.contrast_500,
+                        }}
                       />
                       <Text
                         numberOfLines={1}
                         style={[
                           styles.pillLabel,
-                          isSelected
-                            ? styles.pillLabelSelected
-                            : styles.pillLabelUnselected,
+                          c.textStrong,
+                          isSelected && styles.pillLabelSelected,
                         ]}>
                         {topic.label}
                       </Text>
@@ -340,21 +381,21 @@ export function DiscoverTopicsModal({
                       style={({pressed}) => [
                         styles.pillToggleBtn,
                         isSelected
-                          ? styles.pillToggleBtnSelected
-                          : styles.pillToggleBtnUnselected,
+                          ? c.pillToggleSelected
+                          : c.pillToggleUnselected,
                         pressed && styles.pressedOpacity,
                       ]}>
                       {isSelected ? (
                         <CheckIcon
                           width={14}
                           height={14}
-                          style={{color: '#FFFFFF'}}
+                          style={{color: c.palette.white}}
                         />
                       ) : (
                         <PlusIcon
                           width={14}
                           height={14}
-                          style={{color: '#71767B'}}
+                          style={{color: c.palette.contrast_500}}
                         />
                       )}
                     </Pressable>
@@ -363,12 +404,12 @@ export function DiscoverTopicsModal({
               })}
             </View>
 
-            <View style={styles.topicCreatorsPrompt}>
+            <View style={[styles.topicCreatorsPrompt, c.card]}>
               <View style={a.flex_1}>
-                <Text style={styles.topicCreatorsTitle}>
+                <Text style={[styles.topicCreatorsTitle, c.textPrimary]}>
                   Looking for creators?
                 </Text>
-                <Text style={styles.topicCreatorsSubtitle}>
+                <Text style={[styles.topicCreatorsSubtitle, c.textMuted]}>
                   Browse suggested accounts curated based on your preferences
                 </Text>
               </View>
@@ -388,18 +429,20 @@ export function DiscoverTopicsModal({
 
         {activeTab === 'contacts' && (
           <View style={styles.tabContentWrap}>
-            <View style={styles.findPeopleCard}>
+            <View style={[styles.findPeopleCard, c.card]}>
               <View style={styles.findPeopleHeader}>
-                <View style={styles.findPeopleIconWrap}>
+                <View style={[styles.findPeopleIconWrap, c.accentTint]}>
                   <PhoneIcon
                     width={22}
                     height={22}
-                    style={{color: '#1D9BF0'}}
+                    style={{color: c.palette.primary_500}}
                   />
                 </View>
                 <View style={a.flex_1}>
-                  <Text style={styles.findPeopleTitle}>Find your friends</Text>
-                  <Text style={styles.findPeopleSubtitle}>
+                  <Text style={[styles.findPeopleTitle, c.textPrimary]}>
+                    Find your friends
+                  </Text>
+                  <Text style={[styles.findPeopleSubtitle, c.textMuted]}>
                     Sync your address book to discover people you already know
                     on QuantZing.
                   </Text>
@@ -416,7 +459,7 @@ export function DiscoverTopicsModal({
                   variant="solid"
                   color="primary"
                   onPress={onPressFindPeople}
-                  style={styles.findPeopleCta}>
+                  style={[styles.findPeopleCta, c.primaryBg]}>
                   <ButtonText style={styles.findPeopleCtaText}>
                     Find your friends
                   </ButtonText>
@@ -431,24 +474,26 @@ export function DiscoverTopicsModal({
                   variant="outline"
                   color="secondary"
                   onPress={onPressFindPeople}
-                  style={styles.secondaryCta}>
-                  <ButtonText style={styles.secondaryCtaText}>
+                  style={[styles.secondaryCta, c.secondaryCtaBorder]}>
+                  <ButtonText style={[styles.secondaryCtaText, c.textPrimary]}>
                     Add phone number
                   </ButtonText>
                 </Button>
               </View>
             </View>
 
-            <View style={styles.syncPreviewCard}>
-              <Text style={styles.syncPreviewTitle}>Contact sync preview</Text>
+            <View style={[styles.syncPreviewCard, c.card]}>
+              <Text style={[styles.syncPreviewTitle, c.textPrimary]}>
+                Contact sync preview
+              </Text>
               <View style={styles.syncFeatureRow}>
                 <UserCircleIcon
                   width={18}
                   height={18}
-                  style={{color: '#71767B', marginTop: 2}}
+                  style={{color: c.palette.contrast_500, marginTop: 2}}
                 />
                 <View style={a.flex_1}>
-                  <Text style={styles.syncFeatureText}>
+                  <Text style={[styles.syncFeatureText, c.textSoft]}>
                     Match with people from your phone contacts automatically
                   </Text>
                 </View>
@@ -457,10 +502,10 @@ export function DiscoverTopicsModal({
                 <CheckIcon
                   width={18}
                   height={18}
-                  style={{color: '#71767B', marginTop: 2}}
+                  style={{color: c.palette.contrast_500, marginTop: 2}}
                 />
                 <View style={a.flex_1}>
-                  <Text style={styles.syncFeatureText}>
+                  <Text style={[styles.syncFeatureText, c.textSoft]}>
                     Receive alerts when friends join QuantZing
                   </Text>
                 </View>
@@ -469,10 +514,10 @@ export function DiscoverTopicsModal({
                 <ChevronRightIcon
                   width={18}
                   height={18}
-                  style={{color: '#71767B', marginTop: 2}}
+                  style={{color: c.palette.contrast_500, marginTop: 2}}
                 />
                 <View style={a.flex_1}>
-                  <Text style={styles.syncFeatureText}>
+                  <Text style={[styles.syncFeatureText, c.textSoft]}>
                     Manage contact permissions and remove uploaded data anytime
                   </Text>
                 </View>
@@ -492,6 +537,7 @@ export function DiscoverTopicsModal({
 }
 
 function SuggestedCreatorsList({onClose}: {onClose: () => void}) {
+  const c = useSheetColors()
   const {data, isLoading, error} = useGetSuggestedUsersForExploreQuery({
     limit: 15,
   })
@@ -499,7 +545,7 @@ function SuggestedCreatorsList({onClose}: {onClose: () => void}) {
   if (isLoading) {
     return (
       <View style={styles.loaderWrap}>
-        <ActivityIndicator size="small" color="#1D9BF0" />
+        <ActivityIndicator size="small" color={c.palette.primary_500} />
       </View>
     )
   }
@@ -508,8 +554,10 @@ function SuggestedCreatorsList({onClose}: {onClose: () => void}) {
   if (error || actors.length === 0) {
     return (
       <View style={styles.emptyStateWrap}>
-        <Text style={styles.emptyStateTitle}>No suggestions available</Text>
-        <Text style={styles.emptyStateSubtitle}>
+        <Text style={[styles.emptyStateTitle, c.textPrimary]}>
+          No suggestions available
+        </Text>
+        <Text style={[styles.emptyStateSubtitle, c.textMuted]}>
           Check back later for newly suggested accounts
         </Text>
       </View>
@@ -534,6 +582,7 @@ function CreatorRow({
   index: number
   onClose: () => void
 }) {
+  const c = useSheetColors()
   const navigation = useNavigation<NavigationProp>()
   const profile = useProfileShadow(actor)
   const [queueFollow, queueUnfollow] = useProfileFollowMutationQueue(
@@ -577,7 +626,8 @@ function CreatorRow({
       onPress={onPressProfile}
       style={({pressed}) => [
         styles.creatorRow,
-        pressed && styles.creatorRowPressed,
+        c.card,
+        pressed && c.cardPressed,
       ]}>
       <UserAvatar
         avatar={profile.avatar}
@@ -585,14 +635,16 @@ function CreatorRow({
         type={profile.associated?.labeler ? 'labeler' : 'user'}
       />
       <View style={[a.flex_1, a.gap_2xs]}>
-        <Text style={styles.creatorDisplayName} numberOfLines={1}>
+        <Text
+          style={[styles.creatorDisplayName, c.textPrimary]}
+          numberOfLines={1}>
           {displayName}
         </Text>
-        <Text style={styles.creatorHandle} numberOfLines={1}>
+        <Text style={[styles.creatorHandle, c.textMuted]} numberOfLines={1}>
           {sanitizeHandle(profile.handle, '@')}
         </Text>
         {profile.description ? (
-          <Text style={styles.creatorBio} numberOfLines={2}>
+          <Text style={[styles.creatorBio, c.textSoft]} numberOfLines={2}>
             {profile.description}
           </Text>
         ) : null}
@@ -608,7 +660,12 @@ function CreatorRow({
         color={isFollowing ? 'secondary' : 'primary'}
         onPress={onToggleFollow}
         style={styles.followActionBtn}>
-        <ButtonText style={isFollowing ? styles.followingText : styles.followText}>
+        <ButtonText
+          style={
+            isFollowing
+              ? [styles.followingText, c.textPrimary]
+              : styles.followText
+          }>
           {isFollowing ? 'Following' : 'Follow'}
         </ButtonText>
       </Button>
@@ -616,14 +673,13 @@ function CreatorRow({
   )
 }
 
+// Layout only. Theme-dependent colors come from useSheetColors().
+// '#FFFFFF' remains only for text/icons drawn on the solid primary-blue
+// background, which is the same in every theme.
 const styles = StyleSheet.create({
-  dialogOuter: {
-    backgroundColor: '#000000',
-  },
   dialogContent: {
     paddingHorizontal: 16,
     paddingTop: 14,
-    backgroundColor: '#000000',
   },
   modalHeader: {
     flexDirection: 'row',
@@ -634,12 +690,10 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#EFF3F4',
     lineHeight: 24,
   },
   modalSubtitle: {
     fontSize: 13,
-    color: '#71767B',
     marginTop: 2,
     lineHeight: 18,
   },
@@ -647,7 +701,6 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#16181C',
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 12,
@@ -655,7 +708,6 @@ const styles = StyleSheet.create({
   tabBar: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: '#2F3336',
     marginBottom: 16,
   },
   tabBtn: {
@@ -666,19 +718,14 @@ const styles = StyleSheet.create({
     borderBottomWidth: 3,
     borderBottomColor: 'transparent',
   },
-  tabBtnActive: {
-    borderBottomColor: '#1D9BF0',
-  },
   tabLabel: {
     fontSize: 14,
     lineHeight: 18,
   },
   tabLabelActive: {
-    color: '#EFF3F4',
     fontWeight: '700',
   },
   tabLabelInactive: {
-    color: '#71767B',
     fontWeight: '500',
   },
   tabContentWrap: {
@@ -692,12 +739,10 @@ const styles = StyleSheet.create({
   sectionHeader: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#EFF3F4',
     letterSpacing: 0.2,
   },
   sectionHelper: {
     fontSize: 12,
-    color: '#71767B',
   },
   topicsGrid: {
     flexDirection: 'row',
@@ -710,14 +755,6 @@ const styles = StyleSheet.create({
     borderRadius: 9999,
     borderWidth: 1,
     overflow: 'hidden',
-  },
-  pillContainerUnselected: {
-    backgroundColor: '#16181C',
-    borderColor: '#2F3336',
-  },
-  pillContainerSelected: {
-    backgroundColor: 'rgba(29, 155, 240, 0.14)',
-    borderColor: '#1D9BF0',
   },
   pillExploreBtn: {
     flexDirection: 'row',
@@ -732,11 +769,7 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     lineHeight: 16,
   },
-  pillLabelUnselected: {
-    color: '#E7E9EA',
-  },
   pillLabelSelected: {
-    color: '#FFFFFF',
     fontWeight: '700',
   },
   pillToggleBtn: {
@@ -746,20 +779,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     borderLeftWidth: StyleSheet.hairlineWidth,
   },
-  pillToggleBtnUnselected: {
-    borderLeftColor: '#2F3336',
-  },
-  pillToggleBtnSelected: {
-    backgroundColor: '#1D9BF0',
-    borderLeftColor: '#1D9BF0',
-  },
   topicCreatorsPrompt: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#16181C',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#2F3336',
     padding: 12,
     gap: 12,
     marginTop: 6,
@@ -767,16 +791,12 @@ const styles = StyleSheet.create({
   topicCreatorsTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#EFF3F4',
   },
   topicCreatorsSubtitle: {
     fontSize: 12,
-    color: '#71767B',
     marginTop: 2,
   },
   findPeopleCard: {
-    backgroundColor: '#16181C',
-    borderColor: '#2F3336',
     borderWidth: 1,
     borderRadius: 16,
     padding: 16,
@@ -791,7 +811,6 @@ const styles = StyleSheet.create({
     width: 40,
     height: 40,
     borderRadius: 20,
-    backgroundColor: 'rgba(29, 155, 240, 0.12)',
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 2,
@@ -799,12 +818,10 @@ const styles = StyleSheet.create({
   findPeopleTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#EFF3F4',
     lineHeight: 20,
   },
   findPeopleSubtitle: {
     fontSize: 13,
-    color: '#71767B',
     lineHeight: 18,
     marginTop: 3,
   },
@@ -813,7 +830,6 @@ const styles = StyleSheet.create({
   },
   findPeopleCta: {
     borderRadius: 9999,
-    backgroundColor: '#1D9BF0',
     alignSelf: 'stretch',
     justifyContent: 'center',
     height: 40,
@@ -825,28 +841,23 @@ const styles = StyleSheet.create({
   },
   secondaryCta: {
     borderRadius: 9999,
-    borderColor: '#536471',
     alignSelf: 'stretch',
     justifyContent: 'center',
     height: 38,
   },
   secondaryCtaText: {
-    color: '#EFF3F4',
     fontWeight: '700',
     fontSize: 14,
   },
   syncPreviewCard: {
-    backgroundColor: '#16181C',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#2F3336',
     padding: 14,
     gap: 12,
   },
   syncPreviewTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#EFF3F4',
     marginBottom: 2,
   },
   syncFeatureRow: {
@@ -856,7 +867,6 @@ const styles = StyleSheet.create({
   },
   syncFeatureText: {
     fontSize: 13,
-    color: '#8B98A5',
     lineHeight: 18,
   },
   loaderWrap: {
@@ -873,11 +883,9 @@ const styles = StyleSheet.create({
   emptyStateTitle: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#EFF3F4',
   },
   emptyStateSubtitle: {
     fontSize: 13,
-    color: '#71767B',
     textAlign: 'center',
   },
   creatorsList: {
@@ -888,27 +896,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 8,
     paddingHorizontal: 12,
-    backgroundColor: '#16181C',
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: '#2F3336',
     gap: 12,
-  },
-  creatorRowPressed: {
-    backgroundColor: '#202327',
   },
   creatorDisplayName: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#EFF3F4',
   },
   creatorHandle: {
     fontSize: 12,
-    color: '#71767B',
   },
   creatorBio: {
     fontSize: 12,
-    color: '#8B98A5',
     lineHeight: 16,
   },
   followActionBtn: {
@@ -922,7 +922,6 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   followingText: {
-    color: '#EFF3F4',
     fontWeight: '700',
     fontSize: 13,
   },
