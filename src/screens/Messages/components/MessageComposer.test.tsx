@@ -1,4 +1,4 @@
-import {fireEvent, render, screen} from '@testing-library/react-native'
+import {fireEvent, render, screen, waitFor} from '@testing-library/react-native'
 
 import {MessageComposer} from './MessageComposer'
 
@@ -7,9 +7,25 @@ const mockSaveDraft = jest.fn()
 const mockClear = jest.fn()
 const mockInsert = jest.fn()
 const mockOnSendMessage = jest.fn()
+const mockOpenPicker = jest.fn()
+const mockUploadBlob = jest.fn()
 let mockParams: {conversation: string; text?: string} = {conversation: 'c1'}
 let mockDraft = ''
 let mockNeedsEmailVerification = false
+
+jest.mock('#/state/session', () => ({usePdsClient: () => ({})}))
+jest.mock('#/lib/api/upload-blob', () => ({
+  uploadBlob: (...args: unknown[]) => mockUploadBlob(...args),
+}))
+jest.mock('#/lib/media/picker', () => ({
+  openPicker: (...args: unknown[]) => mockOpenPicker(...args),
+}))
+jest.mock('#/state/gallery', () => ({
+  createComposerImage: (raw: unknown) => Promise.resolve({source: raw, alt: ''}),
+  compressImage: (img: {source: unknown}) => Promise.resolve(img.source),
+}))
+jest.mock('#/logger', () => ({logger: {error: () => {}, debug: () => {}}}))
+jest.mock('expo-image', () => ({Image: () => null}))
 
 jest.mock('@lingui/react', () => ({
   useLingui: () => ({
@@ -234,4 +250,77 @@ it('waits while email verification blocks editing', () => {
 
   expect(mockInsert).not.toHaveBeenCalled()
   expect(mockSetParams).not.toHaveBeenCalled()
+})
+
+const PICKED = {
+  path: 'file:///tmp/photo.jpg',
+  width: 400,
+  height: 300,
+  mime: 'image/jpeg',
+  size: 1234,
+}
+const BLOB = {
+  $type: 'blob',
+  ref: {$link: 'bafkreiphoto'},
+  mimeType: 'image/jpeg',
+  size: 1234,
+}
+
+async function attachPhoto() {
+  mockOpenPicker.mockResolvedValue([PICKED])
+  fireEvent.press(screen.getByLabelText('Attach photo'))
+  await waitFor(() => expect(screen.getByLabelText('Remove photo')).toBeTruthy())
+}
+
+it('uploads an attached photo and sends it as an images embed', async () => {
+  mockUploadBlob.mockResolvedValue({blob: BLOB})
+  renderComposer()
+  await attachPhoto()
+
+  /* The local file path must never end up in the message text. */
+  expect(mockInsert).not.toHaveBeenCalled()
+
+  fireEvent.press(screen.getByLabelText('Send message'))
+  await waitFor(() => expect(mockOnSendMessage).toHaveBeenCalledTimes(1))
+
+  expect(mockUploadBlob).toHaveBeenCalledWith(
+    expect.anything(),
+    PICKED.path,
+    'image/jpeg',
+  )
+  const [text, embed, , images] = mockOnSendMessage.mock.calls[0]
+  expect(text).toBe('')
+  expect(embed).toBeUndefined()
+  expect(images.embed).toEqual({
+    $type: 'app.bsky.embed.images',
+    images: [{image: BLOB, alt: '', aspectRatio: {width: 400, height: 300}}],
+  })
+  expect(images.view.$type).toBe('app.bsky.embed.images#view')
+  expect(images.view.images[0].fullsize).toBe(PICKED.path)
+  expect(screen.queryByLabelText('Remove photo')).toBeNull()
+})
+
+it('keeps the photo and text when the upload fails', async () => {
+  mockUploadBlob.mockRejectedValue(new Error('upload failed'))
+  renderComposer()
+  fireEvent.changeText(screen.getByTestId('input'), 'look')
+  await attachPhoto()
+
+  fireEvent.press(screen.getByLabelText('Send message'))
+  await waitFor(() => expect(mockUploadBlob).toHaveBeenCalledTimes(1))
+  await waitFor(() => expect(screen.getByLabelText('Remove photo')).toBeTruthy())
+
+  expect(mockOnSendMessage).not.toHaveBeenCalled()
+  expect(mockClear).not.toHaveBeenCalled()
+  expect(screen.getByTestId('input').props.value).toBe('look')
+})
+
+it('does nothing when the picker is cancelled', async () => {
+  mockOpenPicker.mockResolvedValue([])
+  renderComposer()
+  fireEvent.press(screen.getByLabelText('Attach photo'))
+  await waitFor(() => expect(mockOpenPicker).toHaveBeenCalledTimes(1))
+
+  expect(screen.queryByLabelText('Remove photo')).toBeNull()
+  expect(mockInsert).not.toHaveBeenCalled()
 })

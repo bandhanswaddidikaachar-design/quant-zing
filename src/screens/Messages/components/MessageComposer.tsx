@@ -12,6 +12,7 @@ import Animated, {
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {scheduleOnRN} from 'react-native-worklets'
 import {GlassContainer} from 'expo-glass-effect'
+import {Image} from 'expo-image'
 import {LinearGradient} from 'expo-linear-gradient'
 import {type $Typed} from '@atproto/lex'
 import {ScrollEdgeEffect} from '@bsky.app/expo-scroll-edge-effect'
@@ -19,7 +20,12 @@ import {useLingui} from '@lingui/react/macro'
 import {type RouteProp, useNavigation, useRoute} from '@react-navigation/native'
 import {countGraphemes} from 'unicode-segmenter/grapheme'
 
-import {HITSLOP_10, MAX_DM_GRAPHEME_LENGTH} from '#/lib/constants'
+import {uploadBlob} from '#/lib/api/upload-blob'
+import {
+  HITSLOP_10,
+  IMAGE_SIZE_CONFIG_POSTS,
+  MAX_DM_GRAPHEME_LENGTH,
+} from '#/lib/constants'
 import {PressableScale} from '#/lib/custom-animations/PressableScale'
 import {useHaptics} from '#/lib/haptics'
 import {useNonReactiveCallback} from '#/lib/hooks/useNonReactiveCallback'
@@ -29,11 +35,14 @@ import {
   type NavigationProp,
 } from '#/lib/routes/types'
 import {isBskyChatInviteUrl, isBskyPostUrl} from '#/lib/strings/url-helpers'
+import {logger} from '#/logger'
 import {useEmail} from '#/state/email-verification'
+import {compressImage, createComposerImage} from '#/state/gallery'
 import {
   useMessageDraft,
   useSaveMessageDraft,
 } from '#/state/messages/message-drafts'
+import {usePdsClient} from '#/state/session'
 import {SelectGifBtn} from '#/view/com/composer/photos/SelectGifBtn'
 import {atoms as a, native, platform, tokens, useTheme, utils} from '#/alf'
 import {Button, ButtonIcon} from '#/components/Button'
@@ -44,15 +53,28 @@ import {GlassView} from '#/components/GlassView'
 import {EmojiArc_Stroke2_Corner0_Rounded as EmojiSmileIcon} from '#/components/icons/Emoji'
 import {Image_Stroke2_Corner2_Rounded as ImageIcon} from '#/components/icons/Image'
 import {PaperPlaneVertical_Filled_Stroke2_Corner1_Rounded as PaperPlaneIcon} from '#/components/icons/PaperPlane'
+import {TimesLarge_Stroke2_Corner0_Rounded as XIcon} from '#/components/icons/Times'
 import {Loader} from '#/components/Loader'
 import * as Toast from '#/components/Toast'
 import {IS_ANDROID, IS_IOS, IS_LIQUID_GLASS, IS_NATIVE, IS_WEB} from '#/env'
 import {type Gif} from '#/features/gifPicker/types'
-import {type chat} from '#/lexicons'
+import {type app, type chat} from '#/lexicons'
 import {getMessageComposerHorizontalPadding} from './messageComposerLayout'
-import {type MessageEmbedState} from './MessageInputEmbed'
+import {
+  type MessageEmbedState,
+  type MessageImagesAttachment,
+} from './MessageInputEmbed'
 
 const MIN_HEIGHT = 40
+const PHOTO_PREVIEW_SIZE = 80
+
+/** A picked photo, already compressed, waiting to be uploaded on send. */
+type PendingPhoto = {
+  path: string
+  width: number
+  height: number
+  mime: string
+}
 
 export function MessageComposer({
   textInputId,
@@ -67,6 +89,7 @@ export function MessageComposer({
     message: string,
     embed?: MessageEmbedState,
     replyTo?: $Typed<chat.bsky.convo.defs.MessageView>,
+    images?: MessageImagesAttachment,
   ) => void
   messageEmbed: MessageEmbedState | undefined
   setEmbed: (embedUrl: string | undefined) => void
@@ -77,7 +100,10 @@ export function MessageComposer({
   const {t: l} = useLingui()
   const haptics = useHaptics()
   const {needsEmailVerification} = useEmail()
-  const editable = !needsEmailVerification && !loading
+  const pdsClient = usePdsClient()
+  const [photo, setPhoto] = useState<PendingPhoto | undefined>(undefined)
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false)
+  const editable = !needsEmailVerification && !loading && !isUploadingPhoto
   const {getDraft, clearDraft} = useMessageDraft()
   const composerInternalApiRef = useComposerInternalApiRef()
   const {replyTo, clearReply} = useMessageReplies()
@@ -149,14 +175,15 @@ export function MessageComposer({
   })
 
   const submitDisabled =
-    !editable || (!messageEmbed && text.trim().length === 0)
+    !editable || (!messageEmbed && !photo && text.trim().length === 0)
 
   /*
    * Guards against a second `onSubmit` firing (a fast double-tap, or a
    * native double-dispatch of onPress) before React has re-rendered with
    * the cleared input. `submitDisabled`/`text` are state, so they lag a
    * frame behind the synchronous `.clear()` call below - a ref is needed
-   * to block re-entry within that window.
+   * to block re-entry within that window. It also stays set while a photo
+   * uploads.
    */
   const isSubmittingRef = useRef(false)
 
@@ -166,7 +193,7 @@ export function MessageComposer({
     replyTo: chat.bsky.convo.defs.MessageView | null,
   ) => {
     if (!editable) return
-    if (!embed && message.trim() === '') return
+    if (!embed && !photo && message.trim() === '') return
     if (isSubmittingRef.current) return
     const graphemeCount = countGraphemes(message)
     if (graphemeCount > MAX_DM_GRAPHEME_LENGTH) {
@@ -177,6 +204,76 @@ export function MessageComposer({
       return
     }
 
+    isSubmittingRef.current = true
+    if (photo) {
+      // A message carries one embed; an attached photo replaces any link card.
+      void submitWithPhoto(message, replyTo, photo)
+    } else {
+      finishSubmit(message, embed, replyTo, undefined)
+    }
+  }
+
+  /**
+   * Uploads the photo first so a failed upload keeps the text and photo in
+   * the composer for a retry, instead of sending a message without it.
+   */
+  const submitWithPhoto = async (
+    message: string,
+    replyTo: chat.bsky.convo.defs.MessageView | null,
+    pending: PendingPhoto,
+  ) => {
+    setIsUploadingPhoto(true)
+    let images: MessageImagesAttachment
+    try {
+      images = await uploadPhoto(pending)
+    } catch (error) {
+      logger.error('Failed to upload DM photo', {error})
+      Toast.show(l`Couldn't upload the photo. Please try again.`, {
+        type: 'error',
+      })
+      isSubmittingRef.current = false
+      return
+    } finally {
+      setIsUploadingPhoto(false)
+    }
+    setPhoto(undefined)
+    finishSubmit(message, undefined, replyTo, images)
+  }
+
+  const uploadPhoto = async (
+    pending: PendingPhoto,
+  ): Promise<MessageImagesAttachment> => {
+    const {blob} = await uploadBlob(pdsClient, pending.path, pending.mime)
+    const width = Math.round(pending.width)
+    const height = Math.round(pending.height)
+    const aspectRatio = width > 0 && height > 0 ? {width, height} : undefined
+    // The optimistic view shows the local file until the server copy loads.
+    const localUri = pending.path as app.bsky.embed.images.ViewImage['thumb']
+    return {
+      embed: {
+        $type: 'app.bsky.embed.images',
+        images: [{image: blob, alt: '', aspectRatio}],
+      },
+      view: {
+        $type: 'app.bsky.embed.images#view',
+        images: [
+          {
+            thumb: localUri,
+            fullsize: localUri,
+            alt: '',
+            aspectRatio,
+          },
+        ],
+      },
+    }
+  }
+
+  const finishSubmit = (
+    message: string,
+    embed: MessageEmbedState | undefined,
+    replyTo: chat.bsky.convo.defs.MessageView | null,
+    images: MessageImagesAttachment | undefined,
+  ) => {
     isSubmittingRef.current = true
     clearDraft()
     haptics.confirm()
@@ -200,27 +297,42 @@ export function MessageComposer({
               $type: 'chat.bsky.convo.defs#messageView',
             }
           : undefined,
+        images,
       )
     })
   }
 
   const isFlushingAutocorrectSuggestion = useRef(false)
   const onPressAttachPhoto = useCallback(async () => {
+    let picked: Awaited<ReturnType<typeof openPicker>>[number] | undefined
     try {
       const res = await openPicker({
         mediaTypes: ['images'],
         selectionLimit: 1,
       })
-      if (res?.[0]?.path) {
-        Toast.show(l`Photo attached`)
-        const photoUri = res[0].path
-        composerInternalApiRef.current?.insert(photoUri)
-        setText(prev => (prev ? `${prev} ${photoUri}` : photoUri))
-      }
-    } catch {
-      // ignore
+      picked = res?.[0]
+    } catch (error) {
+      logger.error('Failed to open DM photo picker', {error})
+      return
     }
-  }, [l, composerInternalApiRef])
+    if (!picked?.path) return
+
+    try {
+      const image = await createComposerImage(picked)
+      const compressed = await compressImage(image, IMAGE_SIZE_CONFIG_POSTS)
+      setPhoto({
+        path: compressed.path,
+        width: compressed.width,
+        height: compressed.height,
+        mime: compressed.mime,
+      })
+      // The photo is the message's embed, so drop any staged link card.
+      setEmbed(undefined)
+    } catch (error) {
+      logger.error('Failed to prepare DM photo', {error})
+      Toast.show(l`Couldn't attach the photo`, {type: 'error'})
+    }
+  }, [l, setEmbed])
 
   const onSelectGif = useCallback(
     (gif: Gif) => {
@@ -307,6 +419,13 @@ export function MessageComposer({
             tintColor={t.palette.contrast_50}
             fallbackStyle={[t.atoms.bg_contrast_50]}>
             {children}
+            {photo ? (
+              <PhotoPreview
+                photo={photo}
+                uploading={isUploadingPhoto}
+                onRemove={() => setPhoto(undefined)}
+              />
+            ) : null}
             <View style={[a.flex_1]}>
               {IS_WEB && !loading ? (
                 <EmojiPicker.Root
@@ -377,6 +496,8 @@ export function MessageComposer({
                 }}
                 onChange={handleChange}
                 onFacetCommitted={facet => {
+                  // An attached photo is the message's embed.
+                  if (photo) return
                   if (
                     facet.type === 'url' &&
                     (isBskyPostUrl(facet.value) ||
@@ -396,11 +517,71 @@ export function MessageComposer({
           <SubmitButton
             onPress={handleSubmit}
             disabled={submitDisabled}
-            loading={loading}
+            loading={loading || isUploadingPhoto}
           />
         </GlassContainer>
       </View>
     </ComposerContainer>
+  )
+}
+
+function PhotoPreview({
+  photo,
+  uploading,
+  onRemove,
+}: {
+  photo: PendingPhoto
+  uploading: boolean
+  onRemove: () => void
+}) {
+  const {t: l} = useLingui()
+  const t = useTheme()
+
+  return (
+    <View style={[a.flex_row, a.pt_sm, a.px_sm]}>
+      <View
+        style={[
+          a.rounded_md,
+          a.overflow_hidden,
+          t.atoms.bg_contrast_100,
+          {width: PHOTO_PREVIEW_SIZE, height: PHOTO_PREVIEW_SIZE},
+        ]}>
+        <Image
+          source={{uri: photo.path}}
+          style={[a.flex_1]}
+          contentFit="cover"
+          accessible
+          accessibilityIgnoresInvertColors
+          accessibilityLabel={l`Attached photo`}
+          accessibilityHint=""
+        />
+        {uploading ? (
+          <View
+            style={[
+              a.absolute,
+              a.inset_0,
+              a.align_center,
+              a.justify_center,
+              {backgroundColor: utils.alpha(t.palette.black, 0.4)},
+            ]}>
+            <Loader size="md" fill={t.palette.white} />
+          </View>
+        ) : (
+          <Button
+            label={l`Remove photo`}
+            accessibilityHint=""
+            size="tiny"
+            variant="solid"
+            color="secondary"
+            shape="round"
+            onPress={onRemove}
+            hitSlop={HITSLOP_10}
+            style={[a.absolute, {top: 4, right: 4}]}>
+            <ButtonIcon icon={XIcon} size="xs" />
+          </Button>
+        )}
+      </View>
+    </View>
   )
 }
 

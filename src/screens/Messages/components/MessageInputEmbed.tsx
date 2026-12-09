@@ -1,5 +1,6 @@
 import {useCallback, useEffect, useMemo, useState} from 'react'
 import {LayoutAnimation, View} from 'react-native'
+import {type $Typed} from '@atproto/lex'
 import {AtUri} from '@atproto/syntax'
 import {moderatePost} from '@bsky/sdk/moderation'
 import {RichText as RichTextAPI} from '@bsky/sdk/richtext'
@@ -52,6 +53,16 @@ export type MessageEmbedState =
       shareSource?: 'recentChat' | 'chatSearch'
     }
   | {type: 'invite'; code: string}
+
+/**
+ * An uploaded photo attachment. `embed` is what gets sent; `view` is the
+ * optimistic rendering shown while the message is pending, pointing at the
+ * local compressed file.
+ */
+export type MessageImagesAttachment = {
+  embed: $Typed<app.bsky.embed.images.Main>
+  view: $Typed<app.bsky.embed.images.View>
+}
 
 export function useMessageEmbed() {
   const route =
