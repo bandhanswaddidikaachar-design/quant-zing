@@ -109,4 +109,6 @@ export const router = new Router<AllNavigatableRoutes>({
   Terms: '/terms',
   Privacy: '/privacy',
   Help: '/help',
+  // Quant ID (QuantMail) sign-in redirect
+  QuantIdCallback: '/auth/quantid',
 })

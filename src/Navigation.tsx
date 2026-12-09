@@ -116,6 +116,7 @@ import {ProfileLabelerLikedByScreen} from '#/screens/Profile/ProfileLabelerLiked
 import {ProfileSearchScreen} from '#/screens/Profile/ProfileSearch'
 import {ProfileVerifiedFollowersScreen} from '#/screens/Profile/ProfileVerifiedFollowers'
 import {ProfileListScreen} from '#/screens/ProfileList'
+import {QuantIdCallbackScreen} from '#/screens/QuantIdCallback'
 import {ArticlesScreen} from '#/screens/QuantZing/ArticlesScreen'
 import {CreatorStudioScreen} from '#/screens/QuantZing/CreatorStudioScreen'
 import {DownloadScreen} from '#/screens/QuantZing/DownloadScreen'
@@ -196,6 +197,11 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
         name="NotFound"
         getComponent={() => NotFoundScreen}
         options={{title: title(msg`Not Found`)}}
+      />
+      <Stack.Screen
+        name="QuantIdCallback"
+        getComponent={() => QuantIdCallbackScreen}
+        options={{title: title('QuantMail')}}
       />
       <Stack.Screen
         name="Atmosphere"

@@ -1,6 +1,8 @@
+import {useState} from 'react'
 import {Trans, useLingui} from '@lingui/react/macro'
 import {type NativeStackScreenProps} from '@react-navigation/native-stack'
 
+import {linkQuantMailToAccount, QuantIdError} from '#/lib/quantid'
 import {type CommonNavigatorParams} from '#/lib/routes/types'
 import {useProfileQuery} from '#/state/queries/profile'
 import {useSession} from '#/state/session'
@@ -27,6 +29,7 @@ import {Phone_Stroke2_Corner0_Rounded as DevicesIcon} from '#/components/icons/P
 import {ShieldCheck_Stroke2_Corner0_Rounded as ShieldIcon} from '#/components/icons/Shield'
 import {Trash_Stroke2_Corner2_Rounded} from '#/components/icons/Trash'
 import * as Layout from '#/components/Layout'
+import * as Toast from '#/components/Toast'
 import {ChangeHandleDialog} from './components/ChangeHandleDialog'
 import {ChangePasswordDialog} from './components/ChangePasswordDialog'
 import {DeactivateAccountDialog} from './components/DeactivateAccountDialog'
@@ -46,6 +49,30 @@ export function AccountSettingsScreen({}: Props) {
   const exportCarControl = useDialogControl()
   const deactivateAccountControl = useDialogControl()
   const deleteAccountControl = useDialogControl()
+  const [isLinkingQuantMail, setIsLinkingQuantMail] = useState(false)
+
+  const onPressLinkQuantMail = async () => {
+    if (!currentAccount?.accessJwt || isLinkingQuantMail) return
+    setIsLinkingQuantMail(true)
+    try {
+      await linkQuantMailToAccount(currentAccount.accessJwt)
+      Toast.show('QuantMail linked to your QuantZing account.', {
+        type: 'success',
+      })
+    } catch (err) {
+      if (err instanceof QuantIdError && err.code === 'cancelled') {
+        return
+      }
+      Toast.show(
+        err instanceof QuantIdError
+          ? err.message
+          : 'Could not link QuantMail. Please try again.',
+        {type: 'error'},
+      )
+    } finally {
+      setIsLinkingQuantMail(false)
+    }
+  }
 
   return (
     <Layout.Screen>
@@ -139,6 +166,21 @@ export function AccountSettingsScreen({}: Props) {
             <SettingsList.Chevron />
           </SettingsList.PressableItem>
           <SettingsList.Divider />
+          <SettingsList.PressableItem
+            label={l`Link QuantMail`}
+            accessibilityHint={l`Sign in with QuantMail to link it to this account`}
+            disabled={isLinkingQuantMail}
+            onPress={() => void onPressLinkQuantMail()}>
+            <SettingsList.ItemIcon icon={EnvelopeIcon} />
+            <SettingsList.ItemText>
+              {isLinkingQuantMail ? (
+                <Trans>Connecting to QuantMail…</Trans>
+              ) : (
+                <Trans>Link QuantMail</Trans>
+              )}
+            </SettingsList.ItemText>
+            <SettingsList.Chevron />
+          </SettingsList.PressableItem>
           <SettingsList.PressableItem
             label={l`Password`}
             onPress={() => changePasswordControl.open()}>

@@ -27,6 +27,7 @@ import {
   type AtpSessionEvent,
   createSessionBundleAndLogin,
   createSessionBundleAndResume,
+  createSessionBundleFromSessionData,
   createSessionBundleFromStoredAccount,
   disposeBundle,
   type PublicSessionBundle,
@@ -71,6 +72,7 @@ BundleContext.displayName = 'SessionBundleContext'
 const ApiContext = createContext<SessionApiContext>({
   createAccount: async () => {},
   login: async () => {},
+  loginWithSessionData: async () => {},
   logoutCurrentAccount: () => {},
   logoutEveryAccount: () => {},
   resumeSession: async () => {},
@@ -330,6 +332,43 @@ export function Provider({children}: React.PropsWithChildren<{}>) {
       addSessionDebugLog({
         type: 'method:end',
         method: 'login',
+        account: redactAccount(account),
+      })
+    },
+    [ax, store, onSessionChange, cancelPendingTask],
+  )
+
+  const loginWithSessionData = useCallback<
+    SessionApiContext['loginWithSessionData']
+  >(
+    async (params, logContext) => {
+      addSessionDebugLog({
+        type: 'method:start',
+        method: 'loginWithSessionData',
+      })
+      const signal = cancelPendingTask()
+      const {bundle, account} = await createSessionBundleFromSessionData(
+        params,
+        onSessionChange,
+      )
+
+      if (signal.aborted) {
+        disposeBundle(bundle)
+        return
+      }
+      store.dispatch({
+        type: 'switched-to-account',
+        newBundle: bundle,
+        newAccount: account,
+      })
+      ax.metric(
+        'account:loggedIn',
+        {logContext, withPassword: false},
+        {session: utils.accountToSessionMetadata(account)},
+      )
+      addSessionDebugLog({
+        type: 'method:end',
+        method: 'loginWithSessionData',
         account: redactAccount(account),
       })
     },
@@ -662,6 +701,7 @@ export function Provider({children}: React.PropsWithChildren<{}>) {
     () => ({
       createAccount,
       login,
+      loginWithSessionData,
       logoutCurrentAccount,
       logoutEveryAccount,
       resumeSession,
@@ -672,6 +712,7 @@ export function Provider({children}: React.PropsWithChildren<{}>) {
     [
       createAccount,
       login,
+      loginWithSessionData,
       logoutCurrentAccount,
       logoutEveryAccount,
       resumeSession,

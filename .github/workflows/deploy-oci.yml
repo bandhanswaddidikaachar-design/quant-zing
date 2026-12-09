@@ -38,11 +38,8 @@ jobs:
       - name: Compile locales & run syntax/TypeScript checks
         run: |
           pnpm intl:compile
-          node --check ./scripts/quantzing-pds.mjs
-          node --check ./scripts/quantzing-store.mjs
-          node --check ./scripts/quantzing-quanty.mjs
+          for f in ./scripts/quantzing-*.mjs; do node --check "$f"; done
           node --check ./scripts/serve-quantzing.mjs
-          node --check ./scripts/quantzing-admin.mjs
           node --check ./deploy/quantzing-adapter.mjs
           node --check ./ops-portal/app.js
           bash -n ./deploy/backup-quantzing.sh
@@ -60,10 +57,7 @@ jobs:
             dist \
             ops-portal \
             scripts/serve-quantzing.mjs \
-            scripts/quantzing-pds.mjs \
-            scripts/quantzing-store.mjs \
-            scripts/quantzing-quanty.mjs \
-            scripts/quantzing-admin.mjs \
+            scripts/quantzing-*.mjs \
             deploy/quantzing-adapter.mjs \
             deploy/backup-quantzing.sh \
             deploy/monitor-quantzing.sh \

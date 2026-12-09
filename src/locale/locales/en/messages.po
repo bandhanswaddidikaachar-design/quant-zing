@@ -81,7 +81,7 @@ msgid "(message sent before you joined)"
 msgstr "(message sent before you joined)"
 
 #: src/screens/Settings/AccountInformation.tsx:74
-#: src/screens/Settings/AccountSettings.tsx:93
+#: src/screens/Settings/AccountSettings.tsx:120
 msgid "(no email)"
 msgstr "(no email)"
 
@@ -1260,7 +1260,7 @@ msgstr "⚠Invalid Handle"
 msgid "24 hours"
 msgstr "24 hours"
 
-#: src/screens/Login/LoginForm.tsx:318
+#: src/screens/Login/LoginForm.tsx:387
 msgid "2FA Confirmation"
 msgstr "2FA Confirmation"
 
@@ -1420,7 +1420,7 @@ msgstr "Accessibility Settings"
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:22
 #: src/screens/ModerationInbox/components/hooks/useSubjectPreviewProfile.ts:23
 #: src/screens/ModerationInbox/components/ReportSubjectPreview/AccountSubjectPreview.tsx:74
-#: src/screens/Settings/AccountSettings.tsx:56
+#: src/screens/Settings/AccountSettings.tsx:83
 #: src/screens/Settings/Settings.tsx:186
 #: src/screens/Settings/Settings.tsx:189
 msgid "Account"
@@ -1453,8 +1453,8 @@ msgstr "Account has been suspended"
 
 #: src/Navigation.tsx:486
 #: src/screens/Settings/AccountInformation.tsx:53
-#: src/screens/Settings/AccountSettings.tsx:65
-#: src/screens/Settings/AccountSettings.tsx:68
+#: src/screens/Settings/AccountSettings.tsx:92
+#: src/screens/Settings/AccountSettings.tsx:95
 msgid "Account information"
 msgstr "Account information"
 
@@ -2576,8 +2576,8 @@ msgstr "Automated account"
 msgid "Automatic"
 msgstr "Automatic"
 
-#: src/screens/Settings/AccountSettings.tsx:174
-#: src/screens/Settings/AccountSettings.tsx:177
+#: src/screens/Settings/AccountSettings.tsx:216
+#: src/screens/Settings/AccountSettings.tsx:219
 msgid "Automation label"
 msgstr "Automation label"
 
@@ -2614,8 +2614,8 @@ msgstr "Awaiting review"
 #: src/screens/Login/ChooseAccountForm.tsx:99
 #: src/screens/Login/ForgotPasswordForm.tsx:112
 #: src/screens/Login/ForgotPasswordForm.tsx:117
-#: src/screens/Login/LoginForm.tsx:358
-#: src/screens/Login/LoginForm.tsx:371
+#: src/screens/Login/LoginForm.tsx:427
+#: src/screens/Login/LoginForm.tsx:440
 #: src/screens/Login/SetNewPasswordForm.tsx:136
 #: src/screens/Login/SetNewPasswordForm.tsx:142
 #: src/screens/Messages/components/ChatDisabled.tsx:161
@@ -2754,7 +2754,7 @@ msgstr "Birth date"
 msgid "Birthdate"
 msgstr "Birthdate"
 
-#: src/screens/Settings/AccountSettings.tsx:164
+#: src/screens/Settings/AccountSettings.tsx:206
 msgid "Birthday"
 msgstr "Birthday"
 
@@ -3793,12 +3793,16 @@ msgstr "Confirm your password"
 msgid "Confirmation code"
 msgstr "Confirmation code"
 
+#: src/screens/Settings/AccountSettings.tsx:177
+msgid "Connecting to QuantMail…"
+msgstr "Connecting to QuantMail…"
+
 #: src/screens/Login/ForgotPasswordForm.tsx:125
 msgid "Connecting to service..."
 msgstr "Connecting to service..."
 
 #: src/screens/Login/ForgotPasswordForm.tsx:131
-#: src/screens/Login/LoginForm.tsx:398
+#: src/screens/Login/LoginForm.tsx:467
 msgid "Connecting…"
 msgstr "Connecting…"
 
@@ -4339,8 +4343,8 @@ msgstr "Create a Starter Pack for me"
 
 #: src/components/WelcomeModal.tsx:157
 #: src/components/WelcomeModal.tsx:169
-#: src/screens/Login/LoginForm.tsx:433
-#: src/screens/Login/LoginForm.tsx:437
+#: src/screens/Login/LoginForm.tsx:502
+#: src/screens/Login/LoginForm.tsx:506
 #: src/screens/Messages/JoinRequest.tsx:314
 #: src/screens/Signup/StepHandle/index.tsx:303
 #: src/view/com/auth/NativeSplashScreen.tsx:115
@@ -4483,8 +4487,8 @@ msgstr "Current version of Zing"
 msgid "Custom"
 msgstr "Custom"
 
-#: src/screens/Login/LoginForm.tsx:296
-#: src/screens/Login/LoginForm.tsx:300
+#: src/screens/Login/LoginForm.tsx:365
+#: src/screens/Login/LoginForm.tsx:369
 #: src/screens/Signup/StepInfo/index.tsx:366
 #: src/screens/Signup/StepInfo/index.tsx:370
 msgid "Custom PDS URL"
@@ -4534,8 +4538,8 @@ msgstr "Dawn"
 msgid "Day"
 msgstr "Day"
 
-#: src/screens/Settings/AccountSettings.tsx:196
-#: src/screens/Settings/AccountSettings.tsx:201
+#: src/screens/Settings/AccountSettings.tsx:238
+#: src/screens/Settings/AccountSettings.tsx:243
 #: src/screens/Settings/components/DeactivateAccountDialog.tsx:73
 msgid "Deactivate account"
 msgstr "Deactivate account"
@@ -4570,8 +4574,8 @@ msgstr "Default icons"
 msgid "Delete"
 msgstr "Delete"
 
-#: src/screens/Settings/AccountSettings.tsx:206
-#: src/screens/Settings/AccountSettings.tsx:211
+#: src/screens/Settings/AccountSettings.tsx:248
+#: src/screens/Settings/AccountSettings.tsx:253
 msgid "Delete account"
 msgstr "Delete account"
 
@@ -4939,7 +4943,7 @@ msgstr "Domain verified!"
 msgid "Don't have a code or need a new one? <0>Click here.</0>"
 msgstr "Don't have a code or need a new one? <0>Click here.</0>"
 
-#: src/screens/Login/LoginForm.tsx:431
+#: src/screens/Login/LoginForm.tsx:500
 msgid "Don't have an account?"
 msgstr "Don't have an account?"
 
@@ -5123,7 +5127,7 @@ msgid "Eating disorders"
 msgstr "Eating disorders"
 
 #: src/screens/Messages/components/EditTextButton.tsx:52
-#: src/screens/Settings/AccountSettings.tsx:167
+#: src/screens/Settings/AccountSettings.tsx:209
 #: src/screens/Settings/NotificationSettings/ActivityNotificationSettings.tsx:250
 #: src/screens/StarterPack/StarterPackScreen.tsx:621
 #: src/screens/StarterPack/Wizard/index.tsx:330
@@ -5280,7 +5284,7 @@ msgstr "Either the creator of this list has blocked you or you have blocked the 
 #. Share target that opens the email app
 #: src/components/ShareDialog/SharePlatformIcon.tsx:183
 #: src/screens/Settings/AccountInformation.tsx:73
-#: src/screens/Settings/AccountSettings.tsx:88
+#: src/screens/Settings/AccountSettings.tsx:115
 #: src/screens/Signup/StepInfo/index.tsx:268
 msgid "Email"
 msgstr "Email"
@@ -5465,7 +5469,7 @@ msgstr "Enter a word or tag"
 msgid "Enter code"
 msgstr "Enter code"
 
-#: src/screens/Login/LoginForm.tsx:301
+#: src/screens/Login/LoginForm.tsx:370
 #: src/screens/Signup/StepInfo/index.tsx:371
 msgid "Enter custom PDS URL"
 msgstr "Enter custom PDS URL"
@@ -5478,7 +5482,7 @@ msgstr "Enter fullscreen"
 msgid "Enter the 6-digit code sent to {prettyNumber}"
 msgstr "Enter the 6-digit code sent to {prettyNumber}"
 
-#: src/screens/Login/LoginForm.tsx:334
+#: src/screens/Login/LoginForm.tsx:403
 msgid "Enter the code from your email or authenticator app"
 msgstr "Enter the code from your email or authenticator app"
 
@@ -5490,7 +5494,7 @@ msgstr "Enter the domain you want to use"
 msgid "Enter the email you used to create your account. We'll send you a \"reset code\" so you can set a new password."
 msgstr "Enter the email you used to create your account. We'll send you a \"reset code\" so you can set a new password."
 
-#: src/screens/Login/LoginForm.tsx:337
+#: src/screens/Login/LoginForm.tsx:406
 msgid "Enter the sign in code from your email or authenticator app."
 msgstr "Enter the sign in code from your email or authenticator app."
 
@@ -5512,7 +5516,7 @@ msgstr "Enter your invite code"
 msgid "Enter your name"
 msgstr "Enter your name"
 
-#: src/screens/Login/LoginForm.tsx:249
+#: src/screens/Login/LoginForm.tsx:318
 #: src/screens/Settings/components/DeleteAccountDialog.tsx:297
 msgid "Enter your password"
 msgstr "Enter your password"
@@ -5718,8 +5722,8 @@ msgstr "Explore the app"
 msgid "Export my chat data"
 msgstr "Export my chat data"
 
-#: src/screens/Settings/AccountSettings.tsx:187
-#: src/screens/Settings/AccountSettings.tsx:191
+#: src/screens/Settings/AccountSettings.tsx:229
+#: src/screens/Settings/AccountSettings.tsx:233
 msgid "Export my data"
 msgstr "Export my data"
 
@@ -6634,8 +6638,8 @@ msgstr "Forever"
 msgid "Forget the noise"
 msgstr "Forget the noise"
 
-#: src/screens/Login/LoginForm.tsx:267
-#: src/screens/Login/LoginForm.tsx:274
+#: src/screens/Login/LoginForm.tsx:336
+#: src/screens/Login/LoginForm.tsx:343
 msgid "Forgot password?"
 msgstr "Forgot password?"
 
@@ -7071,8 +7075,8 @@ msgstr "Hacking or system attacks"
 msgid "Half way there!"
 msgstr "Half way there!"
 
-#: src/screens/Settings/AccountSettings.tsx:152
-#: src/screens/Settings/AccountSettings.tsx:157
+#: src/screens/Settings/AccountSettings.tsx:194
+#: src/screens/Settings/AccountSettings.tsx:199
 msgid "Handle"
 msgstr "Handle"
 
@@ -7651,7 +7655,7 @@ msgstr "Include video timestamp ({videoTimestamp})"
 msgid "Incorrect password."
 msgstr "Incorrect password."
 
-#: src/screens/Login/LoginForm.tsx:132
+#: src/screens/Login/LoginForm.tsx:135
 msgid "Incorrect username or password"
 msgstr "Incorrect username or password"
 
@@ -7700,7 +7704,7 @@ msgstr "Introducing finding friends via contacts"
 msgid "Introducing group chats"
 msgstr "Introducing group chats"
 
-#: src/screens/Login/LoginForm.tsx:123
+#: src/screens/Login/LoginForm.tsx:126
 #: src/screens/Settings/components/DisableEmail2FADialog.tsx:80
 msgid "Invalid 2FA confirmation code."
 msgstr "Invalid 2FA confirmation code."
@@ -8285,6 +8289,11 @@ msgstr "Link copied to clipboard"
 #: src/features/profileLinks/components/LinkPreviewSheet.tsx:68
 msgid "Link details"
 msgstr "Link details"
+
+#: src/screens/Settings/AccountSettings.tsx:170
+#: src/screens/Settings/AccountSettings.tsx:179
+msgid "Link QuantMail"
+msgstr "Link QuantMail"
 
 #: src/screens/Notifications/components/NotificationItem/Item/aggregate.tsx:69
 msgid "Link to {domain}"
@@ -9894,7 +9903,7 @@ msgid "Number should be a mobile number"
 msgstr "Number should be a mobile number"
 
 #: src/lib/moderation/useLabelBehaviorDescription.ts:14
-#: src/screens/Settings/AccountSettings.tsx:181
+#: src/screens/Settings/AccountSettings.tsx:223
 #: src/screens/Settings/NotificationSettings/components/SettingPreview.tsx:34
 msgid "Off"
 msgstr "Off"
@@ -9931,7 +9940,7 @@ msgstr "Okay"
 msgid "Oldest replies first"
 msgstr "Oldest replies first"
 
-#: src/screens/Settings/AccountSettings.tsx:181
+#: src/screens/Settings/AccountSettings.tsx:223
 msgid "On"
 msgstr "On"
 
@@ -10309,7 +10318,7 @@ msgstr "Opens camera on device"
 msgid "Opens captions and alt text dialog"
 msgstr "Opens captions and alt text dialog"
 
-#: src/screens/Settings/AccountSettings.tsx:153
+#: src/screens/Settings/AccountSettings.tsx:195
 msgid "Opens change handle dialog"
 msgstr "Opens change handle dialog"
 
@@ -10533,10 +10542,10 @@ msgstr "Page not found"
 msgid "Party GIFs"
 msgstr "Party GIFs"
 
-#: src/screens/Login/LoginForm.tsx:229
-#: src/screens/Login/LoginForm.tsx:235
-#: src/screens/Settings/AccountSettings.tsx:143
-#: src/screens/Settings/AccountSettings.tsx:147
+#: src/screens/Login/LoginForm.tsx:298
+#: src/screens/Login/LoginForm.tsx:304
+#: src/screens/Settings/AccountSettings.tsx:185
+#: src/screens/Settings/AccountSettings.tsx:189
 #: src/screens/Settings/components/DeleteAccountDialog.tsx:292
 #: src/screens/Settings/Sessions.tsx:328
 #: src/screens/Settings/Sessions.tsx:329
@@ -10870,7 +10879,7 @@ msgstr "Please enter your invite code."
 msgid "Please enter your new email address."
 msgstr "Please enter your new email address."
 
-#: src/screens/Login/LoginForm.tsx:166
+#: src/screens/Login/LoginForm.tsx:169
 msgid "Please enter your password"
 msgstr "Please enter your password"
 
@@ -12361,7 +12370,7 @@ msgstr "Reset onboarding state"
 msgid "Reset password"
 msgstr "Reset password"
 
-#: src/screens/Login/LoginForm.tsx:268
+#: src/screens/Login/LoginForm.tsx:337
 msgid "Reset your password by sending a code to your email"
 msgstr "Reset your password by sending a code to your email"
 
@@ -12387,7 +12396,7 @@ msgstr "Restored Zing"
 msgid "Resync contacts"
 msgstr "Resync contacts"
 
-#: src/screens/Login/LoginForm.tsx:379
+#: src/screens/Login/LoginForm.tsx:448
 msgid "Retries signing in"
 msgstr "Retries signing in"
 
@@ -12406,8 +12415,8 @@ msgstr "Retries the last action, which errored out"
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoFallback.tsx:56
 #: src/components/Post/Embed/VideoEmbed/VideoEmbedInner/VideoFallback.tsx:59
 #: src/components/StarterPack/ProfileStarterPacks.tsx:371
-#: src/screens/Login/LoginForm.tsx:378
-#: src/screens/Login/LoginForm.tsx:385
+#: src/screens/Login/LoginForm.tsx:447
+#: src/screens/Login/LoginForm.tsx:454
 #: src/screens/Messages/ChatList.tsx:458
 #: src/screens/Messages/components/MessageListError.tsx:24
 #: src/screens/Messages/Inbox.tsx:211
@@ -13129,8 +13138,8 @@ msgid "Session logged out"
 msgstr "Session logged out"
 
 #: src/Navigation.tsx:494
-#: src/screens/Settings/AccountSettings.tsx:73
-#: src/screens/Settings/AccountSettings.tsx:76
+#: src/screens/Settings/AccountSettings.tsx:100
+#: src/screens/Settings/AccountSettings.tsx:103
 #: src/screens/Settings/PrivacyAndSecuritySettings.tsx:88
 #: src/screens/Settings/PrivacyAndSecuritySettings.tsx:91
 #: src/screens/Settings/Sessions.tsx:62
@@ -13564,8 +13573,8 @@ msgstr "Shows the content"
 #: src/components/dialogs/Signin.tsx:100
 #: src/components/WelcomeModal.tsx:202
 #: src/components/WelcomeModal.tsx:213
-#: src/screens/Login/LoginForm.tsx:404
-#: src/screens/Login/LoginForm.tsx:417
+#: src/screens/Login/LoginForm.tsx:473
+#: src/screens/Login/LoginForm.tsx:486
 #: src/screens/Messages/JoinRequest.tsx:294
 #: src/screens/Messages/JoinRequest.tsx:300
 #: src/view/com/auth/NativeSplashScreen.tsx:183
@@ -13619,6 +13628,10 @@ msgstr "Sign in to request access to this group chat."
 #: src/components/PostControls/PostMenu/PostMenuItems.tsx:587
 msgid "Sign in to view post"
 msgstr "Sign in to view Zing"
+
+#: src/screens/Settings/AccountSettings.tsx:171
+msgid "Sign in with QuantMail to link it to this account"
+msgstr "Sign in with QuantMail to link it to this account"
 
 #: src/screens/Settings/Sessions.tsx:262
 msgid "Sign in with your account password to log out of other sessions."
@@ -15916,8 +15929,8 @@ msgstr "Update {0} in Lists"
 
 #: src/components/dialogs/EmailDialog/screens/Update.tsx:293
 #: src/components/dialogs/EmailDialog/screens/Update.tsx:304
-#: src/screens/Settings/AccountSettings.tsx:129
-#: src/screens/Settings/AccountSettings.tsx:137
+#: src/screens/Settings/AccountSettings.tsx:156
+#: src/screens/Settings/AccountSettings.tsx:164
 msgid "Update email"
 msgstr "Update email"
 
@@ -16241,8 +16254,8 @@ msgid "Verify your age"
 msgstr "Verify your age"
 
 #: src/components/dialogs/EmailDialog/screens/Verify.tsx:221
-#: src/screens/Settings/AccountSettings.tsx:103
-#: src/screens/Settings/AccountSettings.tsx:123
+#: src/screens/Settings/AccountSettings.tsx:130
+#: src/screens/Settings/AccountSettings.tsx:150
 msgid "Verify your email"
 msgstr "Verify your email"
 

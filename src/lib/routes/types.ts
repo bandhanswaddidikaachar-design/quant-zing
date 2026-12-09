@@ -31,6 +31,7 @@ export type ModerationInboxTab = 'reports' | 'account'
 
 export type CommonNavigatorParams = {
   NotFound: undefined
+  QuantIdCallback: undefined
   Atmosphere: undefined
   AtmosphereActivityList: {uris: string}
   Lists: undefined

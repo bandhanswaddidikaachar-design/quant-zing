@@ -3,8 +3,9 @@ import {Keyboard, Pressable, type TextInput, View} from 'react-native'
 import {LexAuthFactorError} from '@atproto/lex-password-session'
 import {Trans, useLingui} from '@lingui/react/macro'
 
-import {HITSLOP_10} from '#/lib/constants'
+import {DEFAULT_SERVICE, HITSLOP_10} from '#/lib/constants'
 import {useRequestNotificationsPermission} from '#/lib/notifications/notifications'
+import {QuantIdError, signInWithQuantMail} from '#/lib/quantid'
 import {cleanError, isNetworkError} from '#/lib/strings/errors'
 import {createFullHandle} from '#/lib/strings/handles'
 import {checkAndFormatResetCode} from '#/lib/strings/password'
@@ -22,6 +23,7 @@ import {At_Stroke2_Corner0_Rounded as AtIcon} from '#/components/icons/At'
 import {Envelope_Stroke2_Corner0_Rounded as EmailIcon} from '#/components/icons/Envelope'
 import {createStaticClick, InlineLinkText} from '#/components/Link'
 import {Loader} from '#/components/Loader'
+import {QuantMailButton, QuantMailDivider} from '#/components/quantid/QuantMailButton'
 import {Text} from '#/components/Typography'
 import {IS_IOS, IS_WEB} from '#/env'
 import {type com} from '#/lexicons'
@@ -64,6 +66,7 @@ export const LoginForm = ({
   const ctaText = isLight ? '#FFFFFF' : '#0F1419'
   const linkColor = isLight ? t.palette.primary_700 : t.palette.primary_500
   const [isProcessing, setIsProcessing] = useState(false)
+  const [isQuantMailProcessing, setIsQuantMailProcessing] = useState(false)
   const [errorField, setErrorField] = useState<
     'none' | 'identifier' | 'password' | '2fa'
   >('none')
@@ -76,7 +79,7 @@ export const LoginForm = ({
   const passwordRef = useRef<React.ComponentRef<typeof TextInput>>(null)
   const hasFocusedOnce = useRef(false)
   const {t: l} = useLingui()
-  const {login} = useSessionApi()
+  const {login, loginWithSessionData} = useSessionApi()
   const requestNotificationsPermission = useRequestNotificationsPermission()
   const {setShowLoggedOut, clearRequestedAccount} = useLoggedOutViewControls()
   const setHasCheckedForStarterPack = useSetHasCheckedForStarterPack()
@@ -184,6 +187,63 @@ export const LoginForm = ({
     await attemptLogin(serviceUrl, fullIdent)
   }
 
+  const onPressQuantMail = async () => {
+    if (isProcessing || isQuantMailProcessing) return
+    Keyboard.dismiss()
+    setError('')
+    setErrorField('none')
+    setIsQuantMailProcessing(true)
+
+    try {
+      const session = await signInWithQuantMail()
+      await loginWithSessionData(
+        {
+          service: DEFAULT_SERVICE,
+          did: session.did,
+          handle: session.handle,
+          accessJwt: session.accessJwt,
+          refreshJwt: session.refreshJwt,
+          email: session.email,
+          emailConfirmed: session.emailConfirmed,
+          emailAuthFactor: session.emailAuthFactor,
+        },
+        'LoginForm',
+      )
+      onAttemptSuccess()
+      clearRequestedAccount()
+      setShowLoggedOut(false)
+      setHasCheckedForStarterPack(true)
+      void requestNotificationsPermission('Login')
+    } catch (err) {
+      // A user-initiated cancel is not a failure; leave the form untouched.
+      if (err instanceof QuantIdError && err.code === 'cancelled') {
+        return
+      }
+      onAttemptFailed()
+      if (err instanceof QuantIdError) {
+        if (err.code === 'network') {
+          setError(
+            'Unable to reach QuantMail. Please check your connection and try again.',
+          )
+        } else {
+          setError(err.message || 'QuantMail sign-in failed. Please try again.')
+        }
+        logger.warn('QuantMail sign-in failed', {
+          code: err.code,
+          detail: err.detail,
+        })
+      } else if (isNetworkError(err)) {
+        setError(
+          'Unable to reach QuantZing servers. Please check your connection and try again.',
+        )
+      } else {
+        setError(cleanError(err))
+      }
+    } finally {
+      setIsQuantMailProcessing(false)
+    }
+  }
+
   return (
     <FormContainer testID="loginForm" titleText="Sign in to QuantZing">
       {gtMobile && (
@@ -193,6 +253,15 @@ export const LoginForm = ({
           </Text>
         </View>
       )}
+
+      <View>
+        <QuantMailButton
+          onPress={() => void onPressQuantMail()}
+          loading={isQuantMailProcessing}
+          disabled={isProcessing}
+        />
+      </View>
+      <QuantMailDivider />
 
       <View>
         <TextField.LabelText>Handle or email</TextField.LabelText>
