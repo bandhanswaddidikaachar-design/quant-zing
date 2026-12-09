@@ -1135,24 +1135,27 @@ function storeLocalBlob(storeOrDb, did, buffer, mimeType) {
     const targetPath = store.ensureBlobWritePath(cid)
     fs.writeFileSync(targetPath, buffer)
   }
-  store.putBlobMeta({
+  // Identical bytes always map to the same CID. The first upload keeps the
+  // blob row (owner, mime type); later uploaders only gain an ownership entry.
+  const stored = store.registerBlobUpload({
     cid,
     did,
     mimeType,
     size: buffer.length,
   })
+  const storedMimeType = stored?.mimeType || mimeType
   if (storeOrDb && storeOrDb._isCompatView && storeOrDb.blobs) {
     storeOrDb.blobs[cid] = {
       cid,
-      did,
-      mimeType,
+      did: stored?.did || did,
+      mimeType: storedMimeType,
       size: buffer.length,
     }
   }
   return {
     $type: 'blob',
     ref: {$link: cid},
-    mimeType,
+    mimeType: storedMimeType,
     size: buffer.length,
   }
 }
@@ -1436,7 +1439,7 @@ async function optimizeVideoBlobIfPossible(
         const existingMeta = store.getBlobMeta(cid)
         store.putBlobMeta({
           cid,
-          did: ownerDid || existingMeta?.did || QUANTZING_OFFICIAL_DID,
+          did: existingMeta?.did || ownerDid || QUANTZING_OFFICIAL_DID,
           mimeType: finalMimeType,
           size: finalSize,
         })

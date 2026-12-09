@@ -58,9 +58,15 @@ function validateImagesEmbed(store, embed, senderDid) {
     const cid = blobRefCid(item.image)
     if (!cid) throw new DmEmbedError('Image blob reference is missing')
     const meta = store.getBlobMeta(cid)
-    if (!meta) throw new DmEmbedError('Image blob not found')
-    if (meta.did !== senderDid) {
-      throw new DmEmbedError('Image blob was not uploaded by the sender')
+    // One message for "missing" and "not yours" so the error is not an oracle
+    // for which CIDs exist.
+    const owned =
+      meta &&
+      (typeof store.isBlobOwner === 'function'
+        ? store.isBlobOwner(cid, senderDid)
+        : meta.did === senderDid)
+    if (!owned) {
+      throw new DmEmbedError('Image blob not found or not uploaded by the sender')
     }
     if (!DM_IMAGE_MIME_TYPES.has(String(meta.mimeType || '').toLowerCase())) {
       throw new DmEmbedError('Unsupported image type')

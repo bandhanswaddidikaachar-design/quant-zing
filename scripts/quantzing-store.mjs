@@ -310,6 +310,15 @@ CREATE TABLE IF NOT EXISTS blobs (
   created_at TEXT NOT NULL
 );
 
+-- Every account that has uploaded the bytes behind a CID. blobs.did keeps the
+-- first owner; a later upload of identical bytes only adds a row here.
+CREATE TABLE IF NOT EXISTS blob_owners (
+  cid TEXT NOT NULL,
+  did TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (cid, did)
+);
+
 CREATE TABLE IF NOT EXISTS bookmarks (
   did TEXT NOT NULL,
   uri TEXT NOT NULL,
@@ -1024,6 +1033,16 @@ export class QuantZingStore {
         INSERT OR REPLACE INTO blobs(cid, did, mime_type, size, created_at)
         VALUES (?, ?, ?, ?, ?)
       `),
+      insertBlobIfMissing: db.prepare(`
+        INSERT OR IGNORE INTO blobs(cid, did, mime_type, size, created_at)
+        VALUES (?, ?, ?, ?, ?)
+      `),
+      addBlobOwner: db.prepare(
+        'INSERT OR IGNORE INTO blob_owners(cid, did, created_at) VALUES (?, ?, ?)',
+      ),
+      hasBlobOwner: db.prepare(
+        'SELECT 1 AS ok FROM blob_owners WHERE cid = ? AND did = ? LIMIT 1',
+      ),
       isRevoked: db.prepare(
         'SELECT expires_at FROM revoked_tokens WHERE jti = ? LIMIT 1',
       ),
@@ -1216,6 +1235,32 @@ export class QuantZingStore {
       Number(size || 0),
       createdAt,
     )
+    if (did) this._stmts.addBlobOwner.run(String(cid), String(did), createdAt)
+  }
+
+  // Records an upload of the bytes behind `cid`. The first upload creates the
+  // blob row (owner, mime type, size); later uploads of identical bytes by any
+  // account never change that row, they only add an ownership entry.
+  // Returns the stored blob meta.
+  registerBlobUpload({cid, did, mimeType, size, createdAt = new Date().toISOString()}) {
+    this._stmts.insertBlobIfMissing.run(
+      String(cid),
+      String(did || ''),
+      String(mimeType || 'application/octet-stream'),
+      Number(size || 0),
+      createdAt,
+    )
+    if (did) this._stmts.addBlobOwner.run(String(cid), String(did), createdAt)
+    return this.getBlobMeta(cid)
+  }
+
+  // True when `did` is the first owner of the blob or has uploaded the same bytes.
+  isBlobOwner(cid, did) {
+    if (!cid || !did) return false
+    const meta = this.getBlobMeta(cid)
+    if (!meta) return false
+    if (meta.did === did) return true
+    return Boolean(this._stmts.hasBlobOwner.get(String(cid), String(did)))
   }
 
   // -------------------------------------------------------------------------

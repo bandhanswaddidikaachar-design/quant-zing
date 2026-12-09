@@ -89,6 +89,23 @@ async function call({method = 'GET', url, token, body}) {
   return res
 }
 
+async function uploadRaw({token, bytes, contentType}) {
+  const stream = Readable.from([bytes])
+  stream.method = 'POST'
+  stream.url = '/xrpc/com.atproto.repo.uploadBlob'
+  stream.headers = {
+    host: 'quantzing.com',
+    'content-type': contentType,
+    'x-forwarded-for': '203.0.113.9',
+    authorization: `Bearer ${token}`,
+  }
+  stream.socket = {remoteAddress: '203.0.113.9'}
+  const res = createMockRes()
+  const handled = await handleQuantZingPds(stream, res)
+  assert.equal(handled, true, 'handler must handle uploadBlob')
+  return res
+}
+
 function makeAccount(store, {did, handle, password}) {
   const salt = crypto.randomBytes(16).toString('hex')
   const hash = crypto.scryptSync(password, salt, 64).toString('hex')
@@ -133,6 +150,7 @@ const carol = makeAccount(store, {
 
 const aliceToken = await login('dmalice.quantzing.com', PW)
 const carolToken = await login('dmcarol.quantzing.com', PW)
+const bobToken = await login('dmbob.quantzing.com', PW)
 
 const convo = store.createConvo({
   id: 'dmembedconvo1',
@@ -302,6 +320,40 @@ await runTest('sendMessageBatch validates every item before sending', async () =
   })
   assert.equal(ok.statusCode, 200, JSON.stringify(ok.body))
   assert.equal(ok.body.items.length, 1)
+})
+
+await runTest('re-uploading identical bytes keeps the first owner and mime type', async () => {
+  const bytes = crypto.randomBytes(512)
+  const first = await uploadRaw({token: aliceToken, bytes, contentType: 'image/jpeg'})
+  assert.equal(first.statusCode, 200, JSON.stringify(first.body))
+  const cid = first.body.blob.ref.$link
+  const second = await uploadRaw({token: bobToken, bytes, contentType: 'image/png'})
+  assert.equal(second.statusCode, 200, JSON.stringify(second.body))
+  assert.equal(second.body.blob.ref.$link, cid)
+  assert.equal(second.body.blob.mimeType, 'image/jpeg', 'stored mime must not change')
+  const meta = store.getBlobMeta(cid)
+  assert.equal(meta.did, alice.did, 'first owner must be kept')
+  assert.equal(meta.mimeType, 'image/jpeg')
+  const aliceSend = await send(aliceToken, {text: '', embed: imagesEmbed(cid)})
+  assert.equal(aliceSend.statusCode, 200, JSON.stringify(aliceSend.body))
+  const bobSend = await send(bobToken, {text: '', embed: imagesEmbed(cid)})
+  assert.equal(bobSend.statusCode, 200, 'second uploader also owns the bytes')
+  const carolSend = await send(carolToken, {text: '', embed: imagesEmbed(cid)})
+  assert.notEqual(carolSend.statusCode, 200, 'non-uploader must still be rejected')
+})
+
+await runTest('svg blob (non-allowed mime) is rejected as an image embed', async () => {
+  const svg = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"><!-- ${crypto
+      .randomBytes(8)
+      .toString('hex')} --><rect width="4" height="4"/></svg>`,
+  )
+  const up = await uploadRaw({token: aliceToken, bytes: svg, contentType: 'image/svg+xml'})
+  assert.equal(up.statusCode, 200, JSON.stringify(up.body))
+  const cid = up.body.blob.ref.$link
+  const res = await send(aliceToken, {text: 'x', embed: imagesEmbed(cid, {})})
+  assert.equal(res.statusCode, 400)
+  assert.equal(res.body.error, 'InvalidRequest')
 })
 
 closeAllStores()
