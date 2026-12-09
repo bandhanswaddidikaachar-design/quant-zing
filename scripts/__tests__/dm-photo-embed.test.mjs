@@ -151,6 +151,13 @@ store.putBlobMeta({
   mimeType: 'application/pdf',
   size: 1234,
 })
+const ALICE_BIG_CID = 'bafkreidmembedalicebig00000000000000000000000000000001'
+store.putBlobMeta({
+  cid: ALICE_BIG_CID,
+  did: alice.did,
+  mimeType: 'image/jpeg',
+  size: 2000001,
+})
 
 function blobRef(cid, mimeType = 'image/jpeg') {
   return {$type: 'blob', ref: {$link: cid}, mimeType, size: 1234}
@@ -200,6 +207,12 @@ await runTest('unknown blob CID is rejected', async () => {
 
 await runTest("another user's blob is rejected", async () => {
   const res = await send(aliceToken, {text: 'hi', embed: imagesEmbed(BOB_CID)})
+  assert.equal(res.statusCode, 400)
+  assert.equal(res.body.error, 'InvalidRequest')
+})
+
+await runTest('image blob over the size cap is rejected', async () => {
+  const res = await send(aliceToken, {text: 'x', embed: imagesEmbed(ALICE_BIG_CID)})
   assert.equal(res.statusCode, 400)
   assert.equal(res.body.error, 'InvalidRequest')
 })

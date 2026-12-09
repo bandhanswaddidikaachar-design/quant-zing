@@ -14,6 +14,9 @@ export const DM_IMAGE_MIME_TYPES = new Set([
 ])
 export const DM_MAX_IMAGES = 4
 export const DM_MAX_ALT_LENGTH = 1000
+// Same cap as the app.bsky.embed.images lexicon (maxSize) and the client's
+// post image compression target.
+export const DM_MAX_IMAGE_BYTES = 2000000
 
 export class DmEmbedError extends Error {
   constructor(message) {
@@ -61,6 +64,9 @@ function validateImagesEmbed(store, embed, senderDid) {
     }
     if (!DM_IMAGE_MIME_TYPES.has(String(meta.mimeType || '').toLowerCase())) {
       throw new DmEmbedError('Unsupported image type')
+    }
+    if (Number(meta.size || 0) > DM_MAX_IMAGE_BYTES) {
+      throw new DmEmbedError(`Image blob exceeds ${DM_MAX_IMAGE_BYTES} bytes`)
     }
     if (item.aspectRatio !== undefined) {
       const ar = item.aspectRatio
