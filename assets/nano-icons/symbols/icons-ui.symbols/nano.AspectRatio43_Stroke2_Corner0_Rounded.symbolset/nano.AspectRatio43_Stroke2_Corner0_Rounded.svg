@@ -24,26 +24,26 @@
     <path id="Capline-S" d="M18,76 l800,0" />
     <path id="H-reference" d="M85,145.755 L87.685,145.755 L113.369,79.287 L114.052002,79.287 L114.052002,76 L112.148,76 L85,145.755 Z M95.693,121.536 L130.996,121.536 L130.263,119.313 L96.474,119.313 L95.693,121.536 Z M139.14999,145.755 L141.787,145.755 L114.638,76 L113.466,76 L113.466,79.287 L139.14999,145.755 Z" stroke="none" />
     <path id="Baseline-S" d="M18,146 l800,0" />
-    <path id="left-margin-Ultralight-S" d="M218.333,56 l0,110" />
-    <path id="right-margin-Ultralight-S" d="M311.667,56 l0,110" />
-    <path id="left-margin-Regular-S" d="M418.333,56 l0,110" />
-    <path id="right-margin-Regular-S" d="M511.667,56 l0,110" />
-    <path id="left-margin-Black-S" d="M618.333,56 l0,110" />
-    <path id="right-margin-Black-S" d="M711.667,56 l0,110" />
+    <path id="left-margin-Ultralight-S" d="M210,56 l0,110" />
+    <path id="right-margin-Ultralight-S" d="M320,56 l0,110" />
+    <path id="left-margin-Regular-S" d="M410,56 l0,110" />
+    <path id="right-margin-Regular-S" d="M520,56 l0,110" />
+    <path id="left-margin-Black-S" d="M610,56 l0,110" />
+    <path id="right-margin-Black-S" d="M720,56 l0,110" />
     <path id="Capline-M" d="M18,276 l800,0" />
     <path id="Baseline-M" d="M18,346 l800,0" />
     <path id="Capline-L" d="M18,476 l800,0" />
     <path id="Baseline-L" d="M18,546 l800,0" />
   </g>
   <g id="Symbols">
-    <g id="Ultralight-S" transform="matrix(4.242,0,0,4.242,214.091,59.03)">
-      <path class="monochrome-0 multicolor-0:custom" d="M2,20.5 C1.448,20.5 1,20.09 1,19.583 L1,4.917 C1,4.41 1.448,4 2,4 L22,4 C22.552,4 23,4.41 23,4.917 L23,19.583 C23,20.09 22.552,20.5 22,20.5 L2,20.5 Z M3,18.667 L21,18.667 L21,5.833 L3,5.833 L3,18.667 Z"/>
+    <g id="Ultralight-S" transform="matrix(5,0,0,5,205,51)">
+      <path class="monochrome-0 multicolor-0:custom" d="M20,5 Q23,5 23,8 L23,16 Q23,19 20,19 L4,19 Q1,19 1,16 L1,8 Q1,5 4,5 L20,5 Z M3,8 L3,16 Q3,17 4,17 L20,17 Q21,17 21,16 L21,8 Q21,7 20,7 L4,7 Q3,7 3,8 Z"/>
     </g>
-    <g id="Regular-S" transform="matrix(4.242,0,0,4.242,414.091,59.03)">
-      <path class="monochrome-0 multicolor-0:custom" d="M2,20.5 C1.448,20.5 1,20.09 1,19.583 L1,4.917 C1,4.41 1.448,4 2,4 L22,4 C22.552,4 23,4.41 23,4.917 L23,19.583 C23,20.09 22.552,20.5 22,20.5 L2,20.5 Z M3,18.667 L21,18.667 L21,5.833 L3,5.833 L3,18.667 Z"/>
+    <g id="Regular-S" transform="matrix(5,0,0,5,405,51)">
+      <path class="monochrome-0 multicolor-0:custom" d="M20,5 Q23,5 23,8 L23,16 Q23,19 20,19 L4,19 Q1,19 1,16 L1,8 Q1,5 4,5 L20,5 Z M3,8 L3,16 Q3,17 4,17 L20,17 Q21,17 21,16 L21,8 Q21,7 20,7 L4,7 Q3,7 3,8 Z"/>
     </g>
-    <g id="Black-S" transform="matrix(4.242,0,0,4.242,614.091,59.03)">
-      <path class="monochrome-0 multicolor-0:custom" d="M2,20.5 C1.448,20.5 1,20.09 1,19.583 L1,4.917 C1,4.41 1.448,4 2,4 L22,4 C22.552,4 23,4.41 23,4.917 L23,19.583 C23,20.09 22.552,20.5 22,20.5 L2,20.5 Z M3,18.667 L21,18.667 L21,5.833 L3,5.833 L3,18.667 Z"/>
+    <g id="Black-S" transform="matrix(5,0,0,5,605,51)">
+      <path class="monochrome-0 multicolor-0:custom" d="M20,5 Q23,5 23,8 L23,16 Q23,19 20,19 L4,19 Q1,19 1,16 L1,8 Q1,5 4,5 L20,5 Z M3,8 L3,16 Q3,17 4,17 L20,17 Q21,17 21,16 L21,8 Q21,7 20,7 L4,7 Q3,7 3,8 Z"/>
     </g>
   </g>
 </svg>

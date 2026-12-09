@@ -36,14 +36,14 @@
     <path id="Baseline-L" d="M18,546 l800,0" />
   </g>
   <g id="Symbols">
-    <g id="Ultralight-S" transform="matrix(3.889,0,0,3.889,218.333,64.333)">
-      <path class="monochrome-0 multicolor-0:custom" d="M3,4 C3,3.448 3.448,3 4,3 L20,3 C20.552,3 21,3.448 21,4 L21,20 C21,20.552 20.552,21 20,21 L4,21 C3.448,21 3,20.552 3,20 L3,4 Z M5,5 L5,19 L19,19 L19,5 L5,5 Z"/>
+    <g id="Ultralight-S" transform="matrix(3.5,0,0,3.5,223,69)">
+      <path class="monochrome-0 multicolor-0:custom" d="M19,2 Q22,2 22,5 L22,19 Q22,22 19,22 L5,22 Q2,22 2,19 L2,5 Q2,2 5,2 L19,2 Z M4,5 L4,19 Q4,20 5,20 L19,20 Q20,20 20,19 L20,5 Q20,4 19,4 L5,4 Q4,4 4,5 Z"/>
     </g>
-    <g id="Regular-S" transform="matrix(3.889,0,0,3.889,418.333,64.333)">
-      <path class="monochrome-0 multicolor-0:custom" d="M3,4 C3,3.448 3.448,3 4,3 L20,3 C20.552,3 21,3.448 21,4 L21,20 C21,20.552 20.552,21 20,21 L4,21 C3.448,21 3,20.552 3,20 L3,4 Z M5,5 L5,19 L19,19 L19,5 L5,5 Z"/>
+    <g id="Regular-S" transform="matrix(3.5,0,0,3.5,423,69)">
+      <path class="monochrome-0 multicolor-0:custom" d="M19,2 Q22,2 22,5 L22,19 Q22,22 19,22 L5,22 Q2,22 2,19 L2,5 Q2,2 5,2 L19,2 Z M4,5 L4,19 Q4,20 5,20 L19,20 Q20,20 20,19 L20,5 Q20,4 19,4 L5,4 Q4,4 4,5 Z"/>
     </g>
-    <g id="Black-S" transform="matrix(3.889,0,0,3.889,618.333,64.333)">
-      <path class="monochrome-0 multicolor-0:custom" d="M3,4 C3,3.448 3.448,3 4,3 L20,3 C20.552,3 21,3.448 21,4 L21,20 C21,20.552 20.552,21 20,21 L4,21 C3.448,21 3,20.552 3,20 L3,4 Z M5,5 L5,19 L19,19 L19,5 L5,5 Z"/>
+    <g id="Black-S" transform="matrix(3.5,0,0,3.5,623,69)">
+      <path class="monochrome-0 multicolor-0:custom" d="M19,2 Q22,2 22,5 L22,19 Q22,22 19,22 L5,22 Q2,22 2,19 L2,5 Q2,2 5,2 L19,2 Z M4,5 L4,19 Q4,20 5,20 L19,20 Q20,20 20,19 L20,5 Q20,4 19,4 L5,4 Q4,4 4,5 Z"/>
     </g>
   </g>
 </svg>
