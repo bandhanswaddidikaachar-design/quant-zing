@@ -399,6 +399,79 @@ export async function createSessionBundleAndLogin(
 }
 
 /**
+ * Build a {@link SessionBundle} from already-issued tokens.
+ *
+ * Used by the Quant ID (QuantMail) sign-in, where the PDS verifies the OIDC ID
+ * token out of band and hands back an ATProto session. No credential exchange
+ * happens here; the tokens are trusted exactly as a stored account's are on
+ * resume, and the same prepare tail (gates + age assurance) runs before the
+ * hooks are armed.
+ */
+export async function createSessionBundleFromSessionData(
+  {
+    service,
+    did,
+    handle,
+    accessJwt,
+    refreshJwt,
+    email,
+    emailConfirmed,
+    emailAuthFactor,
+  }: {
+    service: string
+    did: string
+    handle: string
+    accessJwt: string
+    refreshJwt: string
+    email?: string
+    emailConfirmed?: boolean
+    emailAuthFactor?: boolean
+  },
+  onSessionChange: OnSessionChange,
+): Promise<{account: SessionAccount; bundle: SessionBundle}> {
+  let bundle!: SessionBundle
+  let accountDid = ''
+  const hooks = makeSessionHooks({
+    onSessionChange,
+    getBundle: () => bundle,
+    getDid: () => accountDid,
+  })
+
+  const sessionData: SessionData = {
+    accessJwt,
+    active: true,
+    did: did as SessionData['did'],
+    email,
+    emailAuthFactor: emailAuthFactor ?? false,
+    emailConfirmed: emailConfirmed ?? false,
+    handle: handle as SessionData['handle'],
+    refreshJwt,
+    service,
+  }
+  const session = new PasswordSession(sessionData, hooks)
+  // Pin PDS routing to the service we authenticated against.
+  bundle = buildBundle(session, service)
+  registerBundleKillSwitch(bundle, hooks.kill)
+  const earlyAccount = sessionDataToSessionAccountOrThrow(session)
+  accountDid = earlyAccount.did
+
+  const gates = features.refresh({strategy: 'prefer-fresh-gates'})
+  configureModerationForAccount(bundle, earlyAccount)
+  const aa = prefetchAgeAssuranceServerData({
+    appviewClient: bundle.appviewClient,
+    accountClient: bundle.pdsClient,
+  })
+
+  const account = await finishPreparation(
+    bundle,
+    Promise.all([gates, aa]),
+    () => sessionDataToSessionAccountOrThrow(session),
+  )
+  hooks.arm()
+  return {account, bundle}
+}
+
+/**
  * Rebuild a bundle synchronously from stored tokens. The optional guard runs
  * after construction but before hooks are armed; rejected bundles are disposed.
  */

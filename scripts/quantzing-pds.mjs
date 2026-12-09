@@ -28,6 +28,13 @@ import {
 import {DmEmbedError, validateDmMessageInput} from './quantzing-dm-embed.mjs'
 import {createQuantyBridge} from './quantzing-quanty.mjs'
 import {
+  DEFAULT_QUANTID_CLIENT_ID,
+  DEFAULT_QUANTID_ISSUER,
+  QuantIdTokenError,
+  createQuantIdVerifier,
+  handleLabelFromClaims,
+} from './quantzing-quantid.mjs'
+import {
   closeAllStores,
   extractHashtagsFromText,
   extractMentionsFromText,
@@ -1102,6 +1109,56 @@ function isValidHandleFormat(handle) {
   return /^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$/.test(
     handle,
   )
+}
+
+// Resolve a free QuantZing handle for an auto-created Quant ID account. The
+// suggested label comes from the ID token, but collisions are resolved against
+// the store only - a handle is never used to *link* an existing account.
+// Handles listed in QUANTZING_ADMIN_HANDLES are never handed out here, so an
+// ID token cannot claim an admin handle that has not been registered yet.
+function resolveAvailableQuantIdHandle(store, baseLabel) {
+  const label = String(baseLabel || '').trim() || 'quantmail'
+  const attempt = suffix => `${label}${suffix}${QUANTZING_DOMAIN}`
+  const isFree = candidate =>
+    isValidHandleFormat(candidate) &&
+    !isConfiguredAdminHandle(candidate) &&
+    !store.findAccount(candidate)
+  let candidate = attempt('')
+  if (isFree(candidate)) {
+    return candidate
+  }
+  for (let i = 2; i <= 50; i++) {
+    candidate = attempt(String(i))
+    if (isFree(candidate)) {
+      return candidate
+    }
+  }
+  // Bounded random suffixes, each validated like the numbered ones. If all
+  // are taken, fail closed rather than return an unchecked handle.
+  for (let i = 0; i < 8; i++) {
+    candidate = attempt(`-${crypto.randomBytes(3).toString('hex')}`)
+    if (isFree(candidate)) {
+      return candidate
+    }
+  }
+  throw new Error('HandleNotAvailable')
+}
+
+// Quant ID verifiers are cached per (issuer, client id) so discovery and JWKS
+// stay warm, while a changed environment or platform setting takes effect on
+// the next request.
+const QUANTID_LOGIN_TXN_TTL_SECONDS = 10 * 60
+const quantIdVerifierCache = new Map()
+function getQuantIdVerifier() {
+  const issuer = process.env.QUANTID_ISSUER || DEFAULT_QUANTID_ISSUER
+  const clientId = process.env.QUANTID_CLIENT_ID || DEFAULT_QUANTID_CLIENT_ID
+  const cacheKey = `${issuer}\u0000${clientId}`
+  let verifier = quantIdVerifierCache.get(cacheKey)
+  if (!verifier) {
+    verifier = createQuantIdVerifier({issuer, clientId})
+    quantIdVerifierCache.set(cacheKey, verifier)
+  }
+  return verifier
 }
 
 function parseAtUri(uri) {
@@ -5605,6 +5662,386 @@ export async function handleQuantZingPds(req, res) {
         }),
       )
       res.end(svg)
+      return true
+    }
+
+    // Quant ID (QuantMail) sign-in and account linking. The app performs the
+    // OIDC code exchange as a public client and sends only the resulting
+    // id_token here; every claim is re-verified against the issuer JWKS.
+    // `/start` issues a single-use login transaction {txn, nonce}; the token
+    // exchange must present that txn and a token carrying that nonce, and the
+    // txn is consumed atomically so a captured id_token cannot be replayed.
+    const QUANTID_AUTH_PATH = '/api/quantzing/auth/quantid'
+    if (
+      pathname === QUANTID_AUTH_PATH ||
+      pathname === `${QUANTID_AUTH_PATH}/link` ||
+      pathname === `${QUANTID_AUTH_PATH}/start`
+    ) {
+      if (method !== 'POST') {
+        sendXrpcError(req, res, 405, 'MethodNotAllowed', 'Use POST')
+        return true
+      }
+
+      const linkOnly = pathname === `${QUANTID_AUTH_PATH}/link`
+      const auth = getAuthedContext(req, store, {
+        allowedScopes: ['com.atproto.access'],
+      })
+
+      if (pathname === `${QUANTID_AUTH_PATH}/start`) {
+        if (
+          enforceRateLimit(req, res, {
+            bucketKey: `quantid-start:${clientIp}`,
+            maxRequests:
+              Number(process.env.QUANTZING_RATE_LIMIT_QUANTID_START_MAX) || 60,
+            windowMs: 15 * 60 * 1000,
+            auth,
+            sendJson,
+          })
+        ) {
+          return true
+        }
+        const txn = crypto.randomBytes(18).toString('base64url')
+        const txnNonce = crypto.randomBytes(32).toString('base64url')
+        store.createQuantIdLoginTxn({
+          txn,
+          nonce: txnNonce,
+          ttlSeconds: QUANTID_LOGIN_TXN_TTL_SECONDS,
+        })
+        sendJson(req, res, 200, {
+          txn,
+          nonce: txnNonce,
+          expiresIn: QUANTID_LOGIN_TXN_TTL_SECONDS,
+        })
+        return true
+      }
+
+      if (linkOnly && auth.error) {
+        sendXrpcError(req, res, auth.status, auth.error, auth.message)
+        return true
+      }
+
+      if (
+        enforceRateLimit(req, res, {
+          bucketKey: `quantid:${clientIp}`,
+          maxRequests:
+            Number(process.env.QUANTZING_RATE_LIMIT_QUANTID_MAX) || 40,
+          windowMs: 15 * 60 * 1000,
+          auth,
+          sendJson,
+        })
+      ) {
+        return true
+      }
+
+      let body
+      try {
+        body = await readJsonBody(req)
+      } catch {
+        sendXrpcError(req, res, 400, 'InvalidRequest', 'Invalid request body')
+        return true
+      }
+      const idToken =
+        typeof body?.id_token === 'string'
+          ? body.id_token
+          : typeof body?.idToken === 'string'
+            ? body.idToken
+            : ''
+      const nonce = typeof body?.nonce === 'string' ? body.nonce : ''
+      const txn = typeof body?.txn === 'string' ? body.txn : ''
+      if (!idToken) {
+        sendXrpcError(
+          req,
+          res,
+          400,
+          'InvalidRequest',
+          'id_token is required',
+        )
+        return true
+      }
+      if (!txn || !nonce) {
+        sendJson(req, res, 400, {
+          error: 'InvalidQuantIdToken',
+          message: 'A Quant ID login transaction is required',
+          code: 'txn_required',
+        })
+        return true
+      }
+
+      const verifier = getQuantIdVerifier()
+      let claims
+      try {
+        claims = await verifier.verifyIdToken(idToken, {nonce})
+      } catch (err) {
+        const isTokenError = err instanceof QuantIdTokenError
+        const status = isTokenError ? err.status : 401
+        const code = isTokenError ? err.code : 'verification_failed'
+        const message = isTokenError
+          ? err.message
+          : 'Quant ID token could not be verified'
+        console.warn(
+          `[quantid] id_token rejected (${code}) for ${pathname}`,
+        )
+        sendJson(req, res, status, {
+          error: 'InvalidQuantIdToken',
+          message,
+          code,
+        })
+        return true
+      }
+
+      // Single-use enforcement, after the signature and claims are verified.
+      // Both steps run synchronously in one transaction, so of two concurrent
+      // exchanges carrying the same txn or the same token, exactly one wins.
+      const tokenKey =
+        typeof claims.claims?.jti === 'string' && claims.claims.jti
+          ? `jti:${claims.claims.jti}`
+          : `sha256:${crypto.createHash('sha256').update(idToken).digest('hex')}`
+      const replayCode = store.inTransaction(() => {
+        if (!store.consumeQuantIdLoginTxn(txn, nonce)) return 'txn_invalid'
+        if (
+          !store.markQuantIdTokenUsed(
+            `${verifier.issuer}\u0000${tokenKey}`,
+            claims.claims?.exp,
+          )
+        ) {
+          return 'token_replayed'
+        }
+        return null
+      })
+      if (replayCode) {
+        console.warn(
+          `[quantid] id_token rejected (${replayCode}) for ${pathname}`,
+        )
+        sendJson(req, res, 401, {
+          error: 'InvalidQuantIdToken',
+          message:
+            replayCode === 'txn_invalid'
+              ? 'The Quant ID login transaction is unknown, expired or already used'
+              : 'This Quant ID token has already been used',
+          code: replayCode,
+        })
+        return true
+      }
+
+      const issuer = verifier.issuer
+      const linkFields = {
+        issuer,
+        sub: claims.sub,
+        email: claims.email ?? null,
+        emailVerified: claims.emailVerified,
+        name: claims.name ?? null,
+        preferredUsername: claims.preferredUsername ?? null,
+      }
+
+      if (linkOnly) {
+        const existingForSub = store.getQuantIdLink(issuer, claims.sub)
+        if (existingForSub && existingForSub.did !== auth.did) {
+          sendXrpcError(
+            req,
+            res,
+            409,
+            'QuantIdAlreadyLinked',
+            'This QuantMail account is already linked to another QuantZing account',
+          )
+          return true
+        }
+        const existingForDid = store.getQuantIdLinkByDid(auth.did)
+        if (
+          existingForDid &&
+          !(
+            existingForDid.issuer === issuer &&
+            existingForDid.sub === claims.sub
+          )
+        ) {
+          sendXrpcError(
+            req,
+            res,
+            409,
+            'AccountAlreadyLinked',
+            'This QuantZing account is already linked to a different QuantMail account',
+          )
+          return true
+        }
+        // The store refuses to re-point an existing link, so a race between
+        // the checks above and this write still ends in a 409, never a move.
+        try {
+          store.upsertQuantIdLink({...linkFields, did: auth.did})
+        } catch (err) {
+          if (!err?.quantIdConflict) throw err
+          sendXrpcError(req, res, 409, err.quantIdConflict, err.message)
+          return true
+        }
+        sendJson(req, res, 200, {
+          ok: true,
+          linked: true,
+          issuer,
+          sub: claims.sub,
+          email: claims.email ?? null,
+        })
+        return true
+      }
+
+      const link = store.getQuantIdLink(issuer, claims.sub)
+      let account = link ? store.getAccountByDid(link.did) : null
+      let created = false
+
+      if (account) {
+        const enforcement = checkAccountEnforcement(store, account, {
+          saveDb: () => store.upsertAccount(account),
+        })
+        if (!enforcement.allowed) {
+          sendXrpcError(
+            req,
+            res,
+            enforcement.status,
+            enforcement.error,
+            enforcement.message,
+          )
+          return true
+        }
+        // Keep the link's cached profile claims fresh without touching identity.
+        store.upsertQuantIdLink({...linkFields, did: account.did})
+      } else {
+        /*
+         * Unlinked Quant ID: mint a brand-new account. Handle and email are
+         * inputs to *creation* only - an existing account is never adopted by
+         * handle or email alone, which would be an account-takeover path.
+         */
+        // Same per-IP signup budget as createAccount, shared via the bucket
+        // key, so Quant ID cannot be used to mint accounts past that limit.
+        const signupCheck = antiBotShield.checkRate({
+          action: 'create_account',
+          key: `signup:${clientIp}`,
+          limit: Number(settings?.antibot?.maxSignupsPerHourPerIp) || 10,
+          windowMs: 60 * 60 * 1000,
+          burstMax: 3,
+          burstWindowMs: 10 * 1000,
+          ip: clientIp,
+        })
+        if (!signupCheck.allowed) {
+          sendJson(
+            req,
+            res,
+            429,
+            {
+              error: 'RateLimitExceeded',
+              message: 'Too many account creation attempts. Please try again later.',
+              retryAfterSec: signupCheck.retryAfterSec,
+            },
+            {'retry-after': String(signupCheck.retryAfterSec)},
+          )
+          return true
+        }
+        const email =
+          claims.email && !store.findAccountByEmail(claims.email)
+            ? claims.email
+            : null
+        // Hash before the transaction: it is async and must not hold the lock.
+        const ephemeralPassword = crypto.randomBytes(32).toString('hex')
+        const {salt, hash} = await hashPasswordAsync(ephemeralPassword)
+        const did = createPlcDid()
+        const createdAt = new Date().toISOString()
+
+        // Everything from the link re-check to the link insert runs in one
+        // synchronous transaction. Two first sign-ins for the same sub that
+        // raced through the check above therefore resolve to one account:
+        // the loser sees the winner's link here and signs in to it.
+        const outcome = store.inTransaction(() => {
+          const current = store.getQuantIdLink(issuer, claims.sub)
+          if (current) {
+            const linked = store.getAccountByDid(current.did)
+            if (linked) return {account: linked, created: false}
+            // The linked account was deleted; drop the stale link.
+            store.deleteQuantIdLink(issuer, claims.sub)
+          }
+          const handle = resolveAvailableQuantIdHandle(
+            store,
+            handleLabelFromClaims(claims),
+          )
+          if (store.findAccount(handle)) {
+            throw new Error('HandleNotAvailable')
+          }
+          const displayName =
+            (claims.name && claims.name.trim()) ||
+            (claims.preferredUsername && claims.preferredUsername.trim()) ||
+            handle.split('.')[0]
+          // Accounts created from an ID token are always plain users. Admin
+          // roles are granted only through the existing admin tooling.
+          const newAccount = store.upsertAccount({
+            did,
+            handle,
+            email,
+            passwordSalt: salt,
+            passwordHash: hash,
+            createdAt,
+            active: true,
+            role: 'user',
+            department: '',
+            tokenVersion: 1,
+            offboardedAt: null,
+            lastOpsLoginAt: null,
+            status: 'active',
+            statusReason: '',
+            suspendedUntil: null,
+            warnings: [],
+            verified: false,
+            emailConfirmed: Boolean(email),
+            emailAuthFactor: false,
+            profile: {
+              displayName,
+              description: '',
+              avatar: null,
+              banner: null,
+              createdAt,
+            },
+            preferences: createDefaultPreferences(),
+            notificationPreferences: createDefaultNotificationPreferences(),
+          })
+          putLocalRecord(store, did, 'app.bsky.actor.profile', 'self', {
+            $type: 'app.bsky.actor.profile',
+            displayName,
+            description: '',
+            createdAt,
+          })
+          store.upsertQuantIdLink({...linkFields, did})
+          return {account: newAccount, created: true}
+        })
+        account = outcome.account
+        created = outcome.created
+        if (!created) {
+          // Lost the race to a concurrent first sign-in: same checks as the
+          // linked-account path above.
+          const enforcement = checkAccountEnforcement(store, account, {
+            saveDb: () => store.upsertAccount(account),
+          })
+          if (!enforcement.allowed) {
+            sendXrpcError(
+              req,
+              res,
+              enforcement.status,
+              enforcement.error,
+              enforcement.message,
+            )
+            return true
+          }
+        }
+      }
+
+      const tokens = mintTokens(store, account.did, {
+        sid: startAccountSession(store, req, account.did),
+      })
+      sendJson(req, res, 200, {
+        ...tokens,
+        handle: account.handle,
+        did: account.did,
+        didDoc: buildDidDoc(account, origin),
+        email: account.email ?? null,
+        emailConfirmed: account.emailConfirmed !== false,
+        emailAuthFactor: Boolean(account.emailAuthFactor),
+        active: account.active !== false,
+        created,
+        linked: true,
+      })
       return true
     }
 

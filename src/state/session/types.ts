@@ -35,6 +35,23 @@ export type SessionApiContext = {
     },
     logContext: Metrics['account:loggedIn']['logContext'],
   ) => Promise<void>
+  /**
+   * Start a session from tokens issued out of band (Quant ID / QuantMail
+   * sign-in), where the PDS has already verified the OIDC identity.
+   */
+  loginWithSessionData: (
+    props: {
+      service: string
+      did: string
+      handle: string
+      accessJwt: string
+      refreshJwt: string
+      email?: string
+      emailConfirmed?: boolean
+      emailAuthFactor?: boolean
+    },
+    logContext: Metrics['account:loggedIn']['logContext'],
+  ) => Promise<void>
   logoutCurrentAccount: (
     logContext: Metrics['account:loggedOut']['logContext'],
   ) => void

@@ -2,7 +2,7 @@ import {LexError, XrpcResponseError} from '@atproto/lex'
 import {beforeAll, describe, expect, it} from '@jest/globals'
 import {i18n} from '@lingui/core'
 
-import {cleanError} from '../errors'
+import {cleanError, isMissingProfileError} from '../errors'
 
 /*
  * `cleanError` returns translated copy, so a locale has to be active. With no
@@ -115,6 +115,26 @@ describe('cleanError', () => {
 
   it('strips a leading "Error: " from a plain error', () => {
     expect(cleanError(new Error('Something broke'))).toBe('Something broke')
+  })
+
+  it('detects a missing profile from an unresolvable handle', () => {
+    const e = xrpcResponseError('InvalidRequest', 'Unable to resolve handle')
+    expect(isMissingProfileError(e)).toBe(true)
+  })
+
+  it('detects a missing profile from a DID with no profile', () => {
+    const e = xrpcResponseError('InvalidRequest', 'Profile not found')
+    expect(isMissingProfileError(e)).toBe(true)
+  })
+
+  it('does not treat network or server failures as a missing profile', () => {
+    expect(isMissingProfileError(xrpcStatusError(502))).toBe(false)
+    expect(
+      isMissingProfileError(
+        xrpcResponseError('InternalServerError', 'Failed to fetch', 500),
+      ),
+    ).toBe(false)
+    expect(isMissingProfileError(undefined)).toBe(false)
   })
 
   it('passes strings through', () => {

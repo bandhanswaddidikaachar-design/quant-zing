@@ -6,7 +6,7 @@ import {
   TIMELINES_TOPICS,
   usePinnedTopics,
 } from '#/state/preferences/snoozed-topics'
-import {atoms as a, web} from '#/alf'
+import {atoms as a, useTheme, utils, web} from '#/alf'
 import {Button, ButtonText} from '#/components/Button'
 import * as Dialog from '#/components/Dialog'
 import {
@@ -29,6 +29,25 @@ export function TimelinesModal({
   onSelectTopicTab?: (topicId: string) => void
 }) {
   const insets = useSafeAreaInsets()
+  const t = useTheme()
+  const p = t.palette
+  // Theme-dependent colors. In the dark palette these resolve to the original
+  // X "Lights Out" values (#000000, #16181C, #2F3336, #EFF3F4, #71767B, #1D9BF0).
+  const c = useMemo(
+    () => ({
+      surface: {backgroundColor: p.contrast_0},
+      card: {backgroundColor: p.contrast_25, borderColor: p.contrast_100},
+      textPrimary: {color: p.contrast_900},
+      textMuted: {color: p.contrast_500},
+      accentText: {color: p.primary_500},
+      accentTint: {backgroundColor: utils.alpha(p.primary_500, 0.12)},
+      divider: {backgroundColor: p.contrast_100},
+      // Inverted pill: light-on-dark in dark theme, dark-on-light in light theme.
+      doneBtn: {backgroundColor: p.contrast_900},
+      doneBtnText: {color: p.contrast_0},
+    }),
+    [p],
+  )
   const {pinnedTopicIds, isPinned, pinTopic, unpinTopic, reorderPinnedTopics} =
     usePinnedTopics()
   const [searchQuery, setSearchQuery] = useState('')
@@ -93,18 +112,16 @@ export function TimelinesModal({
       <Dialog.Handle />
       <Dialog.ScrollableInner
         label="Timelines"
-        style={[
-          styles.dialogOuter,
-          web({maxWidth: 540, marginHorizontal: 'auto'}),
-        ]}
+        style={[c.surface, web({maxWidth: 540, marginHorizontal: 'auto'})]}
         contentContainerStyle={[
           styles.dialogContent,
+          c.surface,
           {paddingBottom: Math.max(insets.bottom, 24) + 16},
         ]}>
         <View style={styles.modalHeader}>
           <View style={a.flex_1}>
-            <Text style={styles.modalTitle}>Timelines</Text>
-            <Text style={styles.modalSubtitle}>
+            <Text style={[styles.modalTitle, c.textPrimary]}>Timelines</Text>
+            <Text style={[styles.modalSubtitle, c.textMuted]}>
               Pinned topics appear as tabs at the top of Home
             </Text>
           </View>
@@ -116,15 +133,16 @@ export function TimelinesModal({
             hitSlop={8}
             style={({pressed}) => [
               styles.closeBtn,
+              {backgroundColor: p.contrast_25},
               pressed && styles.pressedOpacity,
             ]}>
-            <TimesIcon width={18} height={18} style={{color: '#EFF3F4'}} />
+            <TimesIcon width={18} height={18} style={{color: p.contrast_900}} />
           </Pressable>
         </View>
 
         {/* Search input */}
-        <View style={styles.searchBar}>
-          <SearchIcon width={16} height={16} style={{color: '#71767B'}} />
+        <View style={[styles.searchBar, c.card]}>
+          <SearchIcon width={16} height={16} style={{color: p.contrast_500}} />
           <TextInput
             accessibilityRole="search"
             accessibilityLabel="Search topics"
@@ -132,8 +150,9 @@ export function TimelinesModal({
             value={searchQuery}
             onChangeText={setSearchQuery}
             placeholder="Search topics"
-            placeholderTextColor="#71767B"
-            style={styles.searchInput}
+            placeholderTextColor={p.contrast_500}
+            keyboardAppearance={t.scheme}
+            style={[styles.searchInput, c.textPrimary]}
             autoCorrect={false}
             autoCapitalize="none"
           />
@@ -145,7 +164,11 @@ export function TimelinesModal({
               onPress={() => setSearchQuery('')}
               hitSlop={6}
               style={styles.clearSearchBtn}>
-              <TimesIcon width={14} height={14} style={{color: '#71767B'}} />
+              <TimesIcon
+                width={14}
+                height={14}
+                style={{color: p.contrast_500}}
+              />
             </Pressable>
           ) : null}
         </View>
@@ -154,11 +177,11 @@ export function TimelinesModal({
         <View style={styles.sectionWrap}>
           <View style={styles.sectionTitleRow}>
             <View style={styles.sectionTitleLeft}>
-              <PinIcon width={16} height={16} style={{color: '#1D9BF0'}} />
-              <Text style={styles.sectionHeader}>Pinned</Text>
+              <PinIcon width={16} height={16} style={{color: p.primary_500}} />
+              <Text style={[styles.sectionHeader, c.textPrimary]}>Pinned</Text>
               {pinnedTopicsList.length > 0 ? (
-                <View style={styles.countBadge}>
-                  <Text style={styles.countBadgeText}>
+                <View style={[styles.countBadge, c.card]}>
+                  <Text style={[styles.countBadgeText, c.accentText]}>
                     {pinnedTopicsList.length}
                   </Text>
                 </View>
@@ -174,7 +197,7 @@ export function TimelinesModal({
                 variant="ghost"
                 color="primary"
                 onPress={() => setIsEditingPinned(prev => !prev)}>
-                <ButtonText style={styles.editBtnText}>
+                <ButtonText style={[styles.editBtnText, c.accentText]}>
                   {isEditingPinned ? 'Done' : 'Edit'}
                 </ButtonText>
               </Button>
@@ -182,9 +205,11 @@ export function TimelinesModal({
           </View>
 
           {pinnedTopicsList.length === 0 ? (
-            <View style={styles.emptyPinnedCard}>
-              <Text style={styles.emptyPinnedTitle}>Nothing yet here</Text>
-              <Text style={styles.emptyPinnedSubtitle}>
+            <View style={[styles.emptyPinnedCard, c.card]}>
+              <Text style={[styles.emptyPinnedTitle, c.textPrimary]}>
+                Nothing yet here
+              </Text>
+              <Text style={[styles.emptyPinnedSubtitle, c.textMuted]}>
                 Pin topics from below to see them as tabs next to Following on Home.
               </Text>
             </View>
@@ -193,7 +218,7 @@ export function TimelinesModal({
               {pinnedTopicsList.map((topic, idx) => {
                 const IconComponent = topic.icon
                 return (
-                  <View key={topic.id} style={styles.pinnedChip}>
+                  <View key={topic.id} style={[styles.pinnedChip, c.card]}>
                     <Pressable
                       accessibilityRole="button"
                       accessibilityLabel={`Open ${topic.label} tab`}
@@ -205,8 +230,14 @@ export function TimelinesModal({
                         }
                       }}
                       style={[a.flex_row, a.align_center, {gap: 8}]}>
-                      <IconComponent width={14} height={14} style={{color: '#1D9BF0'}} />
-                      <Text style={styles.pinnedChipLabel}>{topic.label}</Text>
+                      <IconComponent
+                        width={14}
+                        height={14}
+                        style={{color: p.primary_500}}
+                      />
+                      <Text style={[styles.pinnedChipLabel, c.textPrimary]}>
+                        {topic.label}
+                      </Text>
                     </Pressable>
 
                     {isEditingPinned ? (
@@ -219,7 +250,11 @@ export function TimelinesModal({
                             hitSlop={6}
                             onPress={() => onMoveUp(idx)}
                             style={styles.chipReorderBtn}>
-                            <ArrowUpIcon width={12} height={12} style={{color: '#71767B'}} />
+                            <ArrowUpIcon
+                              width={12}
+                              height={12}
+                              style={{color: p.contrast_500}}
+                            />
                           </Pressable>
                         ) : null}
                         {idx < pinnedTopicsList.length - 1 ? (
@@ -230,7 +265,11 @@ export function TimelinesModal({
                             hitSlop={6}
                             onPress={() => onMoveDown(idx)}
                             style={styles.chipReorderBtn}>
-                            <ArrowDownIcon width={12} height={12} style={{color: '#71767B'}} />
+                            <ArrowDownIcon
+                              width={12}
+                              height={12}
+                              style={{color: p.contrast_500}}
+                            />
                           </Pressable>
                         ) : null}
                         <Pressable
@@ -240,7 +279,11 @@ export function TimelinesModal({
                           hitSlop={6}
                           onPress={() => onTogglePin(topic.id, topic.label)}
                           style={styles.chipRemoveBtn}>
-                          <TimesIcon width={12} height={12} style={{color: '#F4212E'}} />
+                          <TimesIcon
+                            width={12}
+                            height={12}
+                            style={{color: p.negative_500}}
+                          />
                         </Pressable>
                       </View>
                     ) : (
@@ -251,7 +294,11 @@ export function TimelinesModal({
                         hitSlop={6}
                         onPress={() => onTogglePin(topic.id, topic.label)}
                         style={styles.chipRemoveBtn}>
-                        <TimesIcon width={12} height={12} style={{color: '#71767B'}} />
+                        <TimesIcon
+                          width={12}
+                          height={12}
+                          style={{color: p.contrast_500}}
+                        />
                       </Pressable>
                     )}
                   </View>
@@ -261,13 +308,13 @@ export function TimelinesModal({
           )}
         </View>
 
-        <View style={styles.divider} />
+        <View style={[styles.divider, c.divider]} />
 
         {/* Topics List */}
         <View style={styles.sectionWrap}>
           <View style={styles.sectionTitleRow}>
-            <Text style={styles.sectionHeader}>Topics</Text>
-            <Text style={styles.sectionHelper}>
+            <Text style={[styles.sectionHeader, c.textPrimary]}>Topics</Text>
+            <Text style={[styles.sectionHelper, c.textMuted]}>
               Tap + to pin to your timeline tabs
             </Text>
           </View>
@@ -277,14 +324,22 @@ export function TimelinesModal({
               const pinned = isPinned(topic.id)
               const IconComponent = topic.icon
               return (
-                <View key={topic.id} style={styles.topicRow}>
+                <View key={topic.id} style={[styles.topicRow, c.card]}>
                   <View style={styles.topicRowLeft}>
-                    <View style={styles.topicIconCircle}>
-                      <IconComponent width={18} height={18} style={{color: '#1D9BF0'}} />
+                    <View style={[styles.topicIconCircle, c.accentTint]}>
+                      <IconComponent
+                        width={18}
+                        height={18}
+                        style={{color: p.primary_500}}
+                      />
                     </View>
                     <View style={a.flex_1}>
-                      <Text style={styles.topicLabel}>{topic.label}</Text>
-                      <Text style={styles.topicQuery} numberOfLines={1}>
+                      <Text style={[styles.topicLabel, c.textPrimary]}>
+                        {topic.label}
+                      </Text>
+                      <Text
+                        style={[styles.topicQuery, c.textMuted]}
+                        numberOfLines={1}>
                         {topic.query}
                       </Text>
                     </View>
@@ -303,9 +358,17 @@ export function TimelinesModal({
                     onPress={() => onTogglePin(topic.id, topic.label)}
                     style={styles.pinBtn}>
                     {pinned ? (
-                      <CheckIcon width={16} height={16} style={{color: '#FFFFFF'}} />
+                      <CheckIcon
+                        width={16}
+                        height={16}
+                        style={{color: p.white}}
+                      />
                     ) : (
-                      <PlusIcon width={16} height={16} style={{color: '#EFF3F4'}} />
+                      <PlusIcon
+                        width={16}
+                        height={16}
+                        style={{color: p.contrast_900}}
+                      />
                     )}
                   </Button>
                 </View>
@@ -314,7 +377,7 @@ export function TimelinesModal({
           </View>
         </View>
 
-        <View style={styles.divider} />
+        <View style={[styles.divider, c.divider]} />
 
         <Button
           label="Done"
@@ -324,22 +387,21 @@ export function TimelinesModal({
           variant="solid"
           color="primary"
           onPress={() => control.close()}
-          style={styles.doneBtn}>
-          <ButtonText style={styles.doneBtnText}>Done</ButtonText>
+          style={[styles.doneBtn, c.doneBtn]}>
+          <ButtonText style={[styles.doneBtnText, c.doneBtnText]}>
+            Done
+          </ButtonText>
         </Button>
       </Dialog.ScrollableInner>
     </Dialog.Outer>
   )
 }
 
+// Layout only. Theme-dependent colors are applied inline from useTheme().
 const styles = StyleSheet.create({
-  dialogOuter: {
-    backgroundColor: '#000000',
-  },
   dialogContent: {
     paddingHorizontal: 16,
     paddingTop: 14,
-    backgroundColor: '#000000',
     gap: 16,
   },
   modalHeader: {
@@ -350,12 +412,10 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 20,
     fontWeight: '800',
-    color: '#EFF3F4',
     lineHeight: 24,
   },
   modalSubtitle: {
     fontSize: 13,
-    color: '#71767B',
     marginTop: 2,
     lineHeight: 18,
   },
@@ -363,7 +423,6 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 16,
-    backgroundColor: '#16181C',
     alignItems: 'center',
     justifyContent: 'center',
     marginLeft: 12,
@@ -371,17 +430,14 @@ const styles = StyleSheet.create({
   searchBar: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#16181C',
     borderRadius: 9999,
     paddingHorizontal: 14,
     height: 40,
     borderWidth: 1,
-    borderColor: '#2F3336',
     gap: 10,
   },
   searchInput: {
     flex: 1,
-    color: '#EFF3F4',
     fontSize: 14,
     paddingVertical: 0,
   },
@@ -406,48 +462,38 @@ const styles = StyleSheet.create({
   sectionHeader: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#EFF3F4',
     letterSpacing: 0.2,
   },
   sectionHelper: {
     fontSize: 12,
-    color: '#71767B',
   },
   countBadge: {
-    backgroundColor: '#16181C',
     paddingHorizontal: 7,
     paddingVertical: 2,
     borderRadius: 9999,
     borderWidth: 1,
-    borderColor: '#2F3336',
   },
   countBadgeText: {
     fontSize: 11,
     fontWeight: '700',
-    color: '#1D9BF0',
   },
   editBtnText: {
     fontSize: 13,
-    color: '#1D9BF0',
     fontWeight: '600',
   },
   emptyPinnedCard: {
-    backgroundColor: '#16181C',
     borderRadius: 14,
     padding: 16,
     borderWidth: 1,
-    borderColor: '#2F3336',
     alignItems: 'center',
     gap: 4,
   },
   emptyPinnedTitle: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#EFF3F4',
   },
   emptyPinnedSubtitle: {
     fontSize: 12,
-    color: '#71767B',
     textAlign: 'center',
     lineHeight: 16,
   },
@@ -459,19 +505,16 @@ const styles = StyleSheet.create({
   pinnedChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#16181C',
     borderRadius: 9999,
     paddingVertical: 6,
     paddingLeft: 12,
     paddingRight: 8,
     borderWidth: 1,
-    borderColor: '#2F3336',
     gap: 8,
   },
   pinnedChipLabel: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#EFF3F4',
   },
   chipActions: {
     flexDirection: 'row',
@@ -491,12 +534,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: '#16181C',
     borderRadius: 14,
     paddingVertical: 10,
     paddingHorizontal: 12,
     borderWidth: 1,
-    borderColor: '#2F3336',
     gap: 12,
   },
   topicRowLeft: {
@@ -509,18 +550,15 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: 'rgba(29, 155, 240, 0.12)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   topicLabel: {
     fontSize: 14,
     fontWeight: '700',
-    color: '#EFF3F4',
   },
   topicQuery: {
     fontSize: 12,
-    color: '#71767B',
     marginTop: 1,
   },
   pinBtn: {
@@ -531,16 +569,13 @@ const styles = StyleSheet.create({
   },
   divider: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: '#2F3336',
   },
   doneBtn: {
     borderRadius: 9999,
-    backgroundColor: '#EFF3F4',
     height: 40,
     justifyContent: 'center',
   },
   doneBtnText: {
-    color: '#0F1419',
     fontWeight: '700',
     fontSize: 14,
   },

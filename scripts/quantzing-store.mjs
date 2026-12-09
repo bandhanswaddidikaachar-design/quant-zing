@@ -15,6 +15,14 @@ const MAX_AUDIT_LOG_ROWS = 10_000
 
 const storeCache = new Map()
 
+// Thrown by upsertQuantIdLink when a link would be moved to another account.
+// `quantIdConflict` carries the XRPC error name the PDS answers 409 with.
+function quantIdLinkConflict(code, message) {
+  const err = new Error(message)
+  err.quantIdConflict = code
+  return err
+}
+
 // ---------------------------------------------------------------------------
 // Utility Helpers
 // ---------------------------------------------------------------------------
@@ -479,6 +487,45 @@ CREATE TABLE IF NOT EXISTS account_session_cutoffs (
   cutoff_at INTEGER NOT NULL,
   keep_sid TEXT NOT NULL DEFAULT ''
 );
+
+-- Quant ID (QuantMail) links, keyed by the OIDC (issuer, sub) pair. An account
+-- is only ever resolved by that pair, never by handle or email alone.
+CREATE TABLE IF NOT EXISTS quantid_links (
+  issuer TEXT NOT NULL,
+  sub TEXT NOT NULL,
+  did TEXT NOT NULL,
+  email TEXT COLLATE NOCASE,
+  email_verified INTEGER NOT NULL DEFAULT 0,
+  name TEXT,
+  preferred_username TEXT,
+  linked_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  PRIMARY KEY (issuer, sub)
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_quantid_links_did
+  ON quantid_links(did);
+
+-- Server-issued, single-use Quant ID login transactions. Only sha256(nonce) is
+-- stored; a row is deleted the moment a token exchange consumes it.
+CREATE TABLE IF NOT EXISTS quantid_login_txns (
+  txn TEXT PRIMARY KEY,
+  nonce_hash TEXT NOT NULL,
+  created_at INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_quantid_login_txns_exp
+  ON quantid_login_txns(expires_at);
+
+-- Replay cache of Quant ID ID tokens already exchanged, kept until token exp.
+CREATE TABLE IF NOT EXISTS quantid_used_tokens (
+  token_key TEXT PRIMARY KEY,
+  expires_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_quantid_used_tokens_exp
+  ON quantid_used_tokens(expires_at);
 
 CREATE TABLE IF NOT EXISTS reports (
   id INTEGER PRIMARY KEY,
@@ -1073,6 +1120,48 @@ export class QuantZingStore {
       `),
       getAccountSession: db.prepare(
         'SELECT * FROM account_sessions WHERE sid = ? LIMIT 1',
+      ),
+      getQuantIdLink: db.prepare(
+        'SELECT * FROM quantid_links WHERE issuer = ? AND sub = ? LIMIT 1',
+      ),
+      getQuantIdLinkByDid: db.prepare(
+        'SELECT * FROM quantid_links WHERE did = ? LIMIT 1',
+      ),
+      // A link is never re-pointed: an existing (issuer, sub) row keeps its
+      // did, and only the cached profile claims are refreshed for that did.
+      insertQuantIdLink: db.prepare(`
+        INSERT INTO quantid_links(
+          issuer, sub, did, email, email_verified, name, preferred_username,
+          linked_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(issuer, sub) DO NOTHING
+      `),
+      updateQuantIdLinkProfile: db.prepare(`
+        UPDATE quantid_links SET
+          email = ?,
+          email_verified = ?,
+          name = ?,
+          preferred_username = ?,
+          updated_at = ?
+        WHERE issuer = ? AND sub = ? AND did = ?
+      `),
+      deleteQuantIdLink: db.prepare(
+        'DELETE FROM quantid_links WHERE issuer = ? AND sub = ?',
+      ),
+      insertQuantIdLoginTxn: db.prepare(
+        'INSERT INTO quantid_login_txns(txn, nonce_hash, created_at, expires_at) VALUES (?, ?, ?, ?)',
+      ),
+      consumeQuantIdLoginTxn: db.prepare(
+        'DELETE FROM quantid_login_txns WHERE txn = ? AND nonce_hash = ? AND expires_at > ?',
+      ),
+      pruneQuantIdLoginTxns: db.prepare(
+        'DELETE FROM quantid_login_txns WHERE expires_at <= ?',
+      ),
+      insertQuantIdUsedToken: db.prepare(
+        'INSERT OR IGNORE INTO quantid_used_tokens(token_key, expires_at) VALUES (?, ?)',
+      ),
+      pruneQuantIdUsedTokens: db.prepare(
+        'DELETE FROM quantid_used_tokens WHERE expires_at <= ?',
       ),
       listAccountSessions: db.prepare(`
         SELECT * FROM account_sessions
@@ -2502,6 +2591,129 @@ export class QuantZingStore {
   getAccountSession(sid) {
     if (!sid) return null
     return this._stmts.getAccountSession.get(String(sid)) || null
+  }
+
+  // -------------------------------------------------------------------------
+  // Quant ID (QuantMail) links
+  // -------------------------------------------------------------------------
+
+  getQuantIdLink(issuer, sub) {
+    if (!issuer || !sub) return null
+    return (
+      this._stmts.getQuantIdLink.get(String(issuer), String(sub)) || null
+    )
+  }
+
+  getQuantIdLinkByDid(did) {
+    if (!did) return null
+    return this._stmts.getQuantIdLinkByDid.get(String(did)) || null
+  }
+
+  upsertQuantIdLink({
+    issuer,
+    sub,
+    did,
+    email = null,
+    emailVerified = false,
+    name = null,
+    preferredUsername = null,
+  }) {
+    if (!issuer || !sub || !did) {
+      throw new Error('QuantId link requires issuer, sub and did')
+    }
+    const now = new Date().toISOString()
+    const normEmail = email ? String(email).trim().toLowerCase() : null
+    const normName = name ? String(name).slice(0, 256) : null
+    const normUsername = preferredUsername
+      ? String(preferredUsername).slice(0, 128)
+      : null
+    try {
+      this._stmts.insertQuantIdLink.run(
+        String(issuer),
+        String(sub),
+        String(did),
+        normEmail,
+        emailVerified ? 1 : 0,
+        normName,
+        normUsername,
+        now,
+        now,
+      )
+    } catch (err) {
+      // idx_quantid_links_did: this account already has a different link.
+      if (/UNIQUE constraint failed: quantid_links\.did/.test(err?.message)) {
+        throw quantIdLinkConflict(
+          'AccountAlreadyLinked',
+          'This QuantZing account is already linked to a different QuantMail account',
+        )
+      }
+      throw err
+    }
+    const row = this.getQuantIdLink(issuer, sub)
+    if (!row || row.did !== String(did)) {
+      throw quantIdLinkConflict(
+        'QuantIdAlreadyLinked',
+        'This QuantMail account is already linked to another QuantZing account',
+      )
+    }
+    this._stmts.updateQuantIdLinkProfile.run(
+      normEmail,
+      emailVerified ? 1 : 0,
+      normName,
+      normUsername,
+      now,
+      String(issuer),
+      String(sub),
+      String(did),
+    )
+    return this.getQuantIdLink(issuer, sub)
+  }
+
+  deleteQuantIdLink(issuer, sub) {
+    if (!issuer || !sub) return false
+    const res = this._stmts.deleteQuantIdLink.run(String(issuer), String(sub))
+    return Number(res.changes || 0) > 0
+  }
+
+  // Single-use login transactions: the nonce itself is never stored, only its
+  // sha256, so a database read cannot be turned into a usable nonce.
+  createQuantIdLoginTxn({txn, nonce, ttlSeconds = 600}) {
+    if (!txn || !nonce) {
+      throw new Error('QuantId login txn requires txn and nonce')
+    }
+    const nowSec = Math.floor(Date.now() / 1000)
+    this._stmts.pruneQuantIdLoginTxns.run(nowSec)
+    this._stmts.insertQuantIdLoginTxn.run(
+      String(txn),
+      crypto.createHash('sha256').update(String(nonce)).digest('hex'),
+      nowSec,
+      nowSec + Math.max(1, Math.floor(Number(ttlSeconds) || 600)),
+    )
+  }
+
+  // Atomically consume a login transaction. Returns true exactly once for an
+  // unexpired (txn, nonce) pair; every later call returns false.
+  consumeQuantIdLoginTxn(txn, nonce) {
+    if (!txn || !nonce) return false
+    const res = this._stmts.consumeQuantIdLoginTxn.run(
+      String(txn),
+      crypto.createHash('sha256').update(String(nonce)).digest('hex'),
+      Math.floor(Date.now() / 1000),
+    )
+    return Number(res.changes || 0) > 0
+  }
+
+  // Record an exchanged ID token until its expiry. Returns false when the key
+  // was already recorded, i.e. the token is being replayed.
+  markQuantIdTokenUsed(tokenKey, expiresAtSec) {
+    if (!tokenKey) return false
+    const nowSec = Math.floor(Date.now() / 1000)
+    this._stmts.pruneQuantIdUsedTokens.run(nowSec)
+    const res = this._stmts.insertQuantIdUsedToken.run(
+      String(tokenKey),
+      Math.max(nowSec + 1, Math.floor(Number(expiresAtSec) || 0)),
+    )
+    return Number(res.changes || 0) > 0
   }
 
   listAccountSessions(did) {

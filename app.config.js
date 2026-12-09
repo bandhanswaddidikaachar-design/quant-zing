@@ -609,6 +609,16 @@ module.exports = function (_config) {
         ],
       ],
       extra: {
+        /*
+         * Quant ID (QuantMail) OpenID Connect client. Mirrors the runtime
+         * EXPO_PUBLIC_QUANTID_* env vars the app reads; the issuer and client
+         * id are public values, never secrets.
+         */
+        quantid: {
+          issuer: process.env.QUANTID_ISSUER || 'https://id.quantmail.in/oidc',
+          clientId: process.env.QUANTID_CLIENT_ID || 'quantzing',
+          webOrigin: process.env.QUANTID_WEB_ORIGIN || '',
+        },
         eas: {
           build: {
             experimental: {

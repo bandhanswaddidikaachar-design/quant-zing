@@ -84,6 +84,23 @@ export function cleanError(e: unknown): string {
 }
 
 /**
+ * True when a profile lookup failed because the account does not exist: the
+ * handle did not resolve, or the DID has no profile. Network and server
+ * failures are excluded so those keep their retry affordance.
+ */
+export function isMissingProfileError(e: unknown) {
+  if (!e || isNetworkError(e)) {
+    return false
+  }
+  // oxlint-disable-next-line typescript/no-base-to-string
+  const str = typeof e === 'string' ? e : e.toString()
+  return (
+    str.includes('Unable to resolve handle') ||
+    str.includes('Profile not found')
+  )
+}
+
+/**
  * The PDS answers an app-password-scope rejection with the lexicon code
  * `InvalidToken` and a message of 'Bad token scope' or 'Bad token method'
  * (pipethrough), so the typed path matches the code AND the message. The
