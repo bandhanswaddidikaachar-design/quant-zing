@@ -55,7 +55,7 @@ async function getFile() {
  */
 async function getAndroidFile() {
   const asset = Asset.fromModule(
-    require('../../../assets/images/welcome-modal-bg.jpg'),
+    require('../../../assets/test-fixtures/quant-sky.jpg'),
   )
   await asset.downloadAsync()
 
@@ -66,7 +66,7 @@ async function getAndroidFile() {
   }
 
   /*
-   * Dimensions of the bundled asset (assets/images/welcome-modal-bg.jpg). Only
+   * Dimensions of the bundled asset (assets/test-fixtures/quant-sky.jpg). Only
    * used for downstream aspect-ratio display; the actual bytes are read from
    * disk by compressIfNeeded.
    */

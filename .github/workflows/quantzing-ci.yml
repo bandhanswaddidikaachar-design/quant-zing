@@ -65,6 +65,15 @@ jobs:
             echo "ERROR: Legacy carved-out asset import detected in src/!"
             exit 1
           fi
+          if grep -RnE "assets/images/" src/; then
+            echo "ERROR: src/ references assets/images/, whose upstream media was purged. Use first-party MIT artwork outside assets/images/ (e.g. assets/test-fixtures/)."
+            exit 1
+          fi
+          if [ -n "$(git ls-files assets/images | grep -vx 'assets/images/README.md')" ]; then
+            echo "ERROR: assets/images/ must contain only README.md:"
+            git ls-files assets/images | grep -vx 'assets/images/README.md'
+            exit 1
+          fi
           if grep -nE "ios_icon_default\.icon|ios_icon_testflight\.icon" app.config.js; then
             echo "ERROR: Legacy Bluesky butterfly .icon reference detected in app.config.js!"
             exit 1

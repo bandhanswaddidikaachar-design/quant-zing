@@ -1,0 +1,15 @@
+<!-- Copyright (c) 2026 QuantZing / Quantrinity Lab / QuantOS. MIT License. Original QA fixture artwork; quant-sky.jpg is a 1432x1025 raster export of this file. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1432" height="1025" viewBox="0 0 1432 1025">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#05070D"/>
+      <stop offset="1" stop-color="#1D9BF0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1432" height="1025" fill="url(#sky)"/>
+  <g fill="#FFFFFF" opacity="0.12">
+    <ellipse cx="240" cy="780" rx="300" ry="150"/>
+    <ellipse cx="760" cy="850" rx="420" ry="180"/>
+    <ellipse cx="1260" cy="740" rx="330" ry="160"/>
+  </g>
+</svg>
