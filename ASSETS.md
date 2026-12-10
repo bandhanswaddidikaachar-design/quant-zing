@@ -19,7 +19,8 @@ This document records the licensing status of first-party QuantZing brand assets
 | ~~assets/illustrations/~~ (purged) | Owen D. Pomery, via Brilliant Artists Ltd (upstream license) | No | **Purged from repository**; replaced by QuantZing monochrome welcome screens (`src/view/com/auth/NativeSplashScreen.tsx`, `src/view/com/auth/SplashScreen.web.tsx`) |
 | [`assets/icons/ui/`](#1-permissively-licensed-assets-safe-to-redistribute) and the fonts/glyph maps generated from it in `assets/nano-icons/nanoicons/icons-ui.*` | Phosphor Icons (MIT) and Lucide Icons and Contributors (ISC; Feather-derived icons MIT, Cole Bemis) | Separate — MIT / ISC | **Keep, with the notices in `NOTICE.md`**. The Iconists (Central) glyphs were replaced in commit `0ba9a95`. See section 4 for the native symbols |
 | [`assets/nano-icons/symbols/icons-ui.*`](#4-legacy-upstream-carved-out-directories) (iOS `.symbolset`, Android vector drawables) | Phosphor Icons (MIT) and Lucide Icons and Contributors (ISC), generated from `assets/icons/ui/` | Separate — MIT / ISC | **Keep, with the notices in `NOTICE.md`**. Regenerated from the current sources in `30eaedf`; not consumed by any build yet. See section 4 |
-| [`assets/images/`](#4-legacy-upstream-carved-out-directories) | Mixed upstream provenance | No | Carved out from MIT; replace or omit in commercial binary builds |
+| [`assets/test-fixtures/quant-sky.svg`, `assets/test-fixtures/quant-sky.jpg`](#2-quantzing-first-party-brand-assets--trademarks) | QuantZing (Quantrinity Lab / QuantOS) | Yes — MIT | **Keep.** Original first-party QA fixture (SVG source and its 1432x1025 JPEG export) used by the Android E2E picker mock and the development Gallery Storybook |
+| [`assets/images/`](#4-legacy-upstream-carved-out-directories) (binary media purged) | Mixed upstream provenance (historical) | No | **All 34 upstream media files purged**; only `assets/images/README.md` (QuantZing purge note) remains. CI rejects any `src/` reference to `assets/images/` |
 
 ---
 
@@ -44,6 +45,8 @@ The per-glyph source mapping lives in `SEMANTIC_MAP` in [`scripts/icons/migrate-
 
 **Rights Holder: QuantZing (Quantrinity Lab / QuantOS).** The **QuantZing** name, **Zing**, **Rezing**, **ZingSpaces**, **Quanty**, and the QuantZing Q-Bolt vector emblem in `src/view/icons/Logo.tsx` and `src/view/icons/Logotype.tsx` identify the QuantZing platform (`quantzing.com` · `quantzing.in`). If you fork `quantrinitylab/quant-zing` to launch a separate product, replace the QuantZing brand marks and domain identifiers with your own.
 
+**QA fixtures (MIT).** `assets/test-fixtures/quant-sky.svg` is original QuantZing artwork (a dark-sky gradient with three translucent ellipses), and `assets/test-fixtures/quant-sky.jpg` is its 1432x1025 JPEG export. Both are covered by the repository's MIT license. They replace the upstream `welcome-modal-bg.jpg` photograph and are consumed only by `src/lib/media/picker.e2e.tsx` (Android E2E image-picker mock) and `src/components/Gallery/Storybook.tsx` (development Storybook). They are not brand marks.
+
 ---
 
 ## 3. Third-Party Nominative Trademarks
@@ -57,7 +60,8 @@ Logos in `assets/icons/brands/` (`AppleLogo.svg`, `AndroidLogo.svg`), `assets/ic
 Per upstream repository disclosures:
 - **~~assets/illustrations/~~ (purged)**: Commissioned illustration files originally licensed exclusively to Bluesky Social PBC by Owen D. Pomery have been removed from the QuantZing repository. QuantZing's web and native onboarding flows use QuantZing's monochrome first-party brand components (`src/view/icons/Logo.tsx`, `src/view/com/auth/NativeSplashScreen.tsx`, and `src/view/com/auth/SplashScreen.web.tsx`).
 - **`assets/icons/ui/`**: No longer carved out. The upstream Central icon system glyphs (Iconists / David & Storm GbR) were replaced with Phosphor (MIT) and Lucide (ISC) artwork in commit `0ba9a95`; see section 1. The native symbol assets in `assets/nano-icons/symbols/` (`assets/nano-icons/symbols/icons-ui.symbols/*.symbolset` and `assets/nano-icons/symbols/icons-ui.drawables/*.xml`) were regenerated from the current `assets/icons/` sources in `30eaedf`. No build consumes them yet (`app.config.js` configures only `iconSets`). **Known gap:** `assets/nano-icons/symbols/.nanoicons-catalog.json` was intentionally left untouched and is stale (it still lists `Check_Stroke3_Corner0_Rounded` and lacks `ArrowPathUp_Stroke2_Corner1_Rounded` and `Pencil_Stroke2_Corner2_Rounded`). Nothing reads it today; it is regenerated in the symbol-config follow-up.
-- **~~assets/kawaii.png~~ and ~~assets/kawaii_smol.png~~ (purged), and `assets/images/`**: Legacy upstream mascot graphics (`kawaii.png` / `kawaii_smol.png`) have been purged; remaining `assets/images/` files are legacy upstream product graphics not covered by the MIT source code license.
+- **~~assets/kawaii.png~~ and ~~assets/kawaii_smol.png~~ (purged)**: Legacy upstream mascot graphics (`kawaii.png` / `kawaii_smol.png`) have been purged.
+- **`assets/images/` (binary media purged)**: All 34 legacy upstream product graphics (onboarding value-prop art, chat backgrounds, announcement/NUX graphics, and `welcome-modal-bg.jpg`) have been removed, including the former onboarding subdirectory. 33 had no references; `welcome-modal-bg.jpg` was replaced by the MIT fixture `assets/test-fixtures/quant-sky.jpg` (see section 2). Only `assets/images/README.md` remains, as a purge and provenance note. The files still exist in Git history before this purge and remain outside the MIT license there. The `QuantZing CI` workflow fails if any file under `src/` references `assets/images/`.
 
 ---
 

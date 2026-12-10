@@ -27,7 +27,7 @@ function asUri(value: string) {
 const brandLogo = Asset.fromModule(require('../../../assets/logo.png')).uri
 const brandLogoSmall = Asset.fromModule(require('../../../assets/logo.png')).uri
 const welcome = Asset.fromModule(
-  require('../../../assets/images/welcome-modal-bg.jpg'),
+  require('../../../assets/test-fixtures/quant-sky.jpg'),
 ).uri // 1432x1025
 
 /**
