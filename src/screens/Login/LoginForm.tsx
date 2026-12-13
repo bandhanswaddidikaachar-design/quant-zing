@@ -21,7 +21,6 @@ import {PasswordField} from '#/components/forms/PasswordField'
 import * as TextField from '#/components/forms/TextField'
 import {At_Stroke2_Corner0_Rounded as AtIcon} from '#/components/icons/At'
 import {Envelope_Stroke2_Corner0_Rounded as EmailIcon} from '#/components/icons/Envelope'
-import {createStaticClick, InlineLinkText} from '#/components/Link'
 import {Loader} from '#/components/Loader'
 import {QuantMailButton, QuantMailDivider} from '#/components/quantid/QuantMailButton'
 import {Text} from '#/components/Typography'
@@ -271,7 +270,7 @@ export const LoginForm = ({
             testID="loginUsernameInput"
             inputRef={identifierRef}
             label="Handle or email"
-            placeholder="Handle or email (e.g. you.quantzing.com)"
+            placeholder="Handle or email (e.g. you.quantzing.in or you.quantzing.com)"
             autoCapitalize="none"
             autoFocus={!IS_IOS && !initialHandle}
             autoCorrect={false}
@@ -490,22 +489,32 @@ export const LoginForm = ({
         )}
       </View>
 
-      <Text
+      <View
         style={[
-          a.text_sm,
+          a.flex_row,
+          a.flex_wrap,
+          a.align_center,
+          a.gap_xs,
           a.mt_md,
-          !gtMobile && a.text_center,
-          t.atoms.text_contrast_medium,
+          !gtMobile && a.justify_center,
         ]}>
-        <Trans>Don't have an account?</Trans>{' '}
-        <InlineLinkText
+        <Text style={[a.text_sm, t.atoms.text_contrast_medium]}>
+          <Trans>Don't have an account?</Trans>
+        </Text>
+        <Button
+          testID="loginCreateAccountButton"
           label={l`Create account`}
           accessibilityHint=""
-          style={[a.text_sm, a.font_semi_bold, {color: linkColor}]}
-          {...createStaticClick(() => onPressCreateAccount())}>
-          <Trans>Create account</Trans>
-        </InlineLinkText>
-      </Text>
+          hoverStyle={{opacity: 0.7}}
+          hitSlop={HITSLOP_10}
+          style={[{minHeight: 44, justifyContent: 'center'}]}
+          onPress={onPressCreateAccount}>
+          <ButtonText
+            style={[a.text_sm, a.font_semi_bold, {color: linkColor}]}>
+            <Trans>Create account</Trans>
+          </ButtonText>
+        </Button>
+      </View>
     </FormContainer>
   )
 }
