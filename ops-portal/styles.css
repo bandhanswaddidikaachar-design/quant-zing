@@ -262,6 +262,7 @@ button:disabled {
 .ops-select,
 .ops-textarea {
   width: 100%;
+  min-height: 44px;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);

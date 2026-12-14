@@ -1219,7 +1219,7 @@ function renderLoginScreen() {
               name="identifier"
               required
               autocomplete="username"
-              placeholder="founder.quantzing.com or staff@quantzing.com"
+              placeholder="handle or staff@quantzing.com"
               data-testid="opsLoginIdentifier"
             />
           </div>
