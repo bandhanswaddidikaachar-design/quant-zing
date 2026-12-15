@@ -50,7 +50,7 @@ jobs:
           xcodebuild -version
           swift --version
       - name: Checkout QuantZing repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup pnpm 10.28.1
         uses: pnpm/action-setup@v4
