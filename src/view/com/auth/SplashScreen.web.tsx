@@ -518,6 +518,20 @@ function Footer() {
           {item.label}
         </InlineLinkText>
       ))}
+      {[
+        {to: 'https://quantmail.in', label: 'QuantMail'},
+        {to: 'https://quanty.quantrinity.in', label: 'Quanty'},
+        {to: 'https://git.quantrinity.in', label: 'QuantGit'},
+        {to: 'https://cooks.quantrinity.in', label: 'QuantCooks'},
+      ].map(item => (
+        <InlineLinkText
+          key={item.to}
+          label={item.label}
+          to={item.to}
+          style={[a.text_xs, {color: colors.muted}]}>
+          {item.label}
+        </InlineLinkText>
+      ))}
       <Text style={[a.text_xs, {color: colors.muted}]}>© 2026 QuantZing</Text>
       <AppLanguageDropdown />
     </View>
