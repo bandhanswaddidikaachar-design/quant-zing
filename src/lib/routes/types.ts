@@ -97,6 +97,7 @@ export type CommonNavigatorParams = {
   FindContactsSettings: undefined
   InviteScanner: undefined
   Search: SearchParams
+  Explore: undefined
   Hashtag: {tag: string; author?: string}
   Topic: {topic: string}
   MessagesConversation: {

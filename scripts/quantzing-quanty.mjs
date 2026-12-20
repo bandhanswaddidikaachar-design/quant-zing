@@ -6021,7 +6021,7 @@ export function createQuantyBridge(deps = {}) {
   }
 
   // -------------------------------------------------------------------------
-  // Multi-Provider LLM Reasoning Cascade (Cloudflare Workers AI -> QuantAI -> QuantRouter -> Gemini -> Groq -> OpenRouter -> OpenAI -> Ollama)
+  // LLM Reasoning via Bifrost gateway (quant-crust / quant-mantle / quant-core)
   // -------------------------------------------------------------------------
 
   async function callQuantOsReasoning({
@@ -6062,40 +6062,12 @@ export function createQuantyBridge(deps = {}) {
       : 512
     const cloudTimeoutMs = allowToolProposals ? Math.max(timeoutMs, 10_000) : timeoutMs
 
-    // Tier 0: Cloudflare Workers AI (Serverless Edge Inference)
-    try {
-      const cfRes = await callCloudflareWorkersAi({
-        prompt,
-        mode,
-        history: recentHistory,
-        groundingBlock,
-        systemPromptAddon,
-        allowToolProposals,
-        maxTokens,
-        timeoutMs: cloudTimeoutMs,
-        imageBase64: resolvedImageBase64,
-        imageMime: resolvedImageMime,
-      })
-      if (cfRes.ok && cfRes.content) {
-        return {
-          ok: true,
-          origin: 'cloudflare-workers-ai',
-          content: cfRes.content,
-          model: cfRes.model,
-          thoughtMs: cfRes.thoughtMs,
-          provider: 'cloudflare-workers-ai',
-          latencyMs: cfRes.thoughtMs,
-        }
-      }
-    } catch {
-      // Gracefully fall through to existing Quant-AI / OmniRoute / etc.
+    // Single routing path: Bifrost gateway -> Quanty masked tiers (fail-closed)
+    const bifrostBase = String(process.env.BIFROST_BASE_URL || 'http://127.0.0.1:8080/v1').replace(/\/+$/, '')
+    const bifrostKey = String(process.env.BIFROST_VIRTUAL_KEY || '').trim()
+    if (!bifrostKey) {
+      return {ok: false, origin: 'bifrost', provider: 'bifrost', error: 'BIFROST_VIRTUAL_KEY not configured'}
     }
-
-    const urls = getQuantOsUrls()
-    const model = getValidQuantOsModel(mode)
-    const ownerId = viewerDid || 'quantzing-guest'
-    const quantos = await probeQuantOsHealth(viewerDid)
-
     const systemPrompt = [
       'You are Quanty, the sharp, witty, and genuinely helpful AI assistant built into QuantZing.',
       'Write naturally, clearly, and directly like a world-class conversational AI. Use concise markdown when helpful, stay factual, and never use emojis.',
@@ -6115,275 +6087,52 @@ export function createQuantyBridge(deps = {}) {
       {role: 'user', content: prompt},
     ]
 
-    // Tier 1: quant-ai (/v1/agent/reason)
-    if (quantos.ai.online) {
-      const aiRes = await fetchJsonWithTimeout(
-        `${urls.aiUrl}/v1/agent/reason`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            accept: 'application/json',
-            'x-quant-owner-id': ownerId,
-          },
-          body: JSON.stringify({
-            ownerId,
-            model,
-            messages: chatMessages,
-            includeMemoryContext: true,
-            includeSkillContext: true,
-            maxTokens,
-          }),
+    const bifrostModel = mode === 'deepsearch' || mode === 'think'
+      ? 'quant-core'
+      : mode === 'fast' || mode === 'drafter'
+        ? 'quant-crust'
+        : 'quant-mantle'
+    const bifrostTimeoutMs = allowToolProposals ? Math.max(timeoutMs, 10_000) : timeoutMs
+    const bifrostRes = await fetchJsonWithTimeout(
+      `${bifrostBase}/chat/completions`,
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          accept: 'application/json',
+          'x-bf-vk': bifrostKey,
+          authorization: `Bearer ${bifrostKey}`,
         },
-        timeoutMs,
-      )
-      const content = stripEmojis(
-        aiRes.data?.content ||
-          aiRes.data?.completion ||
-          aiRes.data?.choices?.[0]?.message?.content ||
-          '',
-      )
-      if (aiRes.ok && content) {
-        return {
-          ok: true,
-          origin: 'quant-ai',
-          content,
-          model: aiRes.data?.model || model,
-          provider:
-            aiRes.data?.routing?.provider ||
-            aiRes.headers?.['x-quant-provider'] ||
-            'quant-ai',
-          billingMode:
-            aiRes.data?.routing?.billingMode ||
-            aiRes.headers?.['x-quant-billing-mode'] ||
-            undefined,
-          latencyMs: aiRes.latencyMs,
-          thoughtMs: aiRes.latencyMs,
-        }
+        body: JSON.stringify({
+          model: bifrostModel,
+          messages: chatMessages,
+          max_tokens: maxTokens,
+          temperature: mode === 'drafter' ? 0.8 : 0.6,
+        }),
+      },
+      bifrostTimeoutMs,
+    )
+    const bifrostContent = stripEmojis(
+      bifrostRes.data?.choices?.[0]?.message?.content || '',
+    )
+    if (bifrostRes.ok && bifrostContent) {
+      return {
+        ok: true,
+        origin: 'bifrost',
+        content: bifrostContent,
+        model: bifrostRes.data?.model || bifrostModel,
+        provider: 'bifrost',
+        latencyMs: bifrostRes.latencyMs,
+        thoughtMs: bifrostRes.latencyMs,
       }
     }
-
-    // Tier 2: quant-router (/v1/chat/completions) — strictly valid model
-    if (quantos.router.online) {
-      const routerRes = await fetchJsonWithTimeout(
-        `${urls.routerUrl}/v1/chat/completions`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            accept: 'application/json',
-            'x-quant-owner-id': ownerId,
-          },
-          body: JSON.stringify({
-            model,
-            messages: chatMessages,
-            max_tokens: maxTokens,
-          }),
-        },
-        timeoutMs,
-      )
-      const content = stripEmojis(
-        routerRes.data?.choices?.[0]?.message?.content ||
-          routerRes.data?.content ||
-          '',
-      )
-      if (routerRes.ok && content) {
-        return {
-          ok: true,
-          origin: 'quant-router',
-          content,
-          model: routerRes.data?.model || model,
-          provider:
-            routerRes.headers?.['x-quant-provider'] ||
-            routerRes.data?.provider ||
-            'quant-router',
-          billingMode:
-            routerRes.headers?.['x-quant-billing-mode'] ||
-            routerRes.data?.billingMode ||
-            undefined,
-          latencyMs: routerRes.latencyMs,
-          thoughtMs: routerRes.latencyMs,
-        }
-      }
+    return {
+      ok: false,
+      origin: 'bifrost',
+      provider: 'bifrost',
+      status: bifrostRes.status,
+      error: bifrostRes.error || `bifrost_http_${bifrostRes.status}`,
     }
-
-    // Tier 3: Google Gemini (GEMINI_API_KEY -> gemini-2.5-flash)
-    const geminiKey = String(process.env.GEMINI_API_KEY || '').trim()
-    if (geminiKey) {
-      const geminiModel = String(
-        process.env.GEMINI_MODEL || 'gemini-2.5-flash',
-      ).trim()
-      const geminiContents = [
-        ...recentHistory.map(m => ({
-          role: m.role === 'assistant' ? 'model' : 'user',
-          parts: [{text: m.content}],
-        })),
-        {role: 'user', parts: [{text: prompt}]},
-      ]
-      const geminiRes = await fetchJsonWithTimeout(
-        `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(geminiModel)}:generateContent?key=${encodeURIComponent(geminiKey)}`,
-        {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json', accept: 'application/json'},
-          body: JSON.stringify({
-            systemInstruction: {parts: [{text: systemPrompt}]},
-            contents: geminiContents,
-            generationConfig: {
-              maxOutputTokens: maxTokens,
-              temperature: mode === 'drafter' ? 0.8 : 0.6,
-            },
-          }),
-        },
-        cloudTimeoutMs,
-      )
-      const parts = geminiRes.data?.candidates?.[0]?.content?.parts
-      const rawContent = Array.isArray(parts)
-        ? parts.map(p => p?.text || '').join('')
-        : ''
-      const content = stripEmojis(rawContent)
-      if (geminiRes.ok && content) {
-        return {
-          ok: true,
-          origin: 'gemini',
-          content,
-          model: geminiModel,
-          provider: 'google-gemini',
-          latencyMs: geminiRes.latencyMs,
-          thoughtMs: geminiRes.latencyMs,
-        }
-      }
-    }
-
-    // Tier 4: Groq OpenAI-compatible (GROQ_API_KEY -> llama-3.3-70b-versatile)
-    const groqKey = String(process.env.GROQ_API_KEY || '').trim()
-    if (groqKey) {
-      const groqModel = String(
-        process.env.GROQ_MODEL || 'llama-3.3-70b-versatile',
-      ).trim()
-      const groqRes = await fetchJsonWithTimeout(
-        'https://api.groq.com/openai/v1/chat/completions',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            accept: 'application/json',
-            Authorization: `Bearer ${groqKey}`,
-          },
-          body: JSON.stringify({
-            model: groqModel,
-            messages: chatMessages,
-            max_tokens: maxTokens,
-            temperature: mode === 'drafter' ? 0.8 : 0.6,
-          }),
-        },
-        cloudTimeoutMs,
-      )
-      const content = stripEmojis(
-        groqRes.data?.choices?.[0]?.message?.content || '',
-      )
-      if (groqRes.ok && content) {
-        return {
-          ok: true,
-          origin: 'groq',
-          content,
-          model: groqRes.data?.model || groqModel,
-          provider: 'groq',
-          latencyMs: groqRes.latencyMs,
-          thoughtMs: groqRes.latencyMs,
-        }
-      }
-    }
-
-    // Tier 5: OpenRouter or OpenAI compatible endpoint
-    const openRouterKey = String(process.env.OPENROUTER_API_KEY || '').trim()
-    const openAiKey = String(process.env.OPENAI_API_KEY || '').trim()
-    if (openRouterKey || openAiKey) {
-      const isOpenRouter = Boolean(openRouterKey)
-      const apiKey = isOpenRouter ? openRouterKey : openAiKey
-      const endpoint = isOpenRouter
-        ? String(
-            process.env.OPENROUTER_BASE_URL ||
-              'https://openrouter.ai/api/v1/chat/completions',
-          ).trim()
-        : `${String(process.env.OPENAI_BASE_URL || 'https://api.openai.com/v1').replace(/\/+$/, '')}/chat/completions`
-      const targetModel = isOpenRouter
-        ? String(process.env.OPENROUTER_MODEL || 'google/gemini-2.5-flash').trim()
-        : String(process.env.OPENAI_MODEL || 'gpt-4o-mini').trim()
-      const reqHeaders = {
-        'Content-Type': 'application/json',
-        accept: 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      }
-      if (isOpenRouter) {
-        reqHeaders['HTTP-Referer'] = 'https://quantzing.quantrinity.in'
-        reqHeaders['X-Title'] = 'QuantZing Quanty'
-      }
-      const oaiRes = await fetchJsonWithTimeout(
-        endpoint,
-        {
-          method: 'POST',
-          headers: reqHeaders,
-          body: JSON.stringify({
-            model: targetModel,
-            messages: chatMessages,
-            max_tokens: maxTokens,
-            temperature: mode === 'drafter' ? 0.8 : 0.6,
-          }),
-        },
-        cloudTimeoutMs,
-      )
-      const content = stripEmojis(
-        oaiRes.data?.choices?.[0]?.message?.content || '',
-      )
-      if (oaiRes.ok && content) {
-        return {
-          ok: true,
-          origin: isOpenRouter ? 'openrouter' : 'openai',
-          content,
-          model: oaiRes.data?.model || targetModel,
-          provider: isOpenRouter ? 'openrouter' : 'openai',
-          latencyMs: oaiRes.latencyMs,
-          thoughtMs: oaiRes.latencyMs,
-        }
-      }
-    }
-
-    // Tier 6: Local / Self-Hosted Ollama (OLLAMA_URL -> /api/chat)
-    const ollamaUrl = String(process.env.OLLAMA_URL || '')
-      .trim()
-      .replace(/\/+$/, '')
-    if (ollamaUrl) {
-      const ollamaModel = String(process.env.OLLAMA_MODEL || 'llama3.2').trim()
-      const ollamaRes = await fetchJsonWithTimeout(
-        `${ollamaUrl}/api/chat`,
-        {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json', accept: 'application/json'},
-          body: JSON.stringify({
-            model: ollamaModel,
-            messages: chatMessages,
-            stream: false,
-          }),
-        },
-        cloudTimeoutMs,
-      )
-      const content = stripEmojis(
-        ollamaRes.data?.message?.content || ollamaRes.data?.response || '',
-      )
-      if (ollamaRes.ok && content) {
-        return {
-          ok: true,
-          origin: 'ollama',
-          content,
-          model: ollamaRes.data?.model || ollamaModel,
-          provider: 'ollama',
-          latencyMs: ollamaRes.latencyMs,
-          thoughtMs: ollamaRes.latencyMs,
-        }
-      }
-    }
-
-    return {ok: false, origin: 'live-network'}
   }
 
   // -------------------------------------------------------------------------

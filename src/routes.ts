@@ -8,6 +8,7 @@ type AllNavigatableRoutes = Omit<
 
 export const router = new Router<AllNavigatableRoutes>({
   Home: '/',
+  Explore: '/explore',
   Download: '/download',
   Search: '/search',
   Atmosphere: '/atmosphere',
@@ -78,7 +79,10 @@ export const router = new Router<AllNavigatableRoutes>({
   Support: '/support',
   PrivacyPolicy: '/support/privacy',
   TermsOfService: '/support/tos',
-  CommunityGuidelines: ['/support/community-guidelines', '/community-guidelines'],
+  CommunityGuidelines: [
+    '/support/community-guidelines',
+    '/community-guidelines',
+  ],
   CopyrightPolicy: ['/support/copyright', '/copyright'],
   // hashtags
   Hashtag: '/hashtag/:tag',

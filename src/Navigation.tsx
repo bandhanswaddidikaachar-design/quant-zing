@@ -120,6 +120,7 @@ import {QuantIdCallbackScreen} from '#/screens/QuantIdCallback'
 import {ArticlesScreen} from '#/screens/QuantZing/ArticlesScreen'
 import {CreatorStudioScreen} from '#/screens/QuantZing/CreatorStudioScreen'
 import {DownloadScreen} from '#/screens/QuantZing/DownloadScreen'
+import {ExploreScreen} from '#/screens/QuantZing/ExploreScreen'
 import {HelpScreen} from '#/screens/QuantZing/HelpScreen'
 import {PrivacyScreen} from '#/screens/QuantZing/PrivacyScreen'
 import {QuantyScreen} from '#/screens/QuantZing/QuantyScreen'
@@ -197,6 +198,11 @@ function commonScreens(Stack: typeof Flat, unreadCountLabel?: string) {
         name="NotFound"
         getComponent={() => NotFoundScreen}
         options={{title: title(msg`Not Found`)}}
+      />
+      <Stack.Screen
+        name="Explore"
+        getComponent={() => ExploreScreen}
+        options={{title: title(msg`Explore`)}}
       />
       <Stack.Screen
         name="QuantIdCallback"
@@ -1013,7 +1019,9 @@ const FlatNavigator = ({
       <Flat.Screen
         name="Home"
         getComponent={() => HomeScreen}
-        options={{title: title(msg`Home`)}}
+        options={{
+          title: 'QuantZing — Real-time conversation, news, and Quanty',
+        }}
       />
       <Flat.Screen
         name="Search"
@@ -1207,6 +1215,13 @@ function RoutesContainer({children}: React.PropsWithChildren<{}>) {
       ref={navigationRef}
       linking={LINKING}
       theme={theme}
+      documentTitle={{
+        formatter: (options, route) =>
+          options?.title ??
+          (route?.name === 'Home'
+            ? 'QuantZing — Real-time conversation, news, and Quanty'
+            : route?.name),
+      }}
       onStateChange={() => {
         const currentScreen = getCurrentRouteName()
         // do this before metric

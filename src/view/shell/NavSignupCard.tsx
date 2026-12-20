@@ -31,7 +31,10 @@ let NavSignupCard = ({}: {}): React.ReactNode => {
 
   return (
     <View style={[{maxWidth: 245}]}>
-      <Link to="/" label="QuantZing - Home">
+      <Link
+        to="/"
+        label="QuantZing - Home"
+        style={[{minHeight: 44, justifyContent: 'center'}]}>
         <View style={[a.flex_row, a.align_center, a.gap_sm]}>
           <Logo allowVariants={false} width={34} fill="sky" />
           <Logotype width={110} />
@@ -51,7 +54,8 @@ let NavSignupCard = ({}: {}): React.ReactNode => {
           label={_(msg`Create account`)}
           size="small"
           variant="solid"
-          color="primary">
+          color="primary"
+          style={[{minHeight: 44}]}>
           <ButtonText>
             <Trans>Create account</Trans>
           </ButtonText>
@@ -61,14 +65,15 @@ let NavSignupCard = ({}: {}): React.ReactNode => {
           label={_(msg`Sign in`)}
           size="small"
           variant="solid"
-          color="secondary">
+          color="secondary"
+          style={[{minHeight: 44}]}>
           <ButtonText>
             <Trans>Sign in</Trans>
           </ButtonText>
         </Button>
       </View>
 
-      <View style={[a.mt_md, a.w_full, {height: 32}]}>
+      <View style={[a.mt_md, a.w_full, {minHeight: 44}]}>
         <AppLanguageDropdown />
       </View>
     </View>

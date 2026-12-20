@@ -146,3 +146,7 @@ docs/superpowers/
 
 # QuantZing local sovereign PDS data store
 .quantzing-data/
+
+# local backup files
+*.bak
+*.bak-*

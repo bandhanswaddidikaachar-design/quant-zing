@@ -527,7 +527,10 @@ function NavItem({
               : undefined,
           currentHandle: currentAccount?.handle,
         })
-      : isTab(currentRouteInfo.name, pathName)
+      : navItem === 'search'
+        ? isTab(currentRouteInfo.name, 'Search') ||
+          currentRouteInfo.name === 'Explore'
+        : isTab(currentRouteInfo.name, pathName)
   const isSelected =
     IS_NATIVE && tab
       ? getTabState(navigationState, tab) !== TabState.Outside
@@ -572,11 +575,13 @@ function NavItem({
         a.outline_inset_1,
         a.transition_color,
         minimal
-          ? {padding: 10}
+          ? {padding: 10, minHeight: 44, minWidth: 44, justifyContent: 'center'}
           : {
               paddingVertical: 8,
               paddingHorizontal: 14,
               alignSelf: 'flex-start',
+              minHeight: 44,
+              justifyContent: 'center',
             },
       ]}
       hoverStyle={t.atoms.bg_contrast_25}
@@ -1005,11 +1010,18 @@ function MoreNavMenu({
                   ? t.atoms.bg_contrast_25
                   : a.transition_delay_50ms,
                 minimal
-                  ? {padding: 10}
+                  ? {
+                      padding: 10,
+                      minHeight: 44,
+                      minWidth: 44,
+                      justifyContent: 'center',
+                    }
                   : {
                       paddingVertical: 8,
                       paddingHorizontal: 14,
                       alignSelf: 'flex-start',
+                      minHeight: 44,
+                      justifyContent: 'center',
                     },
               ]}>
               <View
@@ -1150,7 +1162,7 @@ export function DesktopLeftNav({
         />
         <NavItem
           label="Explore"
-          href="/search"
+          href="/explore"
           navItem="search"
           onNavigateTab={onNavigateTab}
           minimal={leftNavMinimal}

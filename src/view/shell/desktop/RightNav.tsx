@@ -106,7 +106,9 @@ function SidebarRelevantPeopleInner({
       <View style={[a.flex_row, a.align_center, a.gap_sm]}>
         <UserAvatar size={40} avatar={profile.avatar} type="user" />
         <View style={[a.flex_1, a.gap_2xs]}>
-          <Text numberOfLines={1} style={[a.text_sm, a.font_bold, t.atoms.text]}>
+          <Text
+            numberOfLines={1}
+            style={[a.text_sm, a.font_bold, t.atoms.text]}>
             {profile.displayName || profile.handle}
           </Text>
           <Text
@@ -121,10 +123,9 @@ function SidebarRelevantPeopleInner({
             color={isFollowing ? 'secondary' : 'primary'}
             label={isFollowing ? 'Following' : 'Follow'}
             accessibilityHint=""
+            style={[{minHeight: 44}]}
             onPress={onPressFollow}>
-            <ButtonText>
-              {isFollowing ? 'Following' : 'Follow'}
-            </ButtonText>
+            <ButtonText>{isFollowing ? 'Following' : 'Follow'}</ButtonText>
           </Button>
         )}
       </View>
@@ -189,9 +190,7 @@ export function DesktopRightNav({routeName}: {routeName: string}) {
   const cardWidth = centerColumnOffset ? 250 : 300
   const showLoggedOutBottomBar = !hasSession && leftNavMinimal
   const rowHoverBg =
-    t.scheme === 'dark'
-      ? 'rgba(255, 255, 255, 0.03)'
-      : 'rgba(15, 20, 25, 0.03)'
+    t.scheme === 'dark' ? 'rgba(255, 255, 255, 0.03)' : 'rgba(15, 20, 25, 0.03)'
 
   return (
     <View
@@ -260,13 +259,12 @@ export function DesktopRightNav({routeName}: {routeName: string}) {
                 ]}>
                 LIVE ZINGSPACES ({liveSpaces.length})
               </Text>
-              <Link to="/spaces" label="Open ZingSpaces">
+              <Link
+                to="/spaces"
+                label="Open ZingSpaces"
+                style={[a.justify_center, a.px_xs, {minHeight: 44}]}>
                 <Text
-                  style={[
-                    a.text_xs,
-                    a.font_semi_bold,
-                    {color: colors.accent},
-                  ]}>
+                  style={[a.text_xs, a.font_semi_bold, {color: colors.accent}]}>
                   Join
                 </Text>
               </Link>
@@ -284,7 +282,7 @@ export function DesktopRightNav({routeName}: {routeName: string}) {
                     a.px_xs,
                     a.rounded_sm,
                     a.overflow_hidden,
-                    {minWidth: 0},
+                    {minWidth: 0, minHeight: 44, justifyContent: 'center'},
                   ]}
                   hoverStyle={{backgroundColor: rowHoverBg}}>
                   <View
@@ -374,13 +372,12 @@ export function DesktopRightNav({routeName}: {routeName: string}) {
                 ]}>
                 Today's News
               </Text>
-              <Link to="/quanty" label="Open Quanty News">
+              <Link
+                to="/quanty"
+                label="Open Quanty News"
+                style={[a.justify_center, a.px_xs, {minHeight: 44}]}>
                 <Text
-                  style={[
-                    a.text_xs,
-                    a.font_semi_bold,
-                    {color: colors.accent},
-                  ]}>
+                  style={[a.text_xs, a.font_semi_bold, {color: colors.accent}]}>
                   Quanty
                 </Text>
               </Link>
@@ -404,7 +401,7 @@ export function DesktopRightNav({routeName}: {routeName: string}) {
                     a.px_xs,
                     a.rounded_sm,
                     a.overflow_hidden,
-                    {minWidth: 0},
+                    {minWidth: 0, minHeight: 44, justifyContent: 'center'},
                   ]}
                   hoverStyle={{backgroundColor: rowHoverBg}}>
                   <View
@@ -486,31 +483,40 @@ export function DesktopRightNav({routeName}: {routeName: string}) {
           </>
         )}
 
-        <Text
-          style={[
-            a.w_full,
-            a.px_xs,
-            a.text_xs,
-            a.leading_snug,
-            {color: colors.muted},
-          ]}>
+        <View
+          style={[a.w_full, a.px_xs, a.flex_row, a.flex_wrap, a.align_center]}>
           <InlineLinkText
             to="/help"
-            style={[a.text_xs, {color: colors.muted}]}
+            style={[
+              a.text_xs,
+              {color: colors.muted},
+              {minHeight: 44, justifyContent: 'center', paddingHorizontal: 4},
+              web({display: 'inline-flex', alignItems: 'center'}),
+            ]}
             label="Feedback">
             Feedback
           </InlineLinkText>
           <Text style={[a.text_xs, {color: colors.muted}]}>{' · '}</Text>
           <InlineLinkText
             to="/privacy"
-            style={[a.text_xs, {color: colors.muted}]}
+            style={[
+              a.text_xs,
+              {color: colors.muted},
+              {minHeight: 44, justifyContent: 'center', paddingHorizontal: 4},
+              web({display: 'inline-flex', alignItems: 'center'}),
+            ]}
             label="Privacy">
             Privacy
           </InlineLinkText>
           <Text style={[a.text_xs, {color: colors.muted}]}>{' · '}</Text>
           <InlineLinkText
             to="/terms"
-            style={[a.text_xs, {color: colors.muted}]}
+            style={[
+              a.text_xs,
+              {color: colors.muted},
+              {minHeight: 44, justifyContent: 'center', paddingHorizontal: 4},
+              web({display: 'inline-flex', alignItems: 'center'}),
+            ]}
             label="Terms">
             Terms
           </InlineLinkText>
@@ -518,16 +524,21 @@ export function DesktopRightNav({routeName}: {routeName: string}) {
           <InlineLinkText
             label="Help"
             to="/help"
-            style={[a.text_xs, {color: colors.muted}]}>
+            style={[
+              a.text_xs,
+              {color: colors.muted},
+              {minHeight: 44, justifyContent: 'center', paddingHorizontal: 4},
+              web({display: 'inline-flex', alignItems: 'center'}),
+            ]}>
             Help
           </InlineLinkText>
           <Text style={[a.text_xs, {color: colors.muted}]}>
             {' · © QuantZing'}
           </Text>
-        </Text>
+        </View>
 
         {!hasSession && leftNavMinimal && (
-          <View style={[a.w_full, {height: 32}]}>
+          <View style={[a.w_full, {minHeight: 44}]}>
             <AppLanguageDropdown />
           </View>
         )}

@@ -1,4 +1,4 @@
-import {useCallback, useMemo, useState} from 'react'
+﻿import {useCallback, useMemo, useState} from 'react'
 import {
   ActivityIndicator,
   Keyboard,
@@ -8,6 +8,7 @@ import {
   View,
 } from 'react-native'
 import Svg, {Circle} from 'react-native-svg'
+import {type AtIdentifierString} from '@atproto/syntax'
 import {RichText} from '@bsky/sdk/richtext'
 import {useNavigation} from '@react-navigation/native'
 import {useQueryClient} from '@tanstack/react-query'
@@ -32,10 +33,12 @@ import {
   useRequireAuth,
   useSession,
 } from '#/state/session'
+import {useLoggedOutViewControls} from '#/state/shell/logged-out'
+import {useCloseAllActiveElements} from '#/state/util'
 import {MAX_GALLERY_IMAGES} from '#/view/com/composer/state/composer'
 import {UserAvatar} from '#/view/com/util/UserAvatar'
 import {atoms as a, useTheme, web} from '#/alf'
-import {Button} from '#/components/Button'
+import {Button, ButtonText} from '#/components/Button'
 import {useSheetWrapper} from '#/components/Dialog/sheet-wrapper'
 import {BulletList_Stroke2_Corner0_Rounded as PollIcon} from '#/components/icons/BulletList'
 import {Camera_Stroke2_Corner0_Rounded as CameraIcon} from '#/components/icons/Camera'
@@ -71,6 +74,8 @@ export function ComposerPrompt() {
   const pdsClient = useMaybePdsClient()
   const {hasSession, currentAccount} = useSession()
   const requireAuth = useRequireAuth()
+  const {requestSwitchToAccount} = useLoggedOutViewControls()
+  const closeAllActiveElements = useCloseAllActiveElements()
   const {openComposer} = useOpenComposer()
   const profile = useCurrentAccountProfile()
   const {requestCameraAccessIfNeeded} = useCameraPermission()
@@ -133,8 +138,7 @@ export function ComposerPrompt() {
       return
     }
 
-    const postText =
-      trimmedDraft || (pollOpen ? 'Vote in this Zing Poll:' : '')
+    const postText = trimmedDraft || (pollOpen ? 'Vote in this Zing Poll:' : '')
     if (!postText) {
       openComposer({
         logContext: 'Fab',
@@ -206,9 +210,9 @@ export function ComposerPrompt() {
           }
         }
         await pdsClient.call(com.atproto.repo.createRecord, {
-          repo: did as any,
+          repo: ing,
           collection: 'app.bsky.feed.post',
-          record: record as any,
+          record: record as never,
           validate: false,
         })
       } else {
@@ -226,8 +230,9 @@ export function ComposerPrompt() {
       Toast.show(pollInput ? 'Zing Poll published' : 'Zing published', {
         type: 'success',
       })
-    } catch (err: any) {
-      Toast.show(err?.message || 'Unable to publish Zing right now', {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : undefined
+      Toast.show(message || 'Unable to publish Zing right now', {
         type: 'warning',
       })
     } finally {
@@ -359,7 +364,7 @@ export function ComposerPrompt() {
           })
         }
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (!String(err).toLowerCase().includes('cancel')) {
         ax.logger.error('Error opening image picker', {error: err})
       }
@@ -410,12 +415,68 @@ export function ComposerPrompt() {
         imageUris: nativeImageUris,
         logContext: 'Fab',
       })
-    } catch (err: any) {
+    } catch (err: unknown) {
       if (!String(err).toLowerCase().includes('cancel')) {
         ax.logger.error('Error opening camera', {error: err})
       }
     }
   }, [ax, openComposer, requestCameraAccessIfNeeded, trimmedDraft])
+
+  const showSignIn = useCallback(() => {
+    closeAllActiveElements()
+    requestSwitchToAccount({requestedAccount: 'none'})
+  }, [closeAllActiveElements, requestSwitchToAccount])
+
+  const showCreateAccount = useCallback(() => {
+    closeAllActiveElements()
+    requestSwitchToAccount({requestedAccount: 'new'})
+  }, [closeAllActiveElements, requestSwitchToAccount])
+
+  if (!hasSession) {
+    return (
+      <View
+        testID="signedOutComposerPrompt"
+        style={[
+          {
+            backgroundColor: colors.bg,
+            borderBottomWidth: 1,
+            borderColor: colors.border,
+            paddingHorizontal: 16,
+            paddingVertical: 12,
+            gap: 8,
+          },
+        ]}>
+        <Text style={[a.text_md, a.font_bold, {color: colors.text}]}>
+          Join the conversation
+        </Text>
+        <Text style={[a.text_sm, {color: colors.muted}]}>
+          Sign in or create an account to Zing, reply, and react.
+        </Text>
+        <View style={[a.flex_row, a.align_center, a.gap_sm, a.flex_wrap]}>
+          <Button
+            testID="signedOutComposerCreateBtn"
+            onPress={showCreateAccount}
+            label="Create account"
+            size="small"
+            variant="solid"
+            color="primary"
+            style={[a.rounded_full, {minHeight: 44}]}>
+            <ButtonText>Create account</ButtonText>
+          </Button>
+          <Button
+            testID="signedOutComposerSignInBtn"
+            onPress={showSignIn}
+            label="Sign in"
+            size="small"
+            variant="solid"
+            color="secondary"
+            style={[a.rounded_full, {minHeight: 44}]}>
+            <ButtonText>Sign in</ButtonText>
+          </Button>
+        </View>
+      </View>
+    )
+  }
 
   if (!IS_WEB && !profile) {
     return null
@@ -425,11 +486,7 @@ export function ComposerPrompt() {
   const progressRatio = Math.min(charCount / MAX_WAVE_LENGTH, 1)
   const strokeDashoffset = PROGRESS_CIRCUMFERENCE * (1 - progressRatio)
   const ringColor =
-    charCount >= 280
-      ? '#F4212E'
-      : charCount >= 260
-        ? '#FFAD1F'
-        : '#1D9BF0'
+    charCount >= 280 ? '#F4212E' : charCount >= 260 ? '#FFAD1F' : '#1D9BF0'
 
   return (
     <View
@@ -461,6 +518,7 @@ export function ComposerPrompt() {
             placeholderTextColor={colors.muted}
             multiline
             accessibilityLabel="What's zinging?"
+            accessibilityHint="Compose a new Zing"
             style={[
               {
                 color: colors.text,
@@ -504,7 +562,8 @@ export function ComposerPrompt() {
                 <Pressable
                   onPress={onTogglePoll}
                   accessibilityRole="button"
-                  accessibilityLabel="Remove poll">
+                  accessibilityLabel="Remove poll"
+                  accessibilityHint="Removes the poll from this Zing">
                   <Text style={[a.text_xs, {color: colors.like}]}>
                     Remove poll
                   </Text>
@@ -521,6 +580,7 @@ export function ComposerPrompt() {
                     placeholderTextColor={colors.muted}
                     maxLength={60}
                     accessibilityLabel={`Poll choice ${index + 1}`}
+                    accessibilityHint="Enter an option for the poll"
                     style={[
                       a.flex_1,
                       {
@@ -541,6 +601,7 @@ export function ComposerPrompt() {
                       onPress={() => onRemovePollOption(index)}
                       accessibilityRole="button"
                       accessibilityLabel={`Remove choice ${index + 1}`}
+                      accessibilityHint="Removes this poll option"
                       style={[
                         a.align_center,
                         a.justify_center,
@@ -567,6 +628,7 @@ export function ComposerPrompt() {
                     onPress={onAddPollOption}
                     accessibilityRole="button"
                     accessibilityLabel="Add poll choice"
+                    accessibilityHint="Adds another poll option"
                     style={[a.flex_row, a.align_center, a.gap_xs]}>
                     <PlusIcon width={14} style={{color: colors.accent}} />
                     <Text
@@ -593,6 +655,7 @@ export function ComposerPrompt() {
                         key={d.hours}
                         accessibilityRole="button"
                         accessibilityLabel={`Poll duration ${d.label}`}
+                        accessibilityHint="Sets how long the poll runs"
                         onPress={() => setPollDurationHours(d.hours)}
                         style={[
                           a.px_xs,
@@ -638,6 +701,7 @@ export function ComposerPrompt() {
               <Pressable
                 accessibilityRole="button"
                 accessibilityLabel="Who can reply: Everyone can reply"
+                accessibilityHint="Reply visibility is currently set to everyone"
                 style={({pressed}) => [
                   a.flex_row,
                   a.align_center,
@@ -723,6 +787,7 @@ export function ComposerPrompt() {
                 onPress={onPressTagQuanty}
                 accessibilityRole="button"
                 accessibilityLabel="Mention @quanty in Zing"
+                accessibilityHint="Adds @quanty to your Zing text"
                 style={({pressed}) => [
                   a.align_center,
                   a.justify_center,
@@ -800,6 +865,7 @@ export function ComposerPrompt() {
                 accessibilityLabel={
                   hasSession ? 'Post Zing' : 'Sign in to Zing'
                 }
+                accessibilityHint="Publishes your Zing"
                 style={({pressed}) => [
                   a.flex_row,
                   a.align_center,

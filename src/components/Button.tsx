@@ -607,11 +607,18 @@ export const Button = forwardRef<React.ComponentRef<typeof View>, ButtonProps>(
       [state, variant, color, size, shape, disabled],
     )
 
+    const defaultHitSlop =
+      (shape === 'round' || shape === 'square') &&
+      (size === 'tiny' || size === 'small' || size === 'medium')
+        ? 10
+        : undefined
+
     return (
       <PressableComponent
         role="button"
         accessibilityHint={undefined} // optional
         {...rest}
+        hitSlop={rest.hitSlop ?? defaultHitSlop}
         ref={ref}
         aria-label={label}
         aria-pressed={state.pressed}

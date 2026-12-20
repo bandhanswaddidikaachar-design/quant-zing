@@ -1650,7 +1650,7 @@ const OFFICIAL_GENESIS_ACCOUNTS = [
     email: 'lab@quantrinity.in',
     displayName: 'Quantrinity Lab',
     description:
-      'Building the sovereign QuantOS stack: QuantZing, QuantMail, QuantAI, QuantChat, QuantDrive & independent cloud infrastructure.',
+      'Building the sovereign QuantOS stack: QuantZing, QuantMail, Quanty, QuantGit, QuantCooks & independent cloud infrastructure.',
     avatarVariant: 'quantrinity',
     createdAt: '2026-01-01T00:02:00.000Z',
   },
@@ -1980,7 +1980,7 @@ function ensureStoreBootstrapped(store) {
           rkey: '3mquantzing003',
           did: QUANTRINITY_DID,
           minutesAgo: 34,
-          text: 'QuantZing is now running on dedicated sovereign infrastructure under quantzing.quantrinity.in alongside QuantMail, QuantAI, and QuantChat. Zero third-party feed lock-in, full protocol ownership from day one. #QuantOS #Quantrinity #CloudInfra',
+          text: 'QuantZing is now running on dedicated sovereign infrastructure under quantzing.quantrinity.in alongside QuantMail, Quanty, QuantGit, and QuantCooks. Zero third-party feed lock-in, full protocol ownership from day one. #QuantOS #Quantrinity #CloudInfra',
         },
         {
           rkey: '3mquantzing004',
@@ -3324,6 +3324,38 @@ function buildLocalReplyRef(store, postRec, viewerDid, origin) {
   }
 }
 
+function isQaTestAccountRecord(acc) {
+  if (!acc) return false
+  const handle = String(acc.handle || '').trim().toLowerCase()
+  if (handle) {
+    const localPart = handle.split('.')[0] || ''
+    if (
+      /^(?:audit|qa)(?:[._-]|$|\d)/i.test(localPart) ||
+      /^(?:e2e|smoke)(?:[._-]|$|\d)/i.test(localPart) ||
+      /^(?:test(?:er|user|account)?|dummy)(?:[._-]|$|\d)/i.test(localPart)
+    ) {
+      return true
+    }
+  }
+  const displayName = String(
+    acc.profile?.displayName || acc.displayName || '',
+  ).trim()
+  if (displayName) {
+    if (
+      /\baudit\s*tester(?:\s*\d+)?\b/i.test(displayName) ||
+      /\baudit\s*[-_#]?\s*\d+\b/i.test(displayName) ||
+      /\bqa\s*(?:tester|bot|account|user|run)\b/i.test(displayName) ||
+      /\bqa\s*[-_#]\s*[a-z0-9]+\b/i.test(displayName) ||
+      /\be2e\s*(?:tester|test|user|account)\b/i.test(displayName) ||
+      /\bsmoke\s*test(?:er)?\b/i.test(displayName) ||
+      /\btest\s*(?:account|user|tester)\b/i.test(displayName)
+    ) {
+      return true
+    }
+  }
+  return false
+}
+
 function getLocalFeedItems(
   storeOrDb,
   viewerDid,
@@ -3354,8 +3386,13 @@ function getLocalFeedItems(
   })
 
   const items = []
+  const viewerAccount = viewerDid ? store.getAccountByDid(viewerDid) : null
+  const hideQaAuthors = !isQaTestAccountRecord(viewerAccount)
   for (const postRec of queried.records) {
     if (isRecordHiddenForViewer(store, postRec, viewerDid)) continue
+    if (hideQaAuthors && isQaTestAccountRecord(store.getAccountByDid(postRec.repo))) {
+      continue
+    }
     const postView = buildLocalPostView(store, postRec, viewerDid, origin)
     if (!postView) continue
     const replyRef = postRec.value?.reply?.parent?.uri
@@ -3378,6 +3415,7 @@ function getLocalFeedItems(
     for (const rep of reposts) {
       const reposterAcc = store.getAccountByDid(rep.repo)
       if (!reposterAcc || isAccountSuspendedOrBanned(reposterAcc)) continue
+      if (hideQaAuthors && isQaTestAccountRecord(reposterAcc)) continue
       const targetUri = store.canonicalizeUri(rep?.value?.subject?.uri)
       if (!targetUri) continue
       const dedupeKey = `${rep.repo}|${targetUri}`
@@ -3385,6 +3423,9 @@ function getLocalFeedItems(
       seenRepostKey.add(dedupeKey)
       const targetRec = findLocalPostByUri(store, targetUri)
       if (!targetRec || isRecordHiddenForViewer(store, targetRec, viewerDid)) {
+        continue
+      }
+      if (hideQaAuthors && isQaTestAccountRecord(store.getAccountByDid(targetRec.repo))) {
         continue
       }
       const targetView = buildLocalPostView(store, targetRec, viewerDid, origin)

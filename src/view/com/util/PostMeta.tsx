@@ -102,7 +102,13 @@ let PostMeta = (opts: PostMetaOpts): React.ReactNode => {
                 a.leading_tight,
                 a.flex_shrink_0,
                 {maxWidth: '70%'},
-                web({direction: 'ltr', unicodeBidi: 'isolate'}),
+                {minHeight: 44, paddingVertical: 10, justifyContent: 'center'},
+                web({
+                  direction: 'ltr',
+                  unicodeBidi: 'isolate',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                }),
               ]}>
               {forceLTR(
                 sanitizeDisplayName(
@@ -129,6 +135,8 @@ let PostMeta = (opts: PostMetaOpts): React.ReactNode => {
                 t.atoms.text_contrast_medium,
                 a.leading_tight,
                 {flexShrink: 10},
+                {minHeight: 44, paddingVertical: 10, justifyContent: 'center'},
+                web({display: 'inline-flex', alignItems: 'center'}),
               ]}>
               {NON_BREAKING_SPACE + sanitizeHandle(handle, '@')}
             </MaybeLinkText>
@@ -151,8 +159,11 @@ let PostMeta = (opts: PostMetaOpts): React.ReactNode => {
                 IS_ANDROID && a.flex_grow,
                 a.text_right,
                 t.atoms.text_contrast_medium,
+                {minHeight: 44, paddingVertical: 10, justifyContent: 'center'},
                 web({
                   whiteSpace: 'nowrap',
+                  display: 'inline-flex',
+                  alignItems: 'center',
                 }),
               ]}>
               {!IS_ANDROID && (

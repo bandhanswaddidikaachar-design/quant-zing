@@ -118,7 +118,7 @@ export function DownloadScreen() {
       void Linking.openURL(href)
     }
     setInstallFeedback(
-      `Downloading QuantZing Android Native APK${release?.android.sizeLabel ? ` (${release.android.sizeLabel})` : ''} directly from Sovereign servers.`,
+      `Downloading QuantZing Android Native APK${release?.android.sizeLabel ? ` (${release.android.sizeLabel})` : ''} from the QuantZing release server.`,
     )
   }, [release, resolveDownloadHref])
 
@@ -272,10 +272,9 @@ export function DownloadScreen() {
                 a.text_md,
                 {color: colors.muted, lineHeight: 22, maxWidth: 640},
               ]}>
-              Install QuantZing directly from our sovereign release distribution
-              on {displayDomain}. Signed Android Native APK, iPhone & iPad
-              Direct Profile (.mobileconfig), and Instant Web App (PWA) ready
-              now.
+              Install QuantZing directly from our release distribution on{' '}
+              {displayDomain}. Android Native APK, iPhone & iPad Direct Profile
+              (.mobileconfig), and Instant Web App (PWA) ready now.
             </Text>
           </View>
 
@@ -342,7 +341,7 @@ export function DownloadScreen() {
                       Android Native App (Direct APK)
                     </Text>
                     <Text style={[a.text_xs, {color: colors.muted}]}>
-                      Signed Android package · Direct sovereign download
+                      Android package · Direct download
                     </Text>
                   </View>
                 </View>
@@ -364,7 +363,7 @@ export function DownloadScreen() {
               </View>
 
               <Text style={[a.text_sm, {color: colors.muted, lineHeight: 20}]}>
-                Download the native signed QuantZing Android installer (
+                Download the native QuantZing Android installer (
                 {release?.android.sizeLabel || 'Direct APK'}) hosted directly on{' '}
                 {displayDomain}. Full-screen native layout, Reels, ZingSpaces,
                 and Quanty AI without Play Store delays.
@@ -385,7 +384,7 @@ export function DownloadScreen() {
                 <View style={[a.flex_row, a.align_center, a.gap_xs]}>
                   <ShieldIcon width={14} fill={colors.rezing} />
                   <Text style={[a.text_xs, a.font_bold, {color: colors.text}]}>
-                    Release Verification · v{displayVersion}{' '}
+                    Release checksum · v{displayVersion}{' '}
                     {release?.android.sizeLabel
                       ? `(${release.android.sizeLabel})`
                       : ''}
@@ -402,7 +401,7 @@ export function DownloadScreen() {
                   ]}>
                   SHA-256:{' '}
                   {release?.android.sha256 ||
-                    'Verified on sovereign release server (/download/quantzing-android.apk)'}
+                    'SHA-256 not available — check /download for release metadata'}
                 </Text>
               </View>
 
@@ -726,7 +725,7 @@ export function DownloadScreen() {
             ]}>
             <View style={{gap: 2, flex: 1}}>
               <Text style={[a.text_sm, a.font_bold, {color: colors.text}]}>
-                Sovereign Distribution · com.quantzing.app
+                Release Distribution · com.quantzing.app
               </Text>
               <Text style={[a.text_xs, {color: colors.muted}]}>
                 Direct APK, iOS Configuration Profile (.mobileconfig), and PWA

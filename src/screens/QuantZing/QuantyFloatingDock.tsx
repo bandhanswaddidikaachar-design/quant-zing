@@ -503,6 +503,7 @@ export function QuantyFloatingDock({routeName}: {routeName?: string}) {
             {
               paddingHorizontal: isMobile ? 14 : 16,
               paddingVertical: isMobile ? 8 : 10,
+              minHeight: 44,
               backgroundColor: pillBg,
               borderWidth: 1,
               borderColor: colors.border,
@@ -583,7 +584,7 @@ export function QuantyFloatingDock({routeName}: {routeName?: string}) {
                 a.align_center,
                 a.justify_center,
                 a.rounded_full,
-                {width: 30, height: 30},
+                {width: 44, height: 44},
                 web({cursor: 'pointer'}),
               ]}>
               <PlusIcon size="xs" fill={colors.muted} />
@@ -600,7 +601,7 @@ export function QuantyFloatingDock({routeName}: {routeName?: string}) {
               a.align_center,
               a.justify_center,
               a.rounded_full,
-              {width: 30, height: 30},
+              {width: 44, height: 44},
               web({cursor: 'pointer'}),
             ]}>
             <ExpandIcon size="xs" fill={colors.muted} />
@@ -616,7 +617,7 @@ export function QuantyFloatingDock({routeName}: {routeName?: string}) {
               a.align_center,
               a.justify_center,
               a.rounded_full,
-              {width: 30, height: 30},
+              {width: 44, height: 44},
               web({cursor: 'pointer'}),
             ]}>
             <CloseIcon size="xs" fill={colors.muted} />
@@ -675,6 +676,8 @@ export function QuantyFloatingDock({routeName}: {routeName?: string}) {
                     a.align_center,
                     {
                       paddingVertical: 9,
+                      minHeight: 44,
+                      justifyContent: 'center',
                       backgroundColor: composerBg,
                       borderWidth: 1,
                       borderColor: colors.border,
@@ -787,7 +790,7 @@ export function QuantyFloatingDock({routeName}: {routeName?: string}) {
                 a.justify_between,
                 a.px_sm,
                 a.py_xs,
-                {borderRadius: 10},
+                {borderRadius: 10, minHeight: 44},
                 web({cursor: 'pointer'}),
               ]}>
               <Text style={[a.text_xs, a.font_semi_bold, {color: colors.text}]}>
@@ -835,7 +838,12 @@ export function QuantyFloatingDock({routeName}: {routeName?: string}) {
               accessibilityLabel="Remove attached post"
               accessibilityHint=""
               onPress={() => setAttachedPost(null)}
-              style={[{padding: 4}, web({cursor: 'pointer'})]}>
+              style={[
+                a.align_center,
+                a.justify_center,
+                {minWidth: 44, minHeight: 44},
+                web({cursor: 'pointer'}),
+              ]}>
               <CloseIcon size="xs" fill={colors.muted} />
             </Pressable>
           </View>
@@ -857,6 +865,8 @@ export function QuantyFloatingDock({routeName}: {routeName?: string}) {
                   a.py_2xs,
                   {
                     borderRadius: 99,
+                    minHeight: 44,
+                    justifyContent: 'center',
                     backgroundColor: composerBg,
                     borderWidth: 1,
                     borderColor: colors.border,
@@ -955,8 +965,8 @@ export function QuantyFloatingDock({routeName}: {routeName?: string}) {
               a.justify_center,
               a.rounded_full,
               {
-                width: 32,
-                height: 32,
+                width: 44,
+                height: 44,
                 backgroundColor: colors.ctaBg,
                 opacity: isLoading || !prompt.trim() ? 0.35 : 1,
               },

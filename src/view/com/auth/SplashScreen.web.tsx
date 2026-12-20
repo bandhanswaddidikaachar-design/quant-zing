@@ -21,7 +21,7 @@ import {Button, ButtonText} from '#/components/Button'
 import {Download_Stroke2_Corner0_Rounded as DownloadIcon} from '#/components/icons/Download'
 import {Phone_Stroke2_Corner0_Rounded as PhoneIcon} from '#/components/icons/Phone'
 import {TimesLarge_Stroke2_Corner0_Rounded as TimesIcon} from '#/components/icons/Times'
-import {InlineLinkText} from '#/components/Link'
+import {InlineLinkText, Link} from '#/components/Link'
 import {Text} from '#/components/Typography'
 
 interface DeferredInstallPrompt {
@@ -45,8 +45,7 @@ export const SplashScreen = ({
   const t = useTheme()
   const {gtTablet} = useBreakpoints()
   const navigation = useNavigation<NavigationProp>()
-  const {setGuestBrowseAllowed, setShowLoggedOut, clearRequestedAccount} =
-    useLoggedOutViewControls()
+  const {setShowLoggedOut, clearRequestedAccount} = useLoggedOutViewControls()
   const colors = useMemo(
     () => getQuantZingColors(t.scheme === 'dark'),
     [t.scheme],
@@ -134,10 +133,9 @@ export const SplashScreen = ({
   }, [apkAvailable, apkDownloadUrl, onPressOpenDownload])
 
   const onPressExplorePublic = useCallback(() => {
-    setGuestBrowseAllowed(true)
     clearRequestedAccount()
     setShowLoggedOut(false)
-  }, [clearRequestedAccount, setGuestBrowseAllowed, setShowLoggedOut])
+  }, [clearRequestedAccount, setShowLoggedOut])
 
   const isDesktopSplit = gtTablet
 
@@ -263,7 +261,15 @@ export const SplashScreen = ({
                       clearRequestedAccount()
                       setShowLoggedOut(false)
                     }}
-                    style={[a.text_xs, {color: '#1D9BF0'}]}>
+                    style={[
+                      a.text_xs,
+                      {
+                        color: '#1D9BF0',
+                        paddingVertical: 14,
+                        marginVertical: -14,
+                      },
+                      web({display: 'inline-block'}),
+                    ]}>
                     Terms of Service
                   </InlineLinkText>{' '}
                   and{' '}
@@ -274,7 +280,15 @@ export const SplashScreen = ({
                       clearRequestedAccount()
                       setShowLoggedOut(false)
                     }}
-                    style={[a.text_xs, {color: '#1D9BF0'}]}>
+                    style={[
+                      a.text_xs,
+                      {
+                        color: '#1D9BF0',
+                        paddingVertical: 14,
+                        marginVertical: -14,
+                      },
+                      web({display: 'inline-block'}),
+                    ]}>
                     Privacy Policy
                   </InlineLinkText>
                   .
@@ -343,17 +357,10 @@ export const SplashScreen = ({
                       backgroundColor: colors.card,
                       gap: 10,
                     }}>
-                    <View
-                      style={[a.flex_row, a.align_center, a.justify_between]}>
-                      <Text
-                        style={[a.text_sm, a.font_bold, {color: colors.text}]}>
-                        Get the QuantZing App
-                      </Text>
-                      <Text
-                        style={[a.text_xs, a.font_bold, {color: '#1D9BF0'}]}>
-                        Direct Install
-                      </Text>
-                    </View>
+                    <Text
+                      style={[a.text_sm, a.font_bold, {color: colors.text}]}>
+                      Get the QuantZing App
+                    </Text>
                     <Text
                       style={[
                         a.text_xs,
@@ -377,7 +384,8 @@ export const SplashScreen = ({
                           a.gap_xs,
                           a.rounded_full,
                           {
-                            height: 36,
+                            height: 44,
+                            minHeight: 44,
                             paddingHorizontal: 10,
                             backgroundColor: colors.ctaBg,
                             opacity: pressed ? 0.85 : 1,
@@ -409,7 +417,8 @@ export const SplashScreen = ({
                           a.gap_xs,
                           a.rounded_full,
                           {
-                            height: 36,
+                            height: 44,
+                            minHeight: 44,
                             paddingHorizontal: 10,
                             borderWidth: 1,
                             borderColor: colors.border,
@@ -432,19 +441,17 @@ export const SplashScreen = ({
                   </View>
                 )}
 
-                <Pressable
+                <Link
                   testID="explorePublicFeedBtn"
+                  to="/explore"
+                  label="Explore public Zings"
                   onPress={onPressExplorePublic}
-                  accessibilityRole="button"
-                  accessibilityLabel="Explore public Zings"
-                  accessibilityHint=""
-                  style={({pressed}) => [
+                  style={[
+                    a.justify_center,
                     {
-                      paddingTop: 4,
+                      minHeight: 44,
                       alignSelf: 'flex-start',
-                      opacity: pressed ? 0.7 : 1,
                     },
-                    web({cursor: 'pointer'}),
                   ]}>
                   <Text
                     style={[
@@ -454,7 +461,7 @@ export const SplashScreen = ({
                     ]}>
                     Explore public Zings →
                   </Text>
-                </Pressable>
+                </Link>
               </View>
             </View>
           </View>
@@ -484,15 +491,17 @@ function Footer() {
     setShowLoggedOut(false)
   }, [clearRequestedAccount, setShowLoggedOut])
 
-  const showDownload = isBrowserNonStandaloneWeb()
-
   const links = [
-    ...(showDownload ? [{to: '/download', label: 'Download App'}] : []),
     {to: '/terms', label: 'Terms of Service'},
     {to: '/privacy', label: 'Privacy Policy'},
     {to: '/community-guidelines', label: 'Community Guidelines'},
     {to: '/copyright', label: 'Copyright'},
     {to: '/help', label: 'Help Center'},
+    {to: 'https://quantmail.in', label: 'QuantMail'},
+    {to: 'https://quanty.quantrinity.in', label: 'Quanty'},
+    {to: 'https://git.quantrinity.in', label: 'QuantGit'},
+    {to: 'https://quantzing.quantrinity.in', label: 'QuantZing'},
+    {to: 'https://cooks.quantrinity.in', label: 'QuantCooks'},
   ]
 
   return (
@@ -500,39 +509,27 @@ function Footer() {
       style={[
         {borderTopColor: colors.border, backgroundColor: colors.bg},
         a.px_xl,
-        a.py_md,
+        a.py_2xs,
         a.border_t,
         a.flex_row,
         a.align_center,
         a.justify_center,
         a.flex_wrap,
-        a.gap_lg,
+        {columnGap: 4, rowGap: 0},
       ]}>
       {links.map(item => (
-        <InlineLinkText
+        <Link
           key={item.to}
           label={item.label}
           to={item.to}
-          onPress={onPressLegalLink}
-          style={[a.text_xs, {color: colors.muted}]}>
-          {item.label}
-        </InlineLinkText>
+          onPress={item.to.startsWith('/') ? onPressLegalLink : undefined}
+          style={[a.justify_center, {minHeight: 44, paddingHorizontal: 6}]}>
+          <Text style={[a.text_xs, {color: colors.muted}]}>{item.label}</Text>
+        </Link>
       ))}
-      {[
-        {to: 'https://quantmail.in', label: 'QuantMail'},
-        {to: 'https://quanty.quantrinity.in', label: 'Quanty'},
-        {to: 'https://git.quantrinity.in', label: 'QuantGit'},
-        {to: 'https://cooks.quantrinity.in', label: 'QuantCooks'},
-      ].map(item => (
-        <InlineLinkText
-          key={item.to}
-          label={item.label}
-          to={item.to}
-          style={[a.text_xs, {color: colors.muted}]}>
-          {item.label}
-        </InlineLinkText>
-      ))}
-      <Text style={[a.text_xs, {color: colors.muted}]}>© 2026 QuantZing</Text>
+      <Text style={[a.text_xs, {color: colors.muted, paddingHorizontal: 6}]}>
+        © 2026 QuantZing
+      </Text>
       <AppLanguageDropdown />
     </View>
   )

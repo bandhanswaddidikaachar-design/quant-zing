@@ -51,9 +51,7 @@ function Inner() {
   }
 
   const rowHoverBg =
-    t.scheme === 'dark'
-      ? 'rgba(255, 255, 255, 0.03)'
-      : 'rgba(15, 20, 25, 0.03)'
+    t.scheme === 'dark' ? 'rgba(255, 255, 255, 0.03)' : 'rgba(15, 20, 25, 0.03)'
 
   return error || noTopics ? null : (
     <>
@@ -86,7 +84,7 @@ function Inner() {
             shape="round"
             label={l`Trending options`}
             onPress={() => trendingPrompt.open()}
-            style={[a.bg_transparent]}>
+            style={[a.bg_transparent, {minHeight: 44, minWidth: 44}]}>
             <ButtonIcon icon={EllipsisIcon} size="xs" />
           </Button>
         </View>
@@ -126,7 +124,13 @@ function Inner() {
                       metricContext="sidebar"
                       rank={rank}
                       recId={trending.recId}
-                      style={[a.w_full, a.px_lg, a.py_xs, a.justify_start]}
+                      style={[
+                        a.w_full,
+                        a.px_lg,
+                        a.py_xs,
+                        a.justify_start,
+                        {minHeight: 44, justifyContent: 'center'},
+                      ]}
                       hoverStyle={{backgroundColor: rowHoverBg}}
                       onPress={() => {
                         ax.metric('trendingTopic:click', {
@@ -166,14 +170,16 @@ function Inner() {
         <Link
           label={l`See more trending topics`}
           to="/search"
-          style={[a.w_full, a.px_lg, a.py_sm, a.justify_start]}
+          style={[
+            a.w_full,
+            a.px_lg,
+            a.py_sm,
+            a.justify_start,
+            {minHeight: 44, justifyContent: 'center'},
+          ]}
           hoverStyle={{backgroundColor: rowHoverBg}}>
           <Text
-            style={[
-              a.text_md,
-              a.font_normal,
-              {color: t.palette.primary_500},
-            ]}
+            style={[a.text_md, a.font_normal, {color: t.palette.primary_500}]}
             numberOfLines={1}>
             <Trans>See more</Trans>
           </Text>

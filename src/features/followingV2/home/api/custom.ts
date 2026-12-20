@@ -11,6 +11,7 @@ import {
 } from '#/lib/api/feed/utils'
 import {PUBLIC_APPVIEW} from '#/lib/constants'
 import {createLexClient} from '#/lib/lexClient'
+import {filterQaTestFeed} from '#/lib/quantos/qaContentFilter'
 import {
   getAppLanguageAsContentLanguage,
   getContentLanguages,
@@ -76,24 +77,26 @@ export class CustomFeedAPI implements FeedAPI {
      * signals that with a null body.
      */
     const data = this.client.did
-      ? await this.client.call(
-          app.bsky.feed.getFeed,
-          {
-            ...this.params,
-            cursor,
-            limit,
-          },
-          {
-            signal,
-            headers: {
-              ...createBskyFeedHeaders(this.params.feed),
-              ...(isBlueskyOwned
-                ? createBskyTopicsHeader(this.userInterests)
-                : {}),
-              'Accept-Language': contentLangs,
+      ? await this.client
+          .call(
+            app.bsky.feed.getFeed,
+            {
+              ...this.params,
+              cursor,
+              limit,
             },
-          },
-        )
+            {
+              signal,
+              headers: {
+                ...createBskyFeedHeaders(this.params.feed),
+                ...(isBlueskyOwned
+                  ? createBskyTopicsHeader(this.userInterests)
+                  : {}),
+                'Accept-Language': contentLangs,
+              },
+            },
+          )
+          .then(res => ({...res, feed: filterQaTestFeed(res.feed)}))
       : await loggedOutFetch({...this.params, cursor, limit}, signal)
 
     if (!data) {
@@ -186,7 +189,7 @@ async function getFeedOrNull(
   signal?: AbortSignal,
 ): Promise<app.bsky.feed.getFeed.$OutputBody | null> {
   try {
-    return await getLoggedOutAppviewClient().call(
+    const data = await getLoggedOutAppviewClient().call(
       app.bsky.feed.getFeed,
       params,
       {
@@ -197,6 +200,10 @@ async function getFeedOrNull(
         },
       },
     )
+    return {
+      ...data,
+      feed: filterQaTestFeed(data.feed),
+    }
   } catch (e) {
     if (e instanceof XrpcResponseError) {
       return null

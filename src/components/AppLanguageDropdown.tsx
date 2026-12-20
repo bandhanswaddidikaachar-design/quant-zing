@@ -57,6 +57,7 @@ export function AppLanguageDropdown() {
                 web: [{alignSelf: 'flex-start'}, a.gap_sm],
                 native: [a.gap_xs],
               }),
+              {minHeight: 44, justifyContent: 'center'},
             ]}>
             <ButtonIcon icon={EarthIcon} size="md" />
             <Select.ValueText

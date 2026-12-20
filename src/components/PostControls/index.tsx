@@ -690,9 +690,12 @@ function PostViewsCounter({
           style={[
             a.flex_row,
             a.align_center,
+            a.justify_center,
             a.rounded_full,
             gtPhone ? a.gap_xs : {gap: 2},
             {
+              minWidth: 44,
+              minHeight: 44,
               paddingVertical: 5,
               paddingHorizontal: gtPhone ? 6 : 4,
               backgroundColor: hovered

@@ -1,5 +1,6 @@
 import {type GestureResponderEvent, View} from 'react-native'
 
+import {isQaTestAccount} from '#/lib/quantos/qaContentFilter'
 import {makeProfileLink} from '#/lib/routes/links'
 import {sanitizeDisplayName} from '#/lib/strings/display-names'
 import {sanitizeHandle} from '#/lib/strings/handles'
@@ -29,7 +30,13 @@ export function SidebarWhoToFollow({
     limit: SUGGESTED_LIMIT,
   })
 
-  const actors = data?.actors?.slice(0, SUGGESTED_LIMIT) ?? []
+  const actors =
+    data?.actors
+      ?.filter(
+        (actor: {handle?: string | null; displayName?: string | null}) =>
+          !isQaTestAccount(actor),
+      )
+      .slice(0, SUGGESTED_LIMIT) ?? []
   const noActors = !isLoading && !error && actors.length === 0
 
   if (error || noActors) {
@@ -37,9 +44,7 @@ export function SidebarWhoToFollow({
   }
 
   const rowHoverBg =
-    t.scheme === 'dark'
-      ? 'rgba(255, 255, 255, 0.03)'
-      : 'rgba(15, 20, 25, 0.03)'
+    t.scheme === 'dark' ? 'rgba(255, 255, 255, 0.03)' : 'rgba(15, 20, 25, 0.03)'
 
   return (
     <View
@@ -53,9 +58,7 @@ export function SidebarWhoToFollow({
         a.overflow_hidden,
       ]}>
       <View style={[a.px_lg, a.pt_md, a.pb_xs]}>
-        <Text style={[a.text_xl, a.font_bold, t.atoms.text]}>
-          {title}
-        </Text>
+        <Text style={[a.text_xl, a.font_bold, t.atoms.text]}>{title}</Text>
       </View>
 
       <View style={[a.w_full]}>
@@ -152,14 +155,13 @@ function SuggestedProfileRow({
     did: profile.did,
     handle: profile.handle,
   })
-  const displayName = sanitizeDisplayName(
-    profile.displayName || sanitizeHandle(profile.handle),
-  )
-    .replace(
-      /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{25A0}-\u{25FF}\u{2B00}-\u{2BFF}]|[\u{FE0E}\u{FE0F}\u{200D}]/gu,
-      '',
-    )
-    .trim() || sanitizeHandle(profile.handle)
+  const displayName =
+    sanitizeDisplayName(profile.displayName || sanitizeHandle(profile.handle))
+      .replace(
+        /[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{25A0}-\u{25FF}\u{2B00}-\u{2BFF}]|[\u{FE0E}\u{FE0F}\u{200D}]/gu,
+        '',
+      )
+      .trim() || sanitizeHandle(profile.handle)
   const handle = sanitizeHandle(profile.handle, '@')
   const isMe = currentAccount?.did === profile.did
   const canFollow =

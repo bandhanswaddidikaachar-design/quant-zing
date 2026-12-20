@@ -52,9 +52,10 @@ export function PostControlButton({
     () => [
       a.flex_row,
       a.align_center,
+      a.justify_center,
       a.gap_xs,
       a.bg_transparent,
-      {padding: 5},
+      {minWidth: 44, minHeight: 44, padding: 5},
     ],
     [],
   )
