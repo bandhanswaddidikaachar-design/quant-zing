@@ -137,7 +137,7 @@ jobs:
 
       - name: Upload iOS Simulator .app Artifact
         if: ${{ (inputs.build_mode || 'simulator') == 'simulator' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: QuantZing-iOS-Simulator
           path: artifacts/QuantZing-iOS-Simulator.app.zip
@@ -168,7 +168,7 @@ jobs:
 
       - name: Upload Signed QuantZing.ipa Artifact
         if: ${{ inputs.build_mode == 'ipa-signed' }}
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: QuantZing-iOS-IPA
           path: artifacts/QuantZing.ipa
