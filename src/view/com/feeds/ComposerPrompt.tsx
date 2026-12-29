@@ -210,7 +210,7 @@ export function ComposerPrompt() {
           }
         }
         await pdsClient.call(com.atproto.repo.createRecord, {
-          repo: ing,
+          repo: did,
           collection: 'app.bsky.feed.post',
           record: record as never,
           validate: false,
